@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Wedding of Ahmad & Fatimah</title>
+    <link rel="icon" href="../../../../assets/img/fav-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,7 +12,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="../../../dist/output.css" />
+    <link rel="stylesheet" href="./output.css" />
   </head>
   <body
     class="bg-stone-50 text-white font-['Plus_Jakarta_Sans'] antialiased overflow-hidden selection:bg-amber-200"
@@ -20,8 +21,8 @@
     <!-- <sejoly-audio
       id="audio-undangan"
       src="./assets/audio/As Tears Go By.mp3"
-      icon-pause="../../../assets/img/pause-fill.svg"
-      icon-play="../../../assets/img/hourglass-split.svg"
+      icon-pause="../../../../assets/img/pause-fill.svg"
+      icon-play="../../../../assets/img/hourglass-split.svg"
     >
     </sejoly-audio> -->
 
@@ -508,8 +509,9 @@
 
         <!-- Komponen Mandiri (Berlaku untuk Semua Tema) -->
         <sejoly-rsvp
-          supabase-url="https://PROJECT_ID_ANDA.supabase.co"
-          supabase-key="ANON_KEY_ANDA"
+          mode="demo"
+          supabase-url=""
+          supabase-key=""
           table="rsvp"
           client-id="ahmad-fatimah"
         >
@@ -545,11 +547,11 @@
     </section>
 
     <!-- MODULAR JAVASCRIPT -->
-    <script type="module" src="./js/utilitas.js"></script>
-    <script type="module" src="./js/data-undangan.js"></script>
-    <script type="module" src="../../../dist/js/countdown.js"></script>
-    <script type="module" src="./js/audio.js"></script>
-    <script type="module" src="../../js/animasi.js"></script>
-    <script type="module" src="./js/rsvp.js"></script>
+    <script type="module" src="../core/utilitas.js"></script>
+    <script type="module" src="../ivory-gold/data-undangan.js"></script>
+    <script type="module" src="../core/countdown.js"></script>
+    <script type="module" src="../core/audio.js"></script>
+    <script type="module" src="../core/animasi.js"></script>
+    <script type="module" src="../core/rsvp.js"></script>
   </body>
 </html>

@@ -1,28 +1,69 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
+// Data ucapan dummy khusus untuk mode preview/demo tema
+const DUMMY_UCAPAN = [
+  {
+    id: "dummy-1",
+    nama: "Rizky Pratama & Istri",
+    kehadiran: "Hadir",
+    ucapan:
+      "Selamat menempuh hidup baru! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah dan selalu diberikan kebahagiaan.",
+  },
+  {
+    id: "dummy-2",
+    nama: "Nadia Putri, S.E.",
+    kehadiran: "Hadir",
+    ucapan:
+      "Barakallahu lakuma wa baraka 'alaikuma. Turut berbahagia atas pernikahannya, insyaAllah hadir di acara resepsi nanti!",
+  },
+  {
+    id: "dummy-3",
+    nama: "Keluarga Besar Bpk. Hendra",
+    kehadiran: "Tidak Hadir",
+    ucapan:
+      "Mohon maaf belum bisa hadir secara langsung karena ada tugas luar kota. Doa terbaik menyertai langkah baru kalian berdua.",
+  },
+  {
+    id: "dummy-4",
+    nama: "Dimas & Rekan Kantor",
+    kehadiran: "Hadir",
+    ucapan:
+      "Happy wedding! Lancar terus sampai hari H dan langgeng sampai kakek nenek.",
+  },
+];
+
 class SejolyRsvp extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
     this.listData = [];
     this.isEditing = false;
+    this.isDemoMode = false;
+    this.demoUserRecord = null;
   }
 
   connectedCallback() {
-    // Ambil konfigurasi dari atribut HTML (atau pakai default jika tidak diisi)
-    const supabaseUrl =
-      this.getAttribute("supabase-url") ||
-      "https://PROJECT_ID_ANDA.supabase.co";
-    const supabaseKey = this.getAttribute("supabase-key") || "ANON_KEY_ANDA";
+    const supabaseUrl = (this.getAttribute("supabase-url") || "").trim();
+    const supabaseKey = (this.getAttribute("supabase-key") || "").trim();
+    const explicitMode = (this.getAttribute("mode") || "").toLowerCase();
+
     this.tableName = this.getAttribute("table") || "rsvp";
     this.clientSlug =
       this.getAttribute("client-id") || window.location.pathname;
-
-    // Inisialisasi Supabase
-    this.supabase = createClient(supabaseUrl, supabaseKey);
-
-    // Kunci penyimpanan lokal spesifik per klien
     this.storageKey = `sejoly_rsvp_${this.clientSlug}`;
+
+    // Aktifkan mode demo jika atribut mode="demo" dipasang ATAU kredensial Supabase belum diisi
+    if (
+      explicitMode === "demo" ||
+      !supabaseUrl ||
+      !supabaseKey ||
+      supabaseUrl.includes("PROJECT_ID_ANDA")
+    ) {
+      this.isDemoMode = true;
+    } else {
+      this.isDemoMode = false;
+      this.supabase = createClient(supabaseUrl, supabaseKey);
+    }
 
     this.renderComponent();
     this.initLogic();
@@ -38,7 +79,6 @@ class SejolyRsvp extends HTMLElement {
           --primary: var(--rsvp-primary, #C5A059);
           --primary-dark: var(--rsvp-primary-dark, #9E7B36);
           --bg-card: var(--rsvp-card, #FFFFF0);
-          --bg-soft: var(--rsvp-soft, #F7F3E8);
           --border-color: var(--rsvp-border, rgba(197, 160, 89, 0.4));
         }
 
@@ -54,7 +94,18 @@ class SejolyRsvp extends HTMLElement {
           text-align: left;
         }
 
-        /* Statistik Kehadiran */
+        .demo-banner {
+          margin-bottom: 1rem;
+          padding: 0.5rem 0.85rem;
+          border-radius: 0.75rem;
+          background: rgba(197, 160, 89, 0.14);
+          border: 1px dashed var(--primary);
+          font-size: 0.72rem;
+          text-align: center;
+          color: var(--primary-dark);
+          font-weight: 500;
+        }
+
         .stats-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
@@ -63,49 +114,45 @@ class SejolyRsvp extends HTMLElement {
         }
 
         .stat-box-hadir, .stat-box-tidak-hadir {
-          border: 1px solid var(--border-color);
+        
           border-radius: 1rem;
           padding: 1rem;
           text-align: center;
-          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
         }
 
         .stat-box-hadir {
-          background: #DAF6DE;
+          background: #D6F1D5;
         }
-        
+
         .stat-box-tidak-hadir {
-          background: #FFC0C0;
-          
+          background: #FB8989;
         }
 
         .stat-number-hadir, .stat-number-tidak-hadir {
-          font-size: 1.75rem;
+          font-family: var(--font-serif, Georgia, serif);
+          font-size: 2rem;
           font-weight: 700;
           line-height: 1.2;
         }
 
-         .stat-number-hadir {
-           color: #00BA50;
-         }
-
-        .stat-number-tidak-hadir {
-         color: #DE0D22;
+        .stat-number-hadir {
+          color: #09BE76;
         }
 
-        .stat-label-hadir, .stat-label-tidak-hadir  {
+        .stat-number-tidak-hadir {
+          color: #DE0D22;
+        }
+
+        .stat-label {
           font-size: 0.75rem;
           font-weight: 600;
-          color: black;
           text-transform: uppercase;
           letter-spacing: 0.05em;
           opacity: 0.75;
           margin-top: 0.25rem;
         }
-        
-       
 
-        /* Form & Status Box */
         .card {
           background: var(--bg-card);
           border: 1px solid var(--border-color);
@@ -149,7 +196,7 @@ class SejolyRsvp extends HTMLElement {
           border: none;
           border-radius: 0.75rem;
           background: var(--primary);
-          color: black;
+          color: #FFFFFF;
           font-family: inherit;
           font-size: 0.8rem;
           font-weight: 600;
@@ -172,14 +219,14 @@ class SejolyRsvp extends HTMLElement {
           cursor: not-allowed;
         }
 
-        /* Kotak Status Tercatat */
         .status-box {
           text-align: center;
           padding: 1.75rem 1.25rem;
         }
 
         .status-title {
-          font-size: 1.25rem;
+          font-family: var(--font-serif, Georgia, serif);
+          font-size: 1.35rem;
           font-weight: 700;
           color: var(--primary-dark);
         }
@@ -214,7 +261,6 @@ class SejolyRsvp extends HTMLElement {
           display: none !important;
         }
 
-        /* Daftar Ucapan */
         .ucapan-list {
           margin-top: 1.75rem;
           max-height: 22rem;
@@ -276,36 +322,34 @@ class SejolyRsvp extends HTMLElement {
       </style>
 
       <div class="wrapper">
-        <!-- 1. STATISTIK TOTAL KEHADIRAN -->
+        ${this.isDemoMode ? `<div class="demo-banner">Mode Preview Tema — Anda dapat mencoba simulasi isi & ubah konfirmasi di bawah ini.</div>` : ""}
+
         <div class="stats-grid">
           <div class="stat-box-hadir">
             <div id="count-hadir" class="stat-number-hadir">0</div>
-            <div class="stat-label-hadir">Hadir</div>
+            <div class="stat-label">Hadir</div>
           </div>
           <div class="stat-box-tidak-hadir">
             <div id="count-tidak-hadir" class="stat-number-tidak-hadir">0</div>
-            <div class="stat-label-tidak-hadir">Tidak Hadir</div>
+            <div class="stat-label">Tidak Hadir</div>
           </div>
         </div>
 
-        <!-- 2. KOTAK STATUS TERKIRIM (MUNCUL SETELAH SUBMIT) -->
         <div id="status-box" class="card status-box hidden">
           <div class="status-title">Konfirmasi Tercatat</div>
           <p id="ringkasan-text" class="status-desc"></p>
           <button type="button" id="btn-ubah" class="btn-edit">Ubah Konfirmasi</button>
         </div>
 
-        <!-- 3. FORM INPUT RSVP & UCAPAN -->
         <form id="form-rsvp" class="card">
           <div class="form-group">
-            <label for="input-nama">Nama</label>
+            <label for="input-nama">Nama Tamu</label>
             <input type="text" id="input-nama" placeholder="Masukkan nama Anda" required />
           </div>
 
           <div class="form-group">
             <label for="input-kehadiran">Konfirmasi Kehadiran</label>
             <select id="input-kehadiran" required>
-            <option value="" disabled selected hidden>Pilih Respon Anda</option>
               <option value="Hadir">Hadir</option>
               <option value="Tidak Hadir">Tidak Hadir</option>
             </select>
@@ -319,7 +363,6 @@ class SejolyRsvp extends HTMLElement {
           <button type="submit" id="btn-submit" class="btn-primary">Kirim Konfirmasi & Ucapan</button>
         </form>
 
-        <!-- 4. DAFTAR UCAPAN TAMU -->
         <div id="ucapan-list" class="ucapan-list">
           <p class="empty-text">Memuat ucapan...</p>
         </div>
@@ -343,29 +386,29 @@ class SejolyRsvp extends HTMLElement {
       this.shadowRoot.getElementById("count-tidak-hadir");
     this.ucapanListEl = this.shadowRoot.getElementById("ucapan-list");
 
-    // Isi otomatis nama dari parameter URL (?to=)
     const namaUrl = new URLSearchParams(window.location.search).get("to");
     if (namaUrl) {
       this.inputNama.value = namaUrl.trim();
     }
 
-    // Cek apakah user sudah pernah mengirim konfirmasi sebelumnya
-    const savedData = this.getSavedData();
-    if (savedData && savedData.id) {
-      this.showLockedState(savedData);
+    // Pada mode live, cek status tersimpan di localStorage
+    if (!this.isDemoMode) {
+      const savedData = this.getSavedData();
+      if (savedData && savedData.id) {
+        this.showLockedState(savedData);
+      }
     }
 
-    // Event Tombol Ubah Konfirmasi
     this.btnUbah.addEventListener("click", () => this.enterEditMode());
-
-    // Event Submit Form
     this.form.addEventListener("submit", (e) => this.handleSubmit(e));
 
-    // Muat data awal dari Supabase
     this.fetchData();
   }
 
   getSavedData() {
+    if (this.isDemoMode) {
+      return this.demoUserRecord;
+    }
     try {
       return JSON.parse(localStorage.getItem(this.storageKey));
     } catch {
@@ -385,9 +428,7 @@ class SejolyRsvp extends HTMLElement {
     const savedData = this.getSavedData();
     if (!savedData) return;
 
-    // Aktifkan mode edit: kontribusi angka user ini otomatis dikurangi dari tampilan total
     this.isEditing = true;
-
     this.inputNama.value = savedData.nama || "";
     this.inputKehadiran.value = savedData.kehadiran || "Hadir";
     this.inputUcapan.value = savedData.ucapan || "";
@@ -396,11 +437,16 @@ class SejolyRsvp extends HTMLElement {
     this.statusBox.classList.add("hidden");
     this.form.classList.remove("hidden");
 
-    // Hitung ulang statistik (otomatis mengurangi 1 dari status sebelumnya milik user ini)
     this.updateStatsAndList();
   }
 
   async fetchData() {
+    if (this.isDemoMode) {
+      this.listData = [...DUMMY_UCAPAN];
+      this.updateStatsAndList();
+      return;
+    }
+
     try {
       const { data, error } = await this.supabase
         .from(this.tableName)
@@ -419,14 +465,10 @@ class SejolyRsvp extends HTMLElement {
 
   updateStatsAndList() {
     const savedData = this.getSavedData();
-
-    // Hitung total Hadir & Tidak Hadir dari database
     let totalHadir = 0;
     let totalTidakHadir = 0;
 
     this.listData.forEach((item) => {
-      // Jika user sedang dalam mode "Ubah Konfirmasi", kecualikan data lama miliknya dari hitungan
-      // sehingga angka Hadir / Tidak Hadir otomatis terkurangi sampai dia menyimpan perubahan baru
       if (this.isEditing && savedData && item.id === savedData.id) {
         return;
       }
@@ -441,7 +483,6 @@ class SejolyRsvp extends HTMLElement {
     this.countHadirEl.textContent = totalHadir;
     this.countTidakHadirEl.textContent = totalTidakHadir;
 
-    // Render daftar kartu ucapan
     if (this.listData.length === 0) {
       this.ucapanListEl.innerHTML = `<p class="empty-text">Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu!</p>`;
       return;
@@ -482,10 +523,26 @@ class SejolyRsvp extends HTMLElement {
     };
 
     try {
+      // SIMULASI UNTUK MODE DEMO / PREVIEW TEMA
+      if (this.isDemoMode) {
+        if (hasExistingRecord) {
+          this.demoUserRecord = { id: savedData.id, ...payload };
+          this.listData = this.listData.map((item) =>
+            item.id === savedData.id ? this.demoUserRecord : item,
+          );
+        } else {
+          this.demoUserRecord = { id: "demo-user-1", ...payload };
+          this.listData = [this.demoUserRecord, ...this.listData];
+        }
+
+        this.showLockedState(this.demoUserRecord);
+        return;
+      }
+
+      // MODE LIVE SUPABASE
       let recordId = savedData?.id;
 
       if (hasExistingRecord) {
-        // UPDATE baris milik user yang sudah ada
         const { error } = await this.supabase
           .from(this.tableName)
           .update(payload)
@@ -493,7 +550,6 @@ class SejolyRsvp extends HTMLElement {
 
         if (error) throw error;
       } else {
-        // INSERT baru & ambil ID-nya
         const { data, error } = await this.supabase
           .from(this.tableName)
           .insert([payload])
@@ -507,7 +563,6 @@ class SejolyRsvp extends HTMLElement {
       const updatedLocal = { id: recordId, ...payload };
       localStorage.setItem(this.storageKey, JSON.stringify(updatedLocal));
 
-      // Muat ulang data dari server dan kunci kembali form
       await this.fetchData();
       this.showLockedState(updatedLocal);
     } catch (err) {

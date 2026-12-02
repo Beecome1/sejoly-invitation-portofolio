@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "../core/basic-base.css";
+@source "../ivory-gold/index.html";
+
+@theme {
+  --font-head: "Poppins", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-wedding: "Great Vibes", cursive;
+  --color-ivory: #fffff0;
+  --color-ivory-dark: #f7f3e8;
+  --color-gold: #c5a059;
+  --color-gold-dark: #9e7b38;
+  --color-charcoal: #2c2a29;
+}

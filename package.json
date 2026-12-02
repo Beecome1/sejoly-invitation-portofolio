@@ -6,7 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
-    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify"
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify",
+    "watch:ivory-gold": "npx @tailwindcss/cli -i ./dist/demo/basic/ivory-gold/input.css -o ./dist/demo/basic/ivory-gold/output.css --watch",
+    "build:ivory-gold": "npx @tailwindcss/cli -i ./dist/demo/basic/ivory-gold/input.css -o ./dist/demo/basic/ivory-gold/output.css --minify"
   },
   "keywords": [],
   "author": "",
