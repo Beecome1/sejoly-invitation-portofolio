@@ -21,3 +21,7 @@
   --color-gold-dark: #9e7b38;
   --color-charcoal: #2c2a29;
 }
+
+html {
+  scroll-behavior: smooth;
+}

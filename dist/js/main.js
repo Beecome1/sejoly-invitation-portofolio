@@ -73,7 +73,7 @@ mobileLinks.forEach((link) => {
 // Bonus: Otomatis sinkronkan warna menu aktif saat user scroll halaman
 window.addEventListener("scroll", () => {
   let currentSection = "";
-  const scrollPos = window.scrollY + 800; // Offset tinggi navbar
+  const scrollPos = window.scrollY + 600; // Offset tinggi navbar
 
   sections.forEach((section) => {
     if (
