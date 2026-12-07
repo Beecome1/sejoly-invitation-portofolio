@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Pernikahan — Moonlight Edition</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Engagement&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CLI Output -->
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body
+    class="bg-moon-950 text-moon-100 antialiased h-dvh overflow-hidden touch-none selection:bg-champagne selection:text-moon-950"
+  >
+    <!-- <sejoly-audio
+      id="audio-undangan"
+      src="./assets/audio/As Tears Go By.mp3"
+      icon-pause="../../../../assets/img/pause-fill.svg"
+      icon-play="../../../../assets/img/hourglass-split.svg"
+    >
+    </sejoly-audio> -->
+    <!-- =========================================================
+       1. SECTION SAMPUL (COVER OVERLAY)
+  ========================================================== -->
+    <section
+      id="section-sampul"
+      class="fixed inset-0 z-50 h-dvh w-full overflow-hidden touch-none flex flex-col items-center justify-between bg-linear-to-b from-moon-950 via-moon-900 to-moon-950 px-6 py-12 text-center transition-all duration-1000"
+    >
+      <!-- Dekorasi Cahaya Bulan -->
+      <div
+        class="pointer-events-none absolute top-1/4 h-72 w-72 rounded-full bg-moon-700/20 blur-3xl"
+      ></div>
+
+      <!-- Header Sampul -->
+      <div class="relative z-10 space-y-2">
+        <p class="text-xs tracking-[0.35em] text-champagne uppercase">
+          The Wedding Of
+        </p>
+        <h1
+          id="sampul-nama-mempelai"
+          class="font-script text-4xl tracking-wide text-moon-100 sm:text-5xl"
+        >
+          Nadia &amp; Farhan
+        </h1>
+      </div>
+
+      <!-- Foto Mempelai di Tengah -->
+      <div class="relative z-10 my-6 flex flex-col items-center">
+        <div class="relative h-56 w-56 overflow-hidden rounded-full p-1.5">
+          <img
+            id="foto-sampul"
+            src="./assets/img/foto-sampul.webp"
+            alt="Foto Mempelai"
+            class="h-full w-full rounded-t-full object-cover"
+          />
+        </div>
+      </div>
+
+      <!-- Info Tamu & Tombol Buka -->
+      <div class="relative z-10 w-full max-w-sm space-y-5">
+        <div class="moon-glass rounded-2xl px-5 py-4">
+          <p class="text-xs text-moon-200">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+          <p
+            id="nama-tamu"
+            class="mt-1 font-serif text-xl font-semibold text-champagne"
+          >
+            Tamu Undangan
+          </p>
+        </div>
+
+        <button
+          id="btn-buka-undangan"
+          class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-champagne px-8 py-3.5 text-sm font-semibold tracking-wider text-moon-950 shadow-lg shadow-champagne/20 transition hover:bg-champagne-dark"
+        >
+          <span>Buka Undangan</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+       KONTEN UTAMA UNDANGAN
+  ========================================================== -->
+    <main class="mx-auto max-w-xl overflow-hidden bg-moon-900 shadow-2xl">
+      <!-- =========================================================
+         2. SECTION HERO (BACKGROUND MOONLIGHT)
+    ========================================================== -->
+      <section
+        id="section-hero"
+        class="relative flex min-h-screen flex-col items-center justify-center bg-linear-to-b from-moon-900 via-moon-800 to-moon-950 px-6 py-20 text-center"
+      >
+        <!-- Ornamen Lingkaran Cahaya Bulan -->
+
+        <div class="relative z-10 space-y-6">
+          <p class="text-xs tracking-[0.35em] text-moon-200 uppercase">
+            We Are Getting Married
+          </p>
+
+          <div class="space-y-2 pt-2">
+            <h2
+              id="hero-nama-mempelai"
+              class="font-script text-6xl text-champagne tracking-wide sm:text-5xl"
+            >
+              Nadia &amp; Farhan
+            </h2>
+
+            <p class="font-serif text-base italic leading-relaxed pt-8">
+              “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan
+              untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung
+              dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa
+              kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar
+              terdapat tanda-tanda bagi kaum yang berfikir.”
+            </p>
+            <p
+              class="mt-3 text-xs font-semibold tracking-widest text-champagne uppercase"
+            >
+              — QS. Ar-Rum : 21 —
+            </p>
+          </div>
+
+          <!-- Container Countdown (Diisi oleh countdown.js) -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+         3. SECTION UCAPAN ISLAMI & AYAT AL-QUR'AN
+    ========================================================== -->
+      <section
+        id="section-ayat"
+        class="relative bg-moon-950 px-6 py-20 text-center"
+      >
+        <div
+          class="moon-glass mx-auto max-w-md space-y-6 rounded-3xl px-7 py-10"
+        >
+          <!-- Kaligrafi Basmalah -->
+          <p class="font-serif text-2xl text-champagne" dir="rtl" lang="ar">
+            بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+          </p>
+
+          <p class="text-sm leading-relaxed font-medium text-champagne">
+            Assalamu’alaikum Warahmatullahi Wabarakatuh
+          </p>
+
+          <p class="text-sm leading-relaxed text-moon-200">
+            Maha Suci Allah SWT yang telah menciptakan makhluk-Nya
+            berpasang-pasangan. Ya Allah, perkenankanlah kami merangkai kasih
+            sayang yang Kau ciptakan di antara putra-putri kami:
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+         4. SECTION MEMPELAI (WANITA DI ATAS, PRIA DI BAWAH)
+    ========================================================== -->
+      <section
+        id="section-mempelai"
+        class="relative bg-linear-to-b from-moon-950 via-moon-900 to-moon-950 px-6 py-20 text-center"
+      >
+        <div data-anim="zoom-in" class="mb-12">
+          <p class="text-xs tracking-[0.3em] text-champagne uppercase">
+            Mempelai
+          </p>
+          <h2 class="font-serif text-3xl font-semibold text-moon-100">
+            Pasangan Berbahagia
+          </h2>
+        </div>
+
+        <div class="mx-auto flex max-w-md flex-col items-center space-y-12">
+          <!-- MEMPELAI WANITA (DI ATAS) -->
+          <article class="flex flex-col items-center space-y-4">
+            <div class="relative flex h-56 w-56 items-center justify-center">
+              <div class="reveal moon-glow absolute h-24 w-24 z-0"></div>
+
+              <img
+                data-anim="zoom-in"
+                id="foto-wanita"
+                src="./assets/img/foto-mempelai-wanita.webp"
+                alt="Mempelai Wanita"
+                class="h-44 w-44 z-10 rounded-full object-cover"
+              />
+
+              <img
+                src="./assets/img/border-custom.webp"
+                alt="Frame"
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 z-10 h-full w-full object-contain"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <span
+                class="reveal text-xs tracking-widest text-champagne uppercase"
+                >Mempelai Wanita</span
+              >
+              <h3
+                data-anim="fade-right"
+                id="nama-wanita"
+                class="font-script text-5xl text-moon-100 pt-3"
+              >
+                Nadia Putri
+              </h3>
+              <p
+                data-anim="fade-left"
+                id="ortu-wanita"
+                class="text-sm leading-relaxed text-moon-200"
+              >
+                Putri Pertama dari Bapak Ridwan Kamil &amp; Ibu Siti Aminah
+              </p>
+            </div>
+          </article>
+
+          <!-- Pemisah Simbol -->
+          <div class="reveal flex items-center gap-4">
+            <span class="h-px w-12 bg-champagne/40"></span>
+            <span class="font-script text-4xl text-champagne">&amp;</span>
+            <span class="h-px w-12 bg-champagne/40"></span>
+          </div>
+
+          <!-- MEMPELAI PRIA (DI BAWAH) -->
+          <article class="flex flex-col items-center space-y-4">
+            <div class="relative flex h-56 w-56 items-center justify-center">
+              <div class="reveal moon-glow absolute h-24 w-24 z-0"></div>
+              <img
+                data-anim="zoom-in"
+                id="foto-pria"
+                src="./assets/img/foto-mempelai-pria.webp"
+                alt="Mempelai Pria"
+                class="h-44 w-44 z-10 rounded-full object-cover"
+              />
+
+              <img
+                src="./assets/img/border-custom.webp"
+                alt=""
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 z-10 h-full w-full object-contain"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <span
+                class="reveal text-xs tracking-widest text-champagne uppercase"
+                >Mempelai Pria</span
+              >
+              <h3
+                data-anim="fade-right"
+                id="nama-pria"
+                class="font-script text-5xl text-moon-100 pt-3"
+              >
+                Farhan Giovanni
+              </h3>
+              <p
+                data-anim="fade-left"
+                id="ortu-pria"
+                class="text-sm leading-relaxed text-moon-200"
+              >
+                Putri Pertama dari Bapak H. Abdullah &amp; Ibu Hj.Khadijah
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+         5. SECTION ACARA (DENGAN TAG IMG FOTO MEMPELAI)
+    ========================================================== -->
+      <section
+        id="section-acara"
+        class="relative bg-moon-950 px-6 py-20 text-center"
+      >
+        <div class="mb-10 space-y-2">
+          <p
+            data-anim="zoom-in"
+            class="text-xs tracking-[0.3em] text-champagne uppercase"
+          >
+            Save The Date
+          </p>
+          <h2
+            data-anim="fade-right"
+            class="font-serif text-3xl font-semibold text-moon-100"
+          >
+            Rangkaian Acara
+          </h2>
+        </div>
+
+        <div class="mx-auto mb-10 max-w-md overflow-hidden">
+          <p
+            data-anim="fade-left"
+            id="hero-tanggal"
+            class="text-sm tracking-[0.25em] text-champagne uppercase"
+          >
+            Sabtu, 09 Januari 2027
+          </p>
+          <sejoly-countdown
+            data-anim="zoom-in"
+            date="2027-01-09T09:00:00+07:00"
+            class="max-w-sm mx-auto mt-10"
+          ></sejoly-countdown>
+        </div>
+
+        <!-- Kartu Jadwal Acara -->
+        <div class="mx-auto max-w-md space-y-6">
+          <!-- Akad Nikah -->
+          <div class="reveal moon-glass space-y-3 rounded-3xl p-7">
+            <h3
+              data-anim="zoom-in"
+              class="font-serif text-2xl font-semibold text-champagne"
+            >
+              Akad Nikah
+            </h3>
+            <div class="h-px w-16 mx-auto bg-champagne/30"></div>
+            <p
+              data-anim="fade-right"
+              id="akad-tanggal"
+              class="text-sm font-medium text-moon-100"
+            >
+              Sabtu, 07 Januari 2027
+            </p>
+            <p
+              data-anim="fade-left"
+              id="akad-waktu"
+              class="text-xs tracking-wider text-champagne"
+            >
+              Pukul 08.00 – 11.00 WIB
+            </p>
+            <p
+              data-anim="zoom-in"
+              id="akad-lokasi"
+              class="text-xs leading-relaxed text-moon-200"
+            >
+              Hotel Santika Premiere Slipi, Jakarta
+            </p>
+          </div>
+
+          <!-- Resepsi -->
+          <div class="reveal moon-glass space-y-3 rounded-3xl p-7">
+            <h3
+              data-anim="zoom-in"
+              class="font-serif text-2xl font-semibold text-champagne"
+            >
+              Resepsi Pernikahan
+            </h3>
+            <div class="h-px w-16 mx-auto bg-champagne/30"></div>
+            <p
+              data-anim="fade-right"
+              id="resepsi-tanggal"
+              class="text-sm font-medium text-moon-100"
+            >
+              Sabtu, 07 Januari 2027
+            </p>
+            <p
+              data-anim="fade-left"
+              id="resepsi-waktu"
+              class="text-xs tracking-wider text-champagne"
+            >
+              Pukul 13.00 – 16.00 WIB
+            </p>
+            <p
+              data-anim="zoom-in"
+              id="resepsi-lokasi"
+              class="text-xs leading-relaxed text-moon-200"
+            >
+              Hotel Santika Premiere Slipi, Jakarta
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+         6. SECTION LOKASI
+    ========================================================== -->
+      <section
+        id="section-lokasi"
+        class="relative bg-linear-to-b from-moon-950 to-moon-900 px-6 py-20 text-center"
+      >
+        <div class="mb-8 space-y-2">
+          <p
+            data-anim="fade-up"
+            class="text-xs tracking-[0.3em] text-champagne uppercase"
+          >
+            Location
+          </p>
+          <h2
+            data-anim="fade-left"
+            class="font-serif text-3xl font-semibold text-moon-100"
+          >
+            Peta Lokasi Acara
+          </h2>
+        </div>
+
+        <div
+          data-anim="zoom-in"
+          class="moon-glass mx-auto max-w-md space-y-6 rounded-3xl p-5"
+        >
+          <!-- Embed Peta -->
+          <div
+            class="h-64 w-full overflow-hidden rounded-2xl border border-champagne/20"
+          >
+            <iframe
+              id="maps-embed"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4934022879734!2d106.79989807593621!3d-6.198447660724944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f6bd98dfef5f%3A0xae2394df1ae5ced6!2sHotel%20Santika%20Premiere%20Slipi%20-%20Jakarta!5e0!3m2!1sen!2sid!4v1796632454887!5m2!1sen!2sid"
+              width="400"
+              height="300"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+
+          <div class="space-y-1">
+            <h3
+              data-anim="fade-right"
+              id="lokasi-nama-tempat"
+              class="font-serif text-xl font-semibold text-moon-100"
+            >
+              Hotel Santika Premiere Slipi, Jakarta
+            </h3>
+            <p
+              data-anim="fade-left"
+              id="lokasi-alamat-lengkap"
+              class="text-xs leading-relaxed text-moon-200"
+            >
+              Jl. Sisingamangaraja No.1, Selong, Kec. Kby. Baru, Kota Jakarta
+              Selatan
+            </p>
+          </div>
+
+          <a
+            data-anim="zoom-in"
+            id="maps-link-arah"
+            href="https://maps.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block w-full rounded-full border border-champagne bg-champagne/10 px-6 py-3 text-xs font-semibold tracking-widest text-champagne uppercase transition hover:bg-champagne hover:text-moon-950"
+          >
+            Buka di Google Maps
+          </a>
+        </div>
+      </section>
+
+      <!-- =========================================================
+         7. SECTION AMPLOP DIGITAL
+    ========================================================== -->
+      <section
+        id="section-amplop"
+        class="relative bg-moon-900 px-6 py-20 text-center"
+      >
+        <div class="mx-auto max-w-md space-y-8">
+          <div class="space-y-2">
+            <p
+              data-anim="zoom-in"
+              class="text-xs tracking-[0.3em] text-champagne uppercase"
+            >
+              Wedding Gift
+            </p>
+            <h2
+              data-anim="fade-right"
+              class="font-serif text-3xl font-semibold text-moon-100"
+            >
+              Amplop Digital
+            </h2>
+            <p
+              data-anim="fade-left"
+              class="text-xs leading-relaxed text-moon-200"
+            >
+              Doa restu Anda merupakan karunia yang sangat berarti bagi kami.
+              Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi
+              kado secara cashless.
+            </p>
+          </div>
+
+          <!-- Daftar Rekening -->
+          <div id="wadah-amplop" class="space-y-4">
+            <!-- Kartu Bank 1 -->
+            <div
+              data-anim="zoom-in"
+              class="moon-glass rounded-2xl p-6 text-left"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  id="bank-1-nama"
+                  class="text-sm font-bold tracking-wider text-champagne"
+                  >BANK BCA</span
+                >
+                <span
+                  class="text-[10px] tracking-widest text-moon-200 uppercase"
+                  >Transfer</span
+                >
+              </div>
+              <p
+                id="bank-1-norek"
+                class="mt-3 font-mono text-xl font-semibold tracking-wider text-moon-100"
+              >
+                1234567890
+              </p>
+              <p id="bank-1-an" class="mt-1 text-xs text-moon-200">
+                a.n. Nadia Azzahra
+              </p>
+              <button
+                type="button"
+                data-copy-target="bank-1-norek"
+                class="btn-copy mt-4 w-full cursor-pointer rounded-xl bg-moon-800 py-2.5 text-xs font-medium text-champagne transition hover:bg-champagne hover:text-moon-950"
+              >
+                Salin Nomor Rekening
+              </button>
+            </div>
+
+            <!-- Kartu Bank 2 -->
+            <div
+              data-anim="zoom-in"
+              class="moon-glass rounded-2xl p-6 text-left"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  id="bank-2-nama"
+                  class="text-sm font-bold tracking-wider text-champagne"
+                  >Bank BCA</span
+                >
+                <span
+                  class="text-[10px] tracking-widest text-moon-200 uppercase"
+                  >Transfer</span
+                >
+              </div>
+              <p
+                id="bank-2-norek"
+                class="mt-3 font-mono text-xl font-semibold tracking-wider text-moon-100"
+              >
+                0987654321
+              </p>
+              <p id="bank-2-an" class="mt-1 text-xs text-moon-200">
+                a.n. Farhan Giovanni
+              </p>
+              <button
+                type="button"
+                data-copy-target="bank-2-norek"
+                data-copy="0987654321"
+                class="btn-copy mt-4 w-full cursor-pointer rounded-xl bg-moon-800 py-2.5 text-xs font-medium text-champagne transition hover:bg-champagne hover:text-moon-950"
+              >
+                Salin Nomor Rekening
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+         8. SECTION RSVP & UCAPAN DOA
+    ========================================================== -->
+      <section
+        id="section-rsvp"
+        class="relative bg-linear-to-b from-moon-900 to-moon-950 px-6 py-20"
+      >
+        <div class="mx-auto max-w-md space-y-8">
+          <div class="space-y-2 text-center">
+            <p class="text-xs tracking-[0.3em] text-champagne uppercase">
+              Confirmation &amp; Wishes
+            </p>
+            <h2 class="font-serif text-3xl font-semibold text-moon-100">
+              Konfirmasi Kehadiran
+            </h2>
+            <p class="text-xs text-moon-200">
+              Mohon kesediaan Bapak/Ibu/Saudara/i untuk mengisi konfirmasi
+              kehadiran dan doa restu.
+            </p>
+          </div>
+          <sejoly-rsvp
+            mode="demo"
+            supabase-url=""
+            supabase-key=""
+            table="rsvp"
+            client-id="ahmad-fatimah"
+          >
+          </sejoly-rsvp>
+        </div>
+      </section>
+
+      <!-- =========================================================
+         9. SECTION PENUTUP (DIAKHIRI SALAM ISLAMI)
+    ========================================================== -->
+      <section
+        id="section-penutup"
+        class="relative bg-moon-950 px-6 py-24 text-center"
+      >
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-linear-to-t from-moon-900/60 to-transparent"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-md space-y-6">
+          <p class="text-sm leading-relaxed text-moon-200">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+            Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
+            kedua mempelai.
+          </p>
+
+          <p class="text-sm font-medium text-moon-100">
+            Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.
+          </p>
+
+          <div class="pt-4">
+            <p class="text-xs tracking-[0.25em] text-moon-200 uppercase">
+              Kami yang berbahagia
+            </p>
+            <h2
+              id="penutup-nama-mempelai"
+              class="mt-2 font-serif text-3xl font-bold text-champagne"
+            >
+              Nadia &amp; Farhan
+            </h2>
+            <p class="mt-1 text-xs text-moon-200">
+              Beserta Keluarga Besar Kedua Mempelai
+            </p>
+          </div>
+
+          <!-- Salam Islami Penutup -->
+          <div class="border-t border-champagne/20 pt-8">
+            <p class="font-serif text-lg font-semibold italic text-champagne">
+              Wassalamu’alaikum Warahmatullahi Wabarakatuh
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tombol Kontrol Audio Mengambang (Dikontrol oleh audio.js) -->
+    <button
+      id="btn-audio"
+      type="button"
+      aria-label="Putar atau Jeda Musik"
+      class="moon-glass fixed right-5 bottom-5 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-champagne shadow-lg transition hover:scale-105"
+    >
+      <span id="ikon-audio" class="text-xs font-bold">♪</span>
+    </button>
+
+    <!-- Pemanggilan File JS Terpisah Anda -->
+    <script type="module" src="./data-undangan.js" defer></script>
+    <script type="module" src="../core/utilitas.js" defer></script>
+    <script type="module" src="../core/animasi.js" defer></script>
+    <script type="module" src="../core/countdown.js" defer></script>
+    <script type="module" src="../core/audio.js" defer></script>
+    <script type="module" src="../core/rsvp.js" defer></script>
+  </body>
+</html>

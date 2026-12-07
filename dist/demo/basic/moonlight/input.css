@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "../core/basic-base.css";
+@source "../moonlight/index.html";
+
+@theme {
+  /* Palet Warna Moonlight */
+  --color-moon-950: #060b19; /* Midnight deepest */
+  --color-moon-900: #0b132b; /* Primary moonlight dark */
+  --color-moon-800: #1c2541; /* Secondary slate blue */
+  --color-moon-700: #3a506b; /* Muted moonlight blue */
+  --color-moon-200: #cbd5e1; /* Silver mist text */
+  --color-moon-100: #f1f5f9; /* Bright starlight */
+  --color-champagne: #e2c799; /* Aksen emas bulan lembut */
+  --color-champagne-dark: #c5a46d;
+
+  /* Tipografi */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-script: "Engagement", cursive;
+}
+
+@layer base {
+  /* Efek Glassmorphism bernuansa Moonlight */
+  .moon-glass {
+    background: rgba(28, 37, 65, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 199, 153, 0.2);
+  }
+
+  /* Kilau lembut di belakang foto */
+  .moon-glow {
+    background-color: rgba(253, 230, 138, 0.5);
+    border-radius: 9999px;
+    filter: blur(60px);
+    border: none;
+    pointer-events: none;
+  }
+}
