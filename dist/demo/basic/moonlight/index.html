@@ -556,23 +556,29 @@
       >
         <div class="mx-auto max-w-md space-y-8">
           <div class="space-y-2 text-center">
-            <p class="text-xs tracking-[0.3em] text-champagne uppercase">
+            <p
+              data-anim="zoom-in"
+              class="text-xs tracking-[0.3em] text-champagne uppercase"
+            >
               Confirmation &amp; Wishes
             </p>
-            <h2 class="font-serif text-3xl font-semibold text-moon-100">
+            <h2
+              data-anim="fade-right"
+              class="font-serif text-3xl font-semibold text-moon-100"
+            >
               Konfirmasi Kehadiran
             </h2>
-            <p class="text-xs text-moon-200">
+            <p data-anim="fade-left" class="text-xs text-moon-200">
               Mohon kesediaan Bapak/Ibu/Saudara/i untuk mengisi konfirmasi
               kehadiran dan doa restu.
             </p>
           </div>
           <sejoly-rsvp
-            mode="demo"
+            demo="false"
+            client-id="CLN-001"
+            wedding-id="nadia-farhan"
             supabase-url=""
             supabase-key=""
-            table="rsvp"
-            client-id="ahmad-fatimah"
           >
           </sejoly-rsvp>
         </div>
@@ -590,33 +596,40 @@
         ></div>
 
         <div class="relative z-10 mx-auto max-w-md space-y-6">
-          <p class="text-sm leading-relaxed text-moon-200">
+          <p
+            data-anim="fade-right"
+            class="text-sm leading-relaxed text-moon-200"
+          >
             Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
             Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
             kedua mempelai.
           </p>
 
-          <p class="text-sm font-medium text-moon-100">
+          <p data-anim="fade-left" class="text-sm font-medium text-moon-100">
             Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.
           </p>
 
           <div class="pt-4">
-            <p class="text-xs tracking-[0.25em] text-moon-200 uppercase">
+            <p
+              data-anim="fade-right"
+              class="text-xs tracking-[0.25em] text-moon-200 uppercase"
+            >
               Kami yang berbahagia
             </p>
             <h2
+              data-anim="zoom-in"
               id="penutup-nama-mempelai"
               class="mt-2 font-serif text-3xl font-bold text-champagne"
             >
               Nadia &amp; Farhan
             </h2>
-            <p class="mt-1 text-xs text-moon-200">
+            <p data-anim="fade-left" class="mt-1 text-xs text-moon-200">
               Beserta Keluarga Besar Kedua Mempelai
             </p>
           </div>
 
           <!-- Salam Islami Penutup -->
-          <div class="border-t border-champagne/20 pt-8">
+          <div data-anim="zoom-in" class="border-t border-champagne/20 pt-8">
             <p class="font-serif text-lg font-semibold italic text-champagne">
               Wassalamu’alaikum Warahmatullahi Wabarakatuh
             </p>
@@ -625,17 +638,6 @@
       </section>
     </main>
 
-    <!-- Tombol Kontrol Audio Mengambang (Dikontrol oleh audio.js) -->
-    <button
-      id="btn-audio"
-      type="button"
-      aria-label="Putar atau Jeda Musik"
-      class="moon-glass fixed right-5 bottom-5 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-champagne shadow-lg transition hover:scale-105"
-    >
-      <span id="ikon-audio" class="text-xs font-bold">♪</span>
-    </button>
-
-    <!-- Pemanggilan File JS Terpisah Anda -->
     <script type="module" src="./data-undangan.js" defer></script>
     <script type="module" src="../core/utilitas.js" defer></script>
     <script type="module" src="../core/animasi.js" defer></script>

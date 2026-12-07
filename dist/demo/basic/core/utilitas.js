@@ -34,7 +34,7 @@ export function initBukaUndangan() {
       "opacity-0",
       "pointer-events-none",
     );
-    body.classList.remove("overflow-hidden");
+    body.classList.remove("h-dvh", "overflow-hidden", "touch-none");
 
     // 2. Jalankan audio secara aman
     try {
