@@ -24,6 +24,7 @@ class SejolyRsvp extends HTMLElement {
 
   connectedCallback() {
     this.render();
+    this.autoFillGuestName();
     this.initScrollAnimation();
     this.loadData();
   }
@@ -35,6 +36,46 @@ class SejolyRsvp extends HTMLElement {
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
+    }
+  }
+
+  getGuestNameFromUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlName =
+        params.get("to") ||
+        params.get("tamu") ||
+        params.get("kepada") ||
+        params.get("guest");
+      if (urlName) return urlName.trim();
+
+      const attrName = this.getAttribute("guest-name");
+      if (attrName) return attrName.trim();
+
+      const domGuest = document.querySelector(
+        "#nama-tamu, .nama-tamu, [data-guest-name]",
+      );
+      if (
+        domGuest &&
+        domGuest.textContent.trim() !== "" &&
+        domGuest.textContent.trim().toLowerCase() !== "tamu undangan"
+      ) {
+        return domGuest.textContent.trim();
+      }
+
+      return "";
+    } catch {
+      return "";
+    }
+  }
+
+  autoFillGuestName() {
+    if (!this.submittedEntry) {
+      const guestName = this.getGuestNameFromUrl();
+      const inputNama = this.shadowRoot.getElementById("input-nama");
+      if (guestName && inputNama) {
+        inputNama.value = guestName;
+      }
     }
   }
 

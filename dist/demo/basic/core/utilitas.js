@@ -20,6 +20,66 @@ export function ambilNamaTamu() {
     inputRsvp.value = namaBersih;
   }
 }
+
+export function getFormattedGuestName(defaultText = "") {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    // Mendukung berbagai variasi parameter umum (?to=, ?tamu=, ?kepada=, ?guest=)
+    const rawName =
+      params.get("to") ||
+      params.get("tamu") ||
+      params.get("kepada") ||
+      params.get("guest");
+
+    if (!rawName) return defaultText;
+
+    // Ubah tanda '+' menjadi spasi, rapikan spasi ganda, dan decode karakter khusus
+    const cleanedName = decodeURIComponent(rawName.replace(/\+/g, " "))
+      .replace(/\s+/g, " ")
+      .trim();
+
+    return cleanedName || defaultText;
+  } catch (error) {
+    console.warn("Gagal memproses parameter nama tamu:", error);
+    return defaultText;
+  }
+}
+
+export function initGuestSync(options = {}) {
+  const {
+    guestSelector = "#nama-tamu, .nama-tamu, [data-guest-name]",
+    rsvpSelector = "sejoly-rsvp",
+    fallbackDisplay = "Tamu Undangan",
+  } = options;
+
+  const guestName = getFormattedGuestName("");
+
+  // 1. Update tampilan "Kepada Yth" di halaman HTML
+  const guestElements = document.querySelectorAll(guestSelector);
+  guestElements.forEach((el) => {
+    el.textContent = guestName || fallbackDisplay;
+  });
+
+  // 2. Sinkronkan ke komponen <sejoly-rsvp> (hanya jika ada nama tamu di URL)
+  if (guestName) {
+    const rsvpElement = document.querySelector(rsvpSelector);
+    if (rsvpElement) {
+      rsvpElement.setAttribute("guest-name", guestName);
+
+      // Jika Shadow DOM <sejoly-rsvp> sudah dirender lebih dulu, langsung isi inputnya
+      if (rsvpElement.shadowRoot) {
+        const inputNama = rsvpElement.shadowRoot.getElementById("input-nama");
+        // Pastikan tidak menimpa jika tamu sedang mengedit ucapan lama
+        if (inputNama && !rsvpElement.submittedEntry) {
+          inputNama.value = guestName;
+        }
+      }
+    }
+  }
+
+  return guestName;
+}
+
 export function initBukaUndangan() {
   const btnBuka = document.getElementById("btn-buka-undangan");
   const sampul = document.getElementById("section-sampul");
@@ -116,6 +176,7 @@ export function initAmplopDigital() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initBukaUndangan();
+  initGuestSync();
   ambilNamaTamu();
   initAmplopDigital();
 });
