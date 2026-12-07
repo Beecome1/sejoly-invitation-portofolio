@@ -23,20 +23,52 @@ export function ambilNamaTamu() {
 export function initBukaUndangan() {
   const btnBuka = document.getElementById("btn-buka-undangan");
   const sampul = document.getElementById("section-sampul");
+  const html = document.documentElement;
   const body = document.body;
 
   if (!btnBuka || !sampul) return;
 
+  // 1. Pastikan posisi kembali ke atas saat halaman di-refresh
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
+
+  // 2. Kunci scroll total sejak awal (mengatasi tembus touch-scroll di HP)
+  const kunciScroll = () => {
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.inset = "0";
+    body.style.width = "100%";
+    body.style.touchAction = "none";
+  };
+
+  const bukaKunciScroll = () => {
+    html.style.overflow = "";
+    body.style.overflow = "";
+    body.style.position = "";
+    body.style.inset = "";
+    body.style.width = "";
+    body.style.touchAction = "";
+  };
+
+  // Jalankan kunci scroll segera
+  kunciScroll();
+
   btnBuka.addEventListener("click", () => {
-    // 1. Buka layar sampul & buka kunci scroll
+    // 3. Buka kunci scroll & pastikan posisi di paling atas
+    bukaKunciScroll();
+    window.scrollTo(0, 0);
+
+    // 4. Buka layar sampul dengan animasi slide ke atas
     sampul.classList.add(
       "-translate-y-full",
       "opacity-0",
       "pointer-events-none",
     );
-    body.classList.remove("h-dvh", "overflow-hidden", "touch-none");
 
-    // 2. Jalankan audio secara aman
+    // 5. Jalankan audio secara aman
     try {
       const playerAudio = document.querySelector("sejoly-audio");
       if (playerAudio && typeof playerAudio.play === "function") {

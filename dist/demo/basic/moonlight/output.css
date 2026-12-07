@@ -526,6 +526,9 @@
   .h-72 {
     height: calc(var(--spacing) * 72);
   }
+  .h-\[100dvh\] {
+    height: 100dvh;
+  }
   .h-auto {
     height: auto;
   }
