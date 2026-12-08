@@ -16,7 +16,7 @@ export const DATA_UNDANGAN = {
 
   pria: {
     nama: "Ahmad Fauzan",
-    foto: "./assets/img/foto-mempelai-wanita.webp",
+    foto: "./assets/img/foto-mempelai-pria.webp",
     ortu: "Putra Kedua dari Bapak H. Abdullah & Ibu Hj. Khadijah",
     igUsername: "@fatimahazzahra",
     igUrl: "https://instagram.com/ahmadfauzan",
