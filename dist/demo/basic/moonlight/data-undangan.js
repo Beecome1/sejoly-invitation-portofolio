@@ -10,16 +10,16 @@ export const DATA_UNDANGAN = {
     nama: "Nadia Putri",
     foto: "./assets/img/foto-mempelai-wanita.webp",
     ortu: "Putri Pertama dari Bapak Ridwan Kamil dan Ibu Siti Aminah",
-    igUsername: "@fatimahpputri",
-    igUrl: "https://instagram.com/fatimahapputri",
+    igUsername: "@nadiaaputri",
+    igUrl: "https://instagram.com",
   },
 
   pria: {
     nama: "Farhan Giovanni",
     foto: "./assets/img/foto-mempelai-pria.webp",
     ortu: "Putra Kedua dari Bapak H. Abdullah & Ibu Hj. Khadijah",
-    igUsername: "@fatimahazzahra",
-    igUrl: "https://instagram.com/ahmadfauzan",
+    igUsername: "@faarhangio",
+    igUrl: "https://instagram.com",
   },
   acara: {
     akadTanggal: "Sabtu, 07 Januari 2027",

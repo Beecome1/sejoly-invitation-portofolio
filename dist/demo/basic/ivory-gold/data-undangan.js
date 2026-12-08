@@ -11,7 +11,7 @@ export const DATA_UNDANGAN = {
     foto: "./assets/img/foto-mempelai-wanita.webp",
     ortu: "Putri Pertama dari Bapak Ridwan Kamil dan Ibu Siti Aminah",
     igUsername: "@fatimahpputri",
-    igUrl: "https://instagram.com/fatimahapputri",
+    igUrl: "https://instagram.com",
   },
 
   pria: {
@@ -19,7 +19,7 @@ export const DATA_UNDANGAN = {
     foto: "./assets/img/foto-mempelai-pria.webp",
     ortu: "Putra Kedua dari Bapak H. Abdullah & Ibu Hj. Khadijah",
     igUsername: "@fatimahazzahra",
-    igUrl: "https://instagram.com/ahmadfauzan",
+    igUrl: "https://instagram.com",
   },
   acara: {
     akadWaktu: "Sabtu, 09 Januari 2027 • 09.00 WIB",

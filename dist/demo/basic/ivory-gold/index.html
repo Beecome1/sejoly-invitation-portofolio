@@ -35,12 +35,15 @@
         class="absolute inset-4 rounded-2xl border border-gold/40 pointer-events-none"
       ></div>
 
-      <p class="mb-4 text-xs uppercase tracking-[0.3em] text-amber-300">
+      <p
+        data-anim="fade-right"
+        class="mb-4 text-xs uppercase tracking-[0.3em] text-amber-300"
+      >
         The Wedding of
       </p>
 
       <!-- Foto Mempelai Lingkaran di Tengah -->
-      <div class="relative mb-6 h-56 w-56 p-1.5">
+      <div data-anim="zoom-in" class="relative mb-6 h-56 w-56 p-1.5">
         <img
           id="foto-sampul"
           src="./assets/img/foto-sampul.webp"
@@ -50,15 +53,19 @@
       </div>
 
       <h1
+        data-anim="fade-left"
         id="sampul-nama-mempelai"
-        class="font-wedding text-5xl font-semibold text-white sm:text-4xl"
+        class="font-wedding text-4xl font-semibold text-white sm:text-5xl"
       >
         Fatimah & Ahmad
       </h1>
 
       <div class="mt-6 rounded-2xl px-6 py-4 backdrop-blur-xs">
-        <p class="text-xs text-white">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <p data-anim="fade-up" class="text-sm text-white">
+          Kepada Yth. Bapak/Ibu/Saudara/i
+        </p>
         <p
+          data-anim="zoom-in"
           id="nama-tamu"
           class="mt-5 text-2xl font-bold font-serif text-amber-300"
         >
@@ -67,6 +74,7 @@
       </div>
 
       <button
+        data-anim="fade-right"
         id="btn-buka-undangan"
         class="mt-8 rounded-full bg-gold px-8 py-3 text-sm font-medium tracking-wider text-ivory shadow-md transition hover:bg-gold-dark active:scale-95"
       >
