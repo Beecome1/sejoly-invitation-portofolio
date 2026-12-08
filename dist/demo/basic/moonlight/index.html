@@ -27,61 +27,168 @@
       icon-play="../../../../assets/img/hourglass-split.svg"
     >
     </sejoly-audio>
+
     <!-- =========================================================
        1. SECTION SAMPUL (COVER OVERLAY)
   ========================================================== -->
+    <!-- =========================================================
+       1. SECTION SAMPUL (COVER OVERLAY + ORNAMEN ELEGAN)
+  ========================================================== -->
     <section
       id="section-sampul"
-      class="fixed inset-0 z-50 w-full overflow-hidden flex flex-col items-center justify-between bg-linear-to-b from-moon-950 via-moon-900 to-moon-950 px-6 py-12 text-center transition-all duration-1000"
+      class="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-linear-to-b from-moon-950 via-moon-900 to-moon-950 px-6 py-12 text-center transition-all duration-1000"
     >
-      <!-- Dekorasi Cahaya Bulan -->
+      <!-- Ornamen Background: Cahaya Bulan & Lingkaran Orbit Tipis -->
       <div
-        class="pointer-events-none absolute top-1/4 h-72 w-72 rounded-full bg-moon-700/20 blur-3xl"
-      ></div>
-
-      <!-- Header Sampul -->
-      <div class="relative z-10 space-y-2">
-        <p class="text-xs tracking-[0.35em] text-champagne uppercase">
-          The Wedding Of
-        </p>
-        <h1
-          id="sampul-nama-mempelai"
-          class="font-script text-4xl tracking-wide text-moon-100 sm:text-5xl"
-        >
-          Nadia &amp; Farhan
-        </h1>
+        class="pointer-events-none absolute inset-0 flex items-center justify-center"
+      >
+        <!-- Cahaya Pendar Bulan -->
+        <div class="h-80 w-80 rounded-full bg-moon-700/20 blur-3xl"></div>
+        <!-- Lingkaran Orbit Luar -->
+        <div
+          data-anim="zoom-in"
+          class="absolute h-110 w-110 rounded-full border border-champagne/10 sm:h-130 sm:w-130"
+        ></div>
+        <!-- Lingkaran Orbit Dalam (Garis Putus-Putus Halus) -->
+        <div
+          data-anim="zoom-in"
+          class="absolute h-85 w-85 rounded-full border border-dashed border-champagne/15 sm:h-100 sm:w-100"
+        ></div>
       </div>
 
-      <!-- Foto Mempelai di Tengah -->
-      <div class="relative z-10 my-6 flex flex-col items-center">
-        <div class="relative h-56 w-56 overflow-hidden rounded-full p-1.5">
-          <img
-            id="foto-sampul"
-            src="./assets/img/foto-sampul.webp"
-            alt="Foto Mempelai"
-            class="h-full w-full rounded-t-full object-cover"
+      <!-- Ornamen Bingkai Garis Tipis di Sekeliling Layar -->
+      <div
+        class="pointer-events-none absolute inset-4 rounded-3xl border border-champagne/15 sm:inset-6"
+      >
+        <!-- Ornamen Sudut Kiri Atas -->
+        <svg
+          class="absolute -top-px -left-px h-12 w-12 text-champagne/40"
+          viewBox="0 0 48 48"
+          fill="none"
+        >
+          <path
+            d="M1 47V17C1 8.16344 8.16344 1 17 1H47"
+            stroke="currentColor"
+            stroke-width="1"
           />
-        </div>
+          <circle cx="10" cy="10" r="1.5" fill="currentColor" />
+        </svg>
+        <!-- Ornamen Sudut Kanan Atas -->
+        <svg
+          class="absolute -top-px -right-px h-12 w-12 text-champagne/40"
+          viewBox="0 0 48 48"
+          fill="none"
+        >
+          <path
+            d="M47 47V17C47 8.16344 39.8366 1 31 1H1"
+            stroke="currentColor"
+            stroke-width="1"
+          />
+          <circle cx="38" cy="10" r="1.5" fill="currentColor" />
+        </svg>
+        <!-- Ornamen Sudut Kiri Bawah -->
+        <svg
+          class="absolute -bottom-px -left-px h-12 w-12 text-champagne/40"
+          viewBox="0 0 48 48"
+          fill="none"
+        >
+          <path
+            d="M1 1V31C1 39.8366 8.16344 47 17 47H47"
+            stroke="currentColor"
+            stroke-width="1"
+          />
+          <circle cx="10" cy="38" r="1.5" fill="currentColor" />
+        </svg>
+        <!-- Ornamen Sudut Kanan Bawah -->
+        <svg
+          class="absolute -right-px -bottom-px h-12 w-12 text-champagne/40"
+          viewBox="0 0 48 48"
+          fill="none"
+        >
+          <path
+            d="M47 1V31C47 39.8366 39.8366 47 31 47H1"
+            stroke="currentColor"
+            stroke-width="1"
+          />
+          <circle cx="38" cy="38" r="1.5" fill="currentColor" />
+        </svg>
       </div>
 
-      <!-- Info Tamu & Tombol Buka -->
-      <div class="relative z-10 w-full max-w-sm space-y-5">
-        <div class="moon-glass rounded-2xl px-5 py-4">
-          <p class="text-xs text-moon-200">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+      <!-- Seluruh Konten Terpusat di Tengah -->
+      <div
+        class="relative z-10 flex w-full max-w-sm flex-col items-center space-y-8"
+      >
+        <!-- Inisial Nama Mempelai -->
+        <div class="flex flex-col items-center space-y-7">
           <p
-            id="nama-tamu"
-            class="mt-1 font-serif text-xl font-semibold text-champagne"
+            id="sampul-inisial-mempelai"
+            class="font-serif text-6xl font-semibold tracking-[0.2em] text-moon-200 sm:text-5xl"
           >
-            Tamu Undangan
+            <span data-anim="fade-right" class="inline-block">N</span
+            ><span
+              data-anim="zoom-in"
+              class="inline-block font-light text-moon-100"
+              >|</span
+            ><span data-anim="fade-left" class="inline-block">F</span>
           </p>
+          <!-- Garis Pemisah Tipis dengan Titik Berlian di Tengah -->
+          <div class="flex items-center gap-2">
+            <span
+              data-anim="fade-right"
+              class="inline-block h-px w-10 bg-linear-to-r from-transparent to-champagne/50"
+            ></span>
+            <span
+              data-anim="zoom-in"
+              class="inline-block h-1.5 w-1.5 rotate-45 bg-champagne/70"
+            ></span>
+            <span
+              data-anim="fade-left"
+              class="inline-block h-px w-10 bg-linear-to-l from-transparent to-champagne/50"
+            ></span>
+          </div>
         </div>
 
-        <button
-          id="btn-buka-undangan"
-          class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-champagne px-8 py-3.5 text-sm font-semibold tracking-wider text-moon-950 shadow-lg shadow-champagne/20 transition hover:bg-champagne-dark"
-        >
-          <span>Buka Undangan</span>
-        </button>
+        <!-- The Wedding Of & Nama Mempelai -->
+        <div class="space-y-2.5">
+          <p
+            data-anim="fade-up"
+            class="text-xs tracking-[0.35em] text-moon-200 uppercase"
+          >
+            The Wedding Of
+          </p>
+          <h1
+            data-anim="zoom-in"
+            id="sampul-nama-mempelai"
+            class="font-script text-6xl tracking-wide text-champagne sm:text-5xl pt-3"
+          >
+            Nadia &amp; Farhan
+          </h1>
+        </div>
+
+        <!-- Info Tamu & Tombol Buka Undangan -->
+        <div class="w-full space-y-5 pt-2">
+          <div data-anim="fade-up" class="moon-glass rounded-2xl px-5 py-4">
+            <p class="text-xs text-moon-200">
+              Kepada Yth. Bapak/Ibu/Saudara/i:
+            </p>
+            <p
+              data-anim="zoom-in"
+              id="nama-tamu"
+              class="mt-1 font-serif text-xl font-semibold text-champagne"
+            >
+              Tamu Undangan
+            </p>
+          </div>
+
+          <button
+            data-anim="zoom-in"
+            id="btn-buka-undangan"
+            type="button"
+            class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-champagne px-8 py-3.5 text-sm font-semibold tracking-wider text-moon-950 shadow-lg shadow-champagne/20 transition hover:bg-champagne-dark"
+          >
+            <span>Buka Undangan</span>
+          </button>
+        </div>
       </div>
     </section>
 
