@@ -45,7 +45,7 @@ body {
 
 /* Memastikan smooth scroll */
 
-/* 1. Kunci ukuran dasar rem & cegah browser HP memperbesar teks sepihak */
+/* 1. Kunci skala dasar rem agar pengaturan font besar di HP tidak merusak proporsi kartu */
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
@@ -53,21 +53,27 @@ html {
   scroll-behavior: smooth;
 }
 
-/* 2. Berikan fallback berurutan untuk browser yang belum mendukung dvh */
+/* 2. Fallback tinggi layar berurutan untuk browser modern maupun browser bawaan HP versi lama */
 .viewport-lock {
   height: 100vh;
   height: 100svh;
   height: 100dvh;
 }
 
-/* 3. Perbaiki bug sudut rounded-3xl + backdrop-blur + animasi di Safari iOS */
+/* 3. Perbaiki bug sudut membulat (rounded-3xl) + backdrop-blur + animasi 3D di Safari iOS */
 [data-tab-panel],
-#sampul-card {
+#sampul-card,
+[data-gallery-item] {
+  isolation: isolate;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   transform: translateZ(0);
 }
 
+/* 4. Ruang aman bawah untuk bilah gestur iPhone (Home Indicator) */
+.safe-bottom-bar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
 /* =========================================================
    TAMBAHAN ANIMASI KOMPLEKS (3D, CLIP-PATH, BLUR & STAGGER)
    ========================================================= */
