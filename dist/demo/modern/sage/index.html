@@ -59,7 +59,7 @@
           aria-hidden="true"
           viewBox="0 0 180 240"
           fill="none"
-          class="absolute top-0 left-0 w-32 sm:w-44 h-auto opacity-30 pointer-events-none"
+          class="animate-leaf-sway absolute -top-2 -left-1 w-32 sm:w-44 h-auto opacity-30 pointer-events-none"
         >
           <path
             d="M-8 10C26 30 52 60 68 100"
@@ -85,7 +85,7 @@
           aria-hidden="true"
           viewBox="0 0 160 140"
           fill="none"
-          class="absolute bottom-0 left-0 w-28 sm:w-36 h-auto opacity-25 pointer-events-none"
+          class="animate-leaf-sway absolute bottom-0 left-0 w-28 sm:w-36 h-auto opacity-25 pointer-events-none"
         >
           <path
             d="M-6 144C22 118 48 94 76 82"
@@ -114,7 +114,7 @@
           aria-hidden="true"
           viewBox="0 0 180 240"
           fill="none"
-          class="absolute top-0 right-0 w-32 sm:w-44 h-auto opacity-30 pointer-events-none"
+          class="animate-leaf-sway-delayed absolute -top-1 -right-1 w-32 sm:w-44 h-auto opacity-30 pointer-events-none"
         >
           <path
             d="M188 10C154 30 128 60 112 100"
@@ -143,7 +143,7 @@
           aria-hidden="true"
           viewBox="0 0 160 140"
           fill="none"
-          class="absolute bottom-0 right-0 w-28 sm:w-36 h-auto opacity-25 pointer-events-none"
+          class="animate-leaf-sway-delayed absolute bottom-0 right-0 w-28 sm:w-36 h-auto opacity-25 pointer-events-none"
         >
           <path
             d="M166 144C138 118 112 94 84 82"
@@ -251,6 +251,7 @@
     <!-- Viewport Konten Utama (Tanpa Scroll Halaman) -->
     <main
       data-anim="zoom-in"
+      data-anim-delay="1"
       id="tab-viewport"
       class="relative z-10 flex-1 min-h-0 w-full max-w-3xl mx-auto overflow-hidden px-3 py-3 sm:px-6 sm:py-6"
     >
@@ -264,16 +265,14 @@
       >
         <!-- DEKORASI DEDAUNAN JATUH DI DALAM SUDUT KARTU -->
         <div
-          data-anim-delay="1"
           aria-hidden="true"
           class="pointer-events-none absolute inset-0 overflow-hidden z-0"
         >
           <!-- Sudut Kiri Atas & Helai Daun Jatuh -->
           <svg
-            data-anim="fade-right"
             viewBox="0 0 190 340"
             fill="none"
-            class="absolute top-0 left-0 w-32 sm:w-44 h-auto opacity-80"
+            class="animate-leaf-sway absolute top-0 left-0 w-32 sm:w-44 h-auto opacity-80"
           >
             <!-- Ranting Sudut Kiri Atas -->
             <path
@@ -306,10 +305,9 @@
 
           <!-- Sudut Kanan Atas & Helai Daun Jatuh -->
           <svg
-            data-anim="fade-left"
             viewBox="0 0 190 340"
             fill="none"
-            class="absolute top-0 right-0 w-32 sm:w-44 h-auto opacity-80"
+            class="animate-leaf-sway-delayed absolute top-0 right-0 w-32 sm:w-44 h-auto opacity-80"
           >
             <!-- Ranting Sudut Kanan Atas -->
             <path
@@ -342,10 +340,9 @@
 
           <!-- Sudut Kiri Bawah -->
           <svg
-            data-anim="fade-right"
             viewBox="0 0 150 120"
             fill="none"
-            class="absolute bottom-0 left-0 w-28 sm:w-36 h-auto opacity-70"
+            class="animate-leaf-sway absolute bottom-0 left-0 w-28 sm:w-36 h-auto opacity-70"
           >
             <path
               d="M-4 124C20 102 44 82 70 72"
@@ -372,7 +369,7 @@
             data-anim="fade-left"
             viewBox="0 0 150 120"
             fill="none"
-            class="absolute bottom-0 right-0 w-28 sm:w-36 h-auto opacity-70"
+            class="animate-leaf-sway-delayed absolute bottom-0 right-0 w-28 sm:w-36 h-auto opacity-70"
           >
             <path
               d="M154 124C130 102 106 82 80 72"
@@ -573,77 +570,280 @@
       </section>
 
       <!-- =========================================================
-         TAB 2: LOVE STORY
+         2. TAB STORY (KISAH CINTA + ORNAMEN BUNGA SUDUT & JUDUL)
          ========================================================= -->
       <section
         id="section-story"
         data-tab-panel="story"
         class="hidden relative h-full w-full flex-col bg-white/80 backdrop-blur-sm border border-sage-200/80 rounded-3xl shadow-sm overflow-hidden"
       >
-        <!-- Pembungkus Utama: overflow-hidden & justify-between (bukan justify-center) -->
+        <!-- DEKORASI ORNAMEN BUNGA SUDUT (ABSOLUTE, TIDAK MEMENGARUHI TINGGI KARTU) -->
+        <!-- Bunga Sudut Kiri Atas -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 180 180"
+          fill="none"
+          class="animate-leaf-sway absolute top-0 left-0 w-24 sm:w-36 h-auto opacity-55 pointer-events-none z-0"
+        >
+          <path
+            d="M-6 18C34 26 66 52 84 92"
+            stroke="#BFA37A"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+          <path
+            d="M12 4C36 22 50 48 54 80"
+            stroke="#93AC98"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+          <!-- Dedaunan Sage -->
+          <path
+            d="M26 26C38 14 54 15 61 24C49 31 35 31 26 26Z"
+            fill="#93AC98"
+          />
+          <path
+            d="M21 31C12 44 14 60 23 67C30 55 29 41 21 31Z"
+            fill="#B7C9BA"
+          />
+          <path
+            d="M51 48C64 38 79 41 85 50C72 56 59 55 51 48Z"
+            fill="#77947D"
+          />
+          <path
+            d="M46 54C38 67 40 82 48 88C55 76 54 63 46 54Z"
+            fill="#B7C9BA"
+          />
+          <!-- Kuntum Bunga Champagne -->
+          <g transform="translate(36, 36)">
+            <circle cx="0" cy="-7" r="4.5" fill="#E8D8C0" />
+            <circle cx="6.5" cy="-2" r="4.5" fill="#DFC8A6" />
+            <circle cx="4" cy="5.5" r="4.5" fill="#E8D8C0" />
+            <circle cx="-4" cy="5.5" r="4.5" fill="#DFC8A6" />
+            <circle cx="-6.5" cy="-2" r="4.5" fill="#E8D8C0" />
+            <circle cx="0" cy="0" r="2.8" fill="#BFA37A" />
+          </g>
+          <circle cx="72" cy="70" r="2.5" fill="#BFA37A" />
+        </svg>
+
+        <!-- Bunga Sudut Kanan Atas -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 180 180"
+          fill="none"
+          class="animate-leaf-sway-delayed absolute top-0 right-0 w-24 sm:w-36 h-auto opacity-55 pointer-events-none z-0"
+        >
+          <path
+            d="M186 18C146 26 114 52 96 92"
+            stroke="#BFA37A"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+          <path
+            d="M168 4C144 22 130 48 126 80"
+            stroke="#93AC98"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+          <!-- Dedaunan Sage -->
+          <path
+            d="M154 26C142 14 126 15 119 24C131 31 145 31 154 26Z"
+            fill="#93AC98"
+          />
+          <path
+            d="M159 31C168 44 166 60 157 67C150 55 151 41 159 31Z"
+            fill="#B7C9BA"
+          />
+          <path
+            d="M129 48C116 38 101 41 95 50C108 56 121 55 129 48Z"
+            fill="#77947D"
+          />
+          <path
+            d="M134 54C142 67 140 82 132 88C125 76 126 63 134 54Z"
+            fill="#B7C9BA"
+          />
+          <!-- Kuntum Bunga Champagne -->
+          <g transform="translate(144, 36)">
+            <circle cx="0" cy="-7" r="4.5" fill="#E8D8C0" />
+            <circle cx="6.5" cy="-2" r="4.5" fill="#DFC8A6" />
+            <circle cx="4" cy="5.5" r="4.5" fill="#E8D8C0" />
+            <circle cx="-4" cy="5.5" r="4.5" fill="#DFC8A6" />
+            <circle cx="-6.5" cy="-2" r="4.5" fill="#E8D8C0" />
+            <circle cx="0" cy="0" r="2.8" fill="#BFA37A" />
+          </g>
+          <circle cx="108" cy="70" r="2.5" fill="#BFA37A" />
+        </svg>
+
+        <!-- Bunga Sudut Kiri Bawah -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 150 130"
+          fill="none"
+          class="animate-leaf-sway-delayed absolute bottom-0 left-0 w-20 sm:w-32 h-auto opacity-45 pointer-events-none z-0"
+        >
+          <path
+            d="M-6 132C22 106 48 86 78 76"
+            stroke="#BFA37A"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M22 108C16 93 22 79 31 75C35 87 30 100 22 108Z"
+            fill="#93AC98"
+          />
+          <path
+            d="M43 93C55 99 69 96 75 87C63 83 51 85 43 93Z"
+            fill="#B7C9BA"
+          />
+          <circle cx="28" cy="112" r="3.5" fill="#DFC8A6" />
+          <circle cx="28" cy="112" r="1.5" fill="#BFA37A" />
+        </svg>
+
+        <!-- Bunga Sudut Kanan Bawah -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 150 130"
+          fill="none"
+          class="animate-leaf-sway absolute bottom-0 right-0 w-20 sm:w-32 h-auto opacity-45 pointer-events-none z-0"
+        >
+          <path
+            d="M156 132C128 106 102 86 72 76"
+            stroke="#BFA37A"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M128 108C134 93 128 79 119 75C115 87 120 100 128 108Z"
+            fill="#93AC98"
+          />
+          <path
+            d="M107 93C95 99 81 96 75 87C87 83 99 85 107 93Z"
+            fill="#B7C9BA"
+          />
+          <circle cx="122" cy="112" r="3.5" fill="#DFC8A6" />
+          <circle cx="122" cy="112" r="1.5" fill="#BFA37A" />
+        </svg>
+
+        <!-- KONTEN UTAMA TAB STORY -->
         <div
           class="relative z-10 h-full w-full flex flex-col items-center justify-between px-4 py-3.5 sm:px-8 sm:py-7 overflow-hidden"
         >
-          <!-- Header Tab -->
-          <header
-            data-anim="blur-up"
-            data-anim-delay="1"
-            class="w-full text-center shrink-0 mb-2 sm:mb-5"
-          >
+          <!-- Header Tab + Ornamen Bunga di Bawah "Kisah Cinta Kami" -->
+          <header class="w-full text-center shrink-0 mb-1.5 sm:mb-4">
             <span
+              data-anim="blur-down"
+              data-anim-delay="5"
               class="block text-[9px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-sage-600"
             >
               Our Journey
             </span>
             <h2
+              data-anim="zoom-in"
+              data-anim-delay="5"
               class="font-serif text-xl sm:text-3xl font-semibold text-sage-900 leading-tight mt-0.5"
             >
               Kisah Cinta Kami
             </h2>
+
+            <!-- Ornamen Bunga Pembatas Bawah Judul -->
             <div
-              class="flex items-center justify-center gap-2 mt-1.5 w-28 sm:w-36 mx-auto"
+              class="flex items-center justify-center mt-1 sm:mt-2"
+              aria-hidden="true"
             >
-              <span
-                class="h-px flex-1 bg-gradient-to-r from-transparent to-champagne/80"
-              ></span>
-              <span class="w-1.5 h-1.5 rotate-45 bg-champagne"></span>
-              <span
-                class="h-px flex-1 bg-gradient-to-l from-transparent to-champagne/80"
-              ></span>
+              <svg
+                data-anim="blur-up"
+                data-anim-delay="5"
+                viewBox="0 0 240 28"
+                fill="none"
+                class="w-44 sm:w-56 h-5 sm:h-6"
+              >
+                <!-- Sulur Garis Emas Champagne Kiri & Kanan -->
+                <path
+                  d="M12 14C46 14 74 14 102 14"
+                  stroke="#BFA37A"
+                  stroke-width="1.1"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M228 14C194 14 166 14 138 14"
+                  stroke="#BFA37A"
+                  stroke-width="1.1"
+                  stroke-linecap="round"
+                />
+                <!-- Daun Kiri -->
+                <path
+                  d="M88 14C81 7 70 7 65 12C72 16 81 16 88 14Z"
+                  fill="#93AC98"
+                />
+                <path
+                  d="M98 14C92 20 82 21 77 16C84 13 92 13 98 14Z"
+                  fill="#B7C9BA"
+                />
+                <!-- Daun Kanan -->
+                <path
+                  d="M152 14C159 7 170 7 175 12C168 16 159 16 152 14Z"
+                  fill="#93AC98"
+                />
+                <path
+                  d="M142 14C148 20 158 21 163 16C156 13 148 13 142 14Z"
+                  fill="#B7C9BA"
+                />
+                <!-- Kuntum Bunga Utama di Tengah -->
+                <g transform="translate(120, 14)">
+                  <ellipse cx="0" cy="-6" rx="3.2" ry="5" fill="#DFC8A6" />
+                  <ellipse cx="0" cy="6" rx="3.2" ry="5" fill="#DFC8A6" />
+                  <ellipse cx="-6" cy="0" rx="5" ry="3.2" fill="#E8D8C0" />
+                  <ellipse cx="6" cy="0" rx="5" ry="3.2" fill="#E8D8C0" />
+                  <circle cx="0" cy="0" r="3" fill="#BFA37A" />
+                </g>
+                <!-- Titik Aksen Ujung Sulur -->
+                <circle cx="48" cy="14" r="1.5" fill="#BFA37A" />
+                <circle cx="192" cy="14" r="1.5" fill="#BFA37A" />
+              </svg>
             </div>
           </header>
 
-          <!-- Timeline Vertikal (3 Kartu Padat untuk HP, Lega di Desktop) -->
+          <!-- Timeline Vertikal -->
           <div
-            class="relative w-full max-w-lg flex flex-col gap-2 sm:gap-4 my-auto pl-6 sm:pl-8"
+            class="relative w-full max-w-lg flex flex-col gap-2.5 sm:gap-6 my-auto pl-6 sm:pl-8"
           >
             <!-- Garis Vertikal Timeline -->
             <span
+              data-anim="fade-right"
+              data-anim-delay="11"
               aria-hidden="true"
-              class="absolute left-[7px] sm:left-[9px] top-3 bottom-3 w-px bg-sage-200"
+              class="block absolute left-1.75 sm:left-2.25 top-3 bottom-3 w-px bg-sage-200"
             ></span>
 
             <!-- Item 1 -->
             <article
-              data-anim="blur-right"
+              data-anim="zoom-in"
               data-anim-delay="3"
-              class="relative rounded-2xl bg-sage-50/90 border border-sage-200/80 px-3 py-2 sm:p-4 text-left"
+              class="relative rounded-2xl bg-sage-50/90 backdrop-blur-[2px] border border-sage-200/80 px-3 py-2 sm:p-4 text-left"
             >
               <span
+                data-anim="fade-right"
+                data-anim-delay="11"
                 aria-hidden="true"
-                class="absolute -left-[22px] sm:-left-[28px] top-3.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-sage-600 ring-4 ring-white"
+                class="block absolute -left-5.5 sm:-left-7 top-3.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-sage-600 ring-4 ring-white"
               ></span>
               <span
+                data-anim="blur-right"
+                data-anim-delay="7"
                 class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-sage-600"
               >
                 Oktober 2022 &bull; Pertama Bertemu
               </span>
               <h3
+                data-anim="blur-left"
+                data-anim-delay="7"
                 class="font-serif text-sm sm:text-lg font-semibold text-sage-900 leading-tight mt-0.5"
               >
                 Pertemuan Tanpa Sengaja
               </h3>
               <p
+                data-anim="blur-up"
+                data-anim-delay="7"
                 class="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-sage-600 leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-none"
               >
                 Berawal dari diskusi singkat di sebuah kedai kopi sudut kota,
@@ -654,25 +854,33 @@
 
             <!-- Item 2 -->
             <article
-              data-anim="blur-left"
-              data-anim-delay="5"
-              class="relative rounded-2xl bg-sage-50/90 border border-sage-200/80 px-3 py-2 sm:p-4 text-left"
+              data-anim="zoom-in"
+              data-anim-delay="3"
+              class="relative rounded-2xl bg-sage-50/90 backdrop-blur-[2px] border border-sage-200/80 px-3 py-2 sm:p-4 text-left"
             >
               <span
+                data-anim="fade-right"
+                data-anim-delay="11"
                 aria-hidden="true"
-                class="absolute -left-[22px] sm:-left-[28px] top-3.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-sage-600 ring-4 ring-white"
+                class="block absolute -left-5.5 sm:-left-7 top-3.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-sage-600 ring-4 ring-white"
               ></span>
               <span
+                data-anim="blur-left"
+                data-anim-delay="7"
                 class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-sage-600"
               >
                 Mei 2025 &bull; Lamaran
               </span>
               <h3
+                data-anim="blur-right"
+                data-anim-delay="7"
                 class="font-serif text-sm sm:text-lg font-semibold text-sage-900 leading-tight mt-0.5"
               >
                 Mengikat Janji
               </h3>
               <p
+                data-anim="blur-down"
+                data-anim-delay="7"
                 class="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-sage-600 leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-none"
               >
                 Di hadapan kedua keluarga besar, kami memantapkan hati untuk
@@ -682,25 +890,33 @@
 
             <!-- Item 3 -->
             <article
-              data-anim="blur-right"
-              data-anim-delay="7"
-              class="relative rounded-2xl bg-sage-50/90 border border-sage-200/80 px-3 py-2 sm:p-4 text-left"
+              data-anim="zoom-in"
+              data-anim-delay="3"
+              class="relative rounded-2xl bg-sage-50/90 backdrop-blur-[2px] border border-sage-200/80 px-3 py-2 sm:p-4 text-left"
             >
               <span
+                data-anim="fade-right"
+                data-anim-delay="11"
                 aria-hidden="true"
-                class="absolute -left-[22px] sm:-left-[28px] top-3.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-champagne ring-4 ring-white"
+                class="block absolute -left-5.5 sm:-left-7 top-3.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-champagne ring-4 ring-white"
               ></span>
               <span
+                data-anim="blur-right"
+                data-anim-delay="7"
                 class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-champagne"
               >
                 Desember 2026 &bull; Hari Bahagia
               </span>
               <h3
+                data-anim="blur-left"
+                data-anim-delay="7"
                 class="font-serif text-sm sm:text-lg font-semibold text-sage-900 leading-tight mt-0.5"
               >
                 Menuju Pelaminan
               </h3>
               <p
+                data-anim="blur-up"
+                data-anim-delay="7"
                 class="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-sage-600 leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-none"
               >
                 Dengan memohon ridho Tuhan Yang Maha Esa, kami memulai babak
@@ -711,7 +927,7 @@
 
           <!-- Penutup Singkat -->
           <p
-            data-anim="blur-up"
+            data-anim="zoom-in"
             data-anim-delay="9"
             class="text-[10px] sm:text-xs italic text-sage-600 text-center shrink-0 mt-1.5 sm:mt-4"
           >

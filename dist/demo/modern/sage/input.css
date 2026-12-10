@@ -351,22 +351,42 @@
   }
 
   /* Tab Story: jarak timeline lebih renggang & teks lebih besar */
-  #section-story .my-auto {
-    gap: 0.9rem !important;
+  /* =========================================================
+   1. DI DALAM BLOK @media (max-width: 639px) (LAYAR PENDEK)
+   ========================================================= */
+  @media (max-width: 639px) {
+    /* ... aturan lainnya tetap ... */
+
+    /* Tambah sedikit jarak antar-kartu Story tanpa membuat layar pendek terpotong */
+    #section-story .my-auto {
+      gap: 0.65rem !important;
+    }
   }
 
-  #section-story article {
-    padding: 0.85rem 1rem !important;
-  }
+  /* =========================================================
+   2. DI DALAM BLOK @media (max-width: 639px) and (min-height: 680px) (LAYAR TINGGI)
+   ========================================================= */
+  @media (max-width: 639px) and (min-height: 680px) {
+    /* ... aturan lainnya tetap ... */
 
-  #section-story article h3 {
-    font-size: 1.1rem !important;
-  }
+    /* Tab Story: perlebar gap antar-kartu agar mengisi ruang vertikal dengan proporsional */
+    #section-story .my-auto {
+      gap: 1.65rem !important;
+    }
 
-  #section-story article p,
-  #section-story > div > p {
-    font-size: 0.75rem !important;
-    line-height: 1.5 !important;
+    #section-story article {
+      padding: 1rem 1.1rem !important;
+    }
+
+    #section-story article h3 {
+      font-size: 1.1rem !important;
+    }
+
+    #section-story article p,
+    #section-story > div > p {
+      font-size: 0.78rem !important;
+      line-height: 1.55 !important;
+    }
   }
 
   /* Tab Acara: kartu Akad/Resepsi lebih lega & peta lebih tinggi */
