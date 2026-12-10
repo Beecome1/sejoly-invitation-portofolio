@@ -45,8 +45,27 @@ body {
 
 /* Memastikan smooth scroll */
 
+/* 1. Kunci ukuran dasar rem & cegah browser HP memperbesar teks sepihak */
 html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
+}
+
+/* 2. Berikan fallback berurutan untuk browser yang belum mendukung dvh */
+.viewport-lock {
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+}
+
+/* 3. Perbaiki bug sudut rounded-3xl + backdrop-blur + animasi di Safari iOS */
+[data-tab-panel],
+#sampul-card {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 /* =========================================================
