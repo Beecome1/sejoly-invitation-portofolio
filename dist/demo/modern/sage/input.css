@@ -126,6 +126,170 @@
 /* =========================================================
    2. SKALA PROPORSIONAL UNTUK HP LAYAR TINGGI (IQOO NEO 10, DLL)
    ========================================================= */
+/* =========================================================
+   2. SKALA PROPORSIONAL UNTUK HP LAYAR TINGGI (IQOO NEO 10, DLL)
+   ========================================================= */
+@media (max-width: 639px) and (min-height: 680px) {
+  /* Ruang dalam kartu utama lebih lega */
+  [data-tab-panel] > div {
+    padding: 1.35rem 1.25rem !important;
+  }
+
+  /* Perbesar judul utama di setiap tab */
+  [data-tab-panel] header h2,
+  #section-home header p {
+    font-size: 1.85rem !important;
+    line-height: 1.2 !important;
+  }
+
+  [data-tab-panel] header > span {
+    font-size: 0.6875rem !important;
+  }
+
+  /* Tab Home: perbesar foto mempelai, nama, orang tua */
+  #section-home .my-auto {
+    gap: 0.85rem !important;
+  }
+
+  #section-home .my-auto > div[data-anim] {
+    padding: 0.9rem 1rem !important;
+    gap: 1rem !important;
+  }
+
+  #section-home .my-auto > div[data-anim] > div:has(img) {
+    width: 4.75rem !important;
+    height: 4.75rem !important;
+  }
+
+  #section-home h1,
+  #section-home h2 {
+    font-size: 1.2rem !important;
+  }
+
+  #section-home .my-auto p {
+    font-size: 0.75rem !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Kotak Ayat Al-Qur'an: diangkat di atas floral sudut bawah & teks diperbesar */
+  #section-home .z-10 > :last-child {
+    width: 88% !important;
+    padding: 0.95rem 1.1rem !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 3.25rem !important;
+  }
+
+  #section-home .z-10 > :last-child p {
+    font-size: 0.875rem !important;
+    line-height: 1.6 !important;
+  }
+
+  #section-home .z-10 > :last-child footer,
+  #section-home .z-10 > :last-child span {
+    font-size: 0.75rem !important;
+    margin-top: 0.45rem !important;
+  }
+
+  /* Tab Story */
+  #section-story .my-auto {
+    gap: 0.9rem !important;
+  }
+
+  #section-story article {
+    padding: 0.85rem 1rem !important;
+  }
+
+  #section-story article h3 {
+    font-size: 1.1rem !important;
+  }
+
+  #section-story article p,
+  #section-story > div > p {
+    font-size: 0.75rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Tab Acara */
+  #section-event #countdown-timer > div {
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+  }
+
+  #section-event [data-cd] {
+    font-size: 1.35rem !important;
+  }
+
+  #section-event .my-auto {
+    gap: 0.85rem !important;
+  }
+
+  #section-event article {
+    padding: 0.9rem 1rem !important;
+  }
+
+  #section-event article h3 {
+    font-size: 1.2rem !important;
+  }
+
+  #section-event article p {
+    font-size: 0.75rem !important;
+    margin-top: 0.25rem !important;
+  }
+
+  #section-event div:has(> iframe),
+  #section-event iframe {
+    height: 8.75rem !important;
+  }
+
+  #section-event a[href*="maps"] {
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Tab Live / Media */
+  #section-media .my-auto {
+    gap: 1rem !important;
+  }
+
+  #section-media iframe,
+  #section-media .aspect-video {
+    max-height: 13.5rem !important;
+    height: 13.5rem !important;
+  }
+
+  /* Tab Gift */
+  #section-gift header p {
+    font-size: 0.75rem !important;
+    line-height: 1.5 !important;
+    margin-top: 0.35rem !important;
+  }
+
+  #section-gift .my-auto {
+    gap: 0.85rem !important;
+  }
+
+  #section-gift .gift-card {
+    padding: 0.9rem 1rem !important;
+  }
+
+  #section-gift .font-mono {
+    font-size: 1.05rem !important;
+  }
+
+  #section-gift .gift-card span,
+  #section-gift .gift-card p {
+    font-size: 0.75rem !important;
+    line-height: 1.45 !important;
+  }
+
+  #section-gift button {
+    margin-top: 0.65rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    font-size: 0.75rem !important;
+  }
+}
 @media (max-width: 639px) and (min-height: 731px) {
   /* Ruang dalam kartu utama lebih lega */
   [data-tab-panel] > div {
@@ -168,19 +332,22 @@
     line-height: 1.4 !important;
   }
 
+  /* Kotak Ayat Al-Qur'an: diangkat di atas floral bawah & teks diperbesar */
   #section-home blockquote {
-    padding: 0.85rem 1rem !important;
-    margin-bottom: 1.75rem !important;
+    width: 92% !important;
+    padding: 0.95rem 1.1rem !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 3.25rem !important;
   }
 
   #section-home blockquote p {
-    font-size: 0.75rem !important;
-    line-height: 1.55 !important;
+    font-size: 0.875rem !important; /* 14px, lebih jelas terbaca di layar besar */
+    line-height: 1.6 !important;
   }
 
   #section-home blockquote footer {
-    font-size: 0.6875rem !important;
-    margin-top: 0.35rem !important;
+    font-size: 0.75rem !important; /* 12px */
+    margin-top: 0.45rem !important;
   }
 
   /* Tab Story: jarak timeline lebih renggang & teks lebih besar */
