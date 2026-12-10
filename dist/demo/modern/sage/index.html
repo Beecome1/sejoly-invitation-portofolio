@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="./output.css" />
   </head>
   <body
-    class="h-dvh w-screen overflow-hidden bg-sage-50 text-sage-900 font-sans antialiased flex flex-col justify-between select-none"
+    class="fixed inset-0 h-dvh w-screen overflow-hidden overscroll-none bg-sage-50 text-sage-900 font-sans antialiased flex flex-col justify-between select-none"
   >
     <!-- Audio Element Hook -->
     <audio id="wedding-audio" loop preload="none">
@@ -249,7 +249,7 @@
     <main
       data-anim="zoom-in"
       id="tab-viewport"
-      class="relative z-10 flex-1 w-full max-w-3xl mx-auto h-[calc(100dvh-76px)] overflow-hidden px-4 py-4 sm:px-6 sm:py-6"
+      class="relative z-10 flex-1 min-h-0 w-full max-w-3xl mx-auto overflow-hidden px-3 py-3 sm:px-6 sm:py-6"
     >
       <!-- =========================================================
          TAB 1: HOME (HERO SECTION)
@@ -394,7 +394,7 @@
 
         <!-- KONTEN UTAMA TAB HOME (Berada di Lapisan Atas z-10) -->
         <div
-          class="relative z-10 h-full w-full flex flex-col items-center justify-between px-4 py-5 sm:px-8 sm:py-8 overflow-y-auto no-scrollbar"
+          class="relative z-10 h-full w-full flex flex-col items-center justify-between px-3.5 py-3.5 sm:px-8 sm:py-8 overflow-hidden"
         >
           <!-- HEADER MINIMALIS: YOU ARE INVITED TO + THE WEDDING OF -->
           <header
@@ -439,7 +439,7 @@
           <div
             data-anim="fade-in"
             data-anim-delay="5"
-            class="w-full max-w-md flex flex-col gap-6 sm:gap-8 my-auto"
+            class="w-full max-w-md flex flex-col gap-2.5 sm:gap-7 my-auto"
           >
             <!-- BARIS 1: MEMPELAI WANITA (Foto di Kiri, Teks di Kanan) -->
             <div
