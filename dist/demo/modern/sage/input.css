@@ -352,79 +352,75 @@
 
   /* Tab Story: jarak timeline lebih renggang & teks lebih besar */
   /* =========================================================
-   1. DI DALAM BLOK @media (max-width: 639px) (LAYAR PENDEK)
+   DI DALAM BLOK @media (max-width: 639px) (LAYAR PENDEK)
    ========================================================= */
   @media (max-width: 639px) {
-    /* ... aturan lainnya tetap ... */
+    /* ... aturan tab lain tetap ... */
 
-    /* Tambah sedikit jarak antar-kartu Story tanpa membuat layar pendek terpotong */
-    #section-story .my-auto {
-      gap: 0.65rem !important;
+    [data-tab-panel] article,
+    [data-tab-panel] .gift-card,
+    #section-event .event-combined-card {
+      flex-shrink: 0 !important;
+    }
+
+    #section-event div:has(> iframe),
+    #section-event iframe {
+      height: 4.5rem !important;
     }
   }
 
   /* =========================================================
-   2. DI DALAM BLOK @media (max-width: 639px) and (min-height: 680px) (LAYAR TINGGI)
+   DI DALAM BLOK @media (max-width: 639px) and (min-height: 680px) (LAYAR TINGGI)
    ========================================================= */
   @media (max-width: 639px) and (min-height: 680px) {
-    /* ... aturan lainnya tetap ... */
+    /* ... aturan tab lain tetap ... */
 
-    /* Tab Story: perlebar gap antar-kartu agar mengisi ruang vertikal dengan proporsional */
-    #section-story .my-auto {
-      gap: 1.65rem !important;
+    /* Tab Acara: jarak lega & ukuran alamat diperbesar di layar HP tinggi */
+    #section-event header p {
+      font-size: 1.7rem !important;
+      line-height: 1.2 !important;
     }
 
-    #section-story article {
-      padding: 1rem 1.1rem !important;
+    #section-event h2 {
+      font-size: 1.4rem !important;
     }
 
-    #section-story article h3 {
-      font-size: 1.1rem !important;
+    #section-event .event-combined-card {
+      padding: 1rem 1.15rem !important;
     }
 
-    #section-story article p,
-    #section-story > div > p {
+    #section-event .event-combined-card h3 {
+      font-size: 1.2rem !important;
+    }
+
+    #section-event .event-combined-card p {
+      font-size: 0.8125rem !important;
+    }
+
+    #section-event .event-location-wrap {
+      margin-top: 1.15rem !important;
+      gap: 0.65rem !important;
+    }
+
+    #section-event .event-venue-name {
+      font-size: 0.875rem !important; /* 14px */
+    }
+
+    #section-event .event-venue-address {
+      font-size: 0.8125rem !important; /* 13px, tampil penuh tanpa terpotong */
+      line-height: 1.45 !important;
+    }
+
+    #section-event div:has(> iframe),
+    #section-event iframe {
+      height: 8.5rem !important;
+    }
+
+    #section-event a[href*="maps"] {
+      padding-top: 0.65rem !important;
+      padding-bottom: 0.65rem !important;
       font-size: 0.78rem !important;
-      line-height: 1.55 !important;
     }
-  }
-
-  /* Tab Acara: kartu Akad/Resepsi lebih lega & peta lebih tinggi */
-  #section-event #countdown-timer > div {
-    padding-top: 0.65rem !important;
-    padding-bottom: 0.65rem !important;
-  }
-
-  #section-event [data-cd] {
-    font-size: 1.35rem !important;
-  }
-
-  #section-event .my-auto {
-    gap: 0.85rem !important;
-  }
-
-  #section-event article {
-    padding: 0.9rem 1rem !important;
-  }
-
-  #section-event article h3 {
-    font-size: 1.2rem !important;
-  }
-
-  #section-event article p {
-    font-size: 0.75rem !important;
-    margin-top: 0.25rem !important;
-  }
-
-  #section-event div:has(> iframe),
-  #section-event iframe {
-    height: 8.75rem !important;
-  }
-
-  #section-event a[href*="maps"] {
-    padding-top: 0.65rem !important;
-    padding-bottom: 0.65rem !important;
-    font-size: 0.75rem !important;
   }
 
   /* Tab Live / Media: perbesar bingkai video & jarak kartu */

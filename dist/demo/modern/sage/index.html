@@ -938,7 +938,7 @@
       </section>
 
       <!-- =========================================================
-         3. TAB ACARA (COUNTDOWN, AKAD, RESEPSI & GOOGLE MAPS)
+         3. TAB ACARA (POSISI TURUN SEIMBANG, GAP LEGA & ALAMAT JELAS)
          ========================================================= -->
       <section
         id="section-event"
@@ -946,183 +946,161 @@
         class="hidden relative h-full w-full flex-col bg-white/80 backdrop-blur-sm border border-sage-200/80 rounded-3xl shadow-sm overflow-hidden"
       >
         <div
-          class="relative z-10 h-full w-full flex flex-col items-center justify-between px-3.5 py-3 sm:px-8 sm:py-7 overflow-hidden"
+          class="relative z-10 h-full w-full flex flex-col items-center justify-between px-4 py-3.5 sm:px-8 sm:py-7 overflow-hidden"
         >
-          <!-- Header -->
-          <header
-            data-anim="blur-up"
-            data-anim-delay="1"
-            class="w-full text-center shrink-0"
-          >
-            <span
-              class="block text-[9px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-sage-600"
-            >
-              Save The Date
-            </span>
-            <h2
-              class="font-serif text-xl sm:text-3xl font-semibold text-sage-900 leading-tight mt-0.5"
-            >
-              Rangkaian Acara
-            </h2>
-          </header>
-
-          <!-- Countdown Timer -->
+          <!-- KELOMPOK ATAS: SAVE THE DATE + TANGGAL + COUNTDOWN (TURUN SEIMBANG DENGAN mt-auto) -->
           <div
-            id="countdown-timer"
-            data-target-date="2026-12-20T08:00:00+07:00"
-            data-anim="blur-up"
-            data-anim-delay="2"
-            class="w-full max-w-md grid grid-cols-4 gap-2 sm:gap-3 my-1 sm:my-2.5 shrink-0"
+            class="w-full max-w-md flex flex-col items-center gap-3 sm:gap-4 mt-auto mb-3.5 sm:mb-5 shrink-0"
           >
-            <div
-              class="rounded-xl bg-sage-700 text-sage-50 py-1.5 sm:py-2.5 px-1 text-center"
+            <header
+              data-anim="blur-up"
+              data-anim-delay="1"
+              class="w-full text-center"
             >
               <span
-                data-cd="days"
-                class="block font-serif text-base sm:text-2xl font-semibold leading-none"
-                >00</span
+                class="block text-[9.5px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-sage-600"
               >
-              <span
-                class="mt-0.5 block text-[8.5px] sm:text-[10px] uppercase tracking-wider text-sage-200"
-                >Hari</span
+                Save The Date
+              </span>
+              <p
+                class="font-serif text-xl sm:text-3xl font-semibold text-sage-900 leading-tight mt-0.5"
               >
-            </div>
-            <div
-              class="rounded-xl bg-sage-700 text-sage-50 py-1.5 sm:py-2.5 px-1 text-center"
-            >
-              <span
-                data-cd="hours"
-                class="block font-serif text-base sm:text-2xl font-semibold leading-none"
-                >00</span
-              >
-              <span
-                class="mt-0.5 block text-[8.5px] sm:text-[10px] uppercase tracking-wider text-sage-200"
-                >Jam</span
-              >
-            </div>
-            <div
-              class="rounded-xl bg-sage-700 text-sage-50 py-1.5 sm:py-2.5 px-1 text-center"
-            >
-              <span
-                data-cd="minutes"
-                class="block font-serif text-base sm:text-2xl font-semibold leading-none"
-                >00</span
-              >
-              <span
-                class="mt-0.5 block text-[8.5px] sm:text-[10px] uppercase tracking-wider text-sage-200"
-                >Menit</span
-              >
-            </div>
-            <div
-              class="rounded-xl bg-sage-700 text-sage-50 py-1.5 sm:py-2.5 px-1 text-center"
-            >
-              <span
-                data-cd="seconds"
-                class="block font-serif text-base sm:text-2xl font-semibold leading-none"
-                >00</span
-              >
-              <span
-                class="mt-0.5 block text-[8.5px] sm:text-[10px] uppercase tracking-wider text-sage-200"
-                >Detik</span
-              >
+                Sabtu, 20 Desember 2026
+              </p>
+            </header>
+
+            <div data-anim="blur-up" data-anim-delay="2" class="w-full">
+              <sejoly-countdown
+                date="2026-12-20T08:00:00+07:00"
+                color="#253228"
+                accent-color="#BFA37A"
+                border-color="rgba(191, 163, 122, 0.35)"
+                label-color="#4F6653"
+                bg-color="rgba(244, 247, 245, 0.85)"
+                font-number="'Cormorant Garamond', Georgia, serif"
+              ></sejoly-countdown>
             </div>
           </div>
 
-          <!-- Kartu Akad & Resepsi (Padat & Tampil Penuh) -->
-          <div
-            class="w-full max-w-md flex flex-col gap-2 sm:gap-3 my-auto shrink-0"
-          >
-            <!-- Akad Nikah -->
-            <article
-              data-anim="blur-right"
+          <!-- KELOMPOK BAWAH: RANGKAIAN ACARA, AKAD-RESEPSI 1 BORDER & LOKASI/MAP -->
+          <div class="w-full max-w-md flex flex-col mb-auto shrink-0">
+            <!-- Judul Rangkaian Acara Tepat di Atas Akad Nikah -->
+            <div
+              data-anim="blur-up"
+              data-anim-delay="3"
+              class="text-center mb-2 sm:mb-2.5"
+            >
+              <h2
+                class="font-serif italic text-lg sm:text-2xl font-semibold text-sage-900 leading-tight"
+              >
+                Rangkaian Acara
+              </h2>
+            </div>
+
+            <!-- Akad Nikah & Resepsi Pernikahan dalam Satu Border -->
+            <div
+              data-anim="blur-up"
               data-anim-delay="4"
-              class="rounded-2xl bg-sage-50/90 border border-sage-200/80 px-3 py-2 sm:p-4 text-center"
+              class="event-combined-card rounded-2xl bg-sage-50/90 border border-sage-200/85 px-4 py-2.5 sm:px-5 sm:py-4 text-center"
             >
-              <h3
-                class="font-serif text-base sm:text-xl font-semibold text-sage-900 leading-tight"
-              >
-                Akad Nikah
-              </h3>
-              <p
-                class="mt-0.5 text-[10.5px] sm:text-xs font-medium text-sage-700 leading-snug"
-              >
-                Sabtu, 20 Desember 2026 &bull; 08.00 &ndash; 10.00 WIB
-              </p>
-              <p
-                class="mt-0.5 text-[10.5px] sm:text-xs font-semibold text-sage-900 leading-snug"
-              >
-                Glasshouse Botanical Hall, Bekasi
-              </p>
-            </article>
+              <!-- Akad Nikah -->
+              <div class="pb-2 sm:pb-3">
+                <h3
+                  class="font-serif text-base sm:text-xl font-semibold text-sage-900 leading-tight"
+                >
+                  Akad Nikah
+                </h3>
+                <p
+                  class="mt-0.5 text-[11px] sm:text-xs font-medium text-sage-700 leading-snug"
+                >
+                  Pukul 08.00 &ndash; 10.00 WIB
+                </p>
+              </div>
 
-            <!-- Resepsi Pernikahan -->
-            <article
-              data-anim="blur-left"
-              data-anim-delay="6"
-              class="rounded-2xl bg-sage-50/90 border border-sage-200/80 px-3 py-2 sm:p-4 text-center"
-            >
-              <h3
-                class="font-serif text-base sm:text-xl font-semibold text-sage-900 leading-tight"
+              <!-- Garis Pemisah Tipis -->
+              <div
+                class="flex items-center justify-center gap-2.5 my-0.5"
+                aria-hidden="true"
               >
-                Resepsi Pernikahan
-              </h3>
-              <p
-                class="mt-0.5 text-[10.5px] sm:text-xs font-medium text-sage-700 leading-snug"
-              >
-                Sabtu, 20 Desember 2026 &bull; 11.00 &ndash; 14.00 WIB
-              </p>
-              <p
-                class="mt-0.5 text-[10.5px] sm:text-xs font-semibold text-sage-900 leading-snug"
-              >
-                Glasshouse Botanical Hall, Bekasi
-              </p>
-            </article>
-          </div>
+                <span class="h-px flex-1 bg-sage-200/80"></span>
+                <span class="w-1.5 h-1.5 rotate-45 bg-champagne/80"></span>
+                <span class="h-px flex-1 bg-sage-200/80"></span>
+              </div>
 
-          <!-- Peta & Tombol Petunjuk Arah -->
-          <div
-            data-anim="blur-up"
-            data-anim-delay="8"
-            class="w-full max-w-md flex flex-col gap-2 shrink-0 mt-1 sm:mt-2"
-          >
-            <div
-              class="w-full h-20 sm:h-28 rounded-2xl overflow-hidden border border-sage-200/80 bg-sage-100"
-            >
-              <iframe
-                title="Lokasi Acara"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0537!2d106.9924!3d-6.2415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTQnMjkuNCJTIDEwNsKwNTknMzIuNiJF!5e0!3m2!1sid!2sid!4v1700000000000"
-                class="w-full h-full border-0"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
+              <!-- Resepsi Pernikahan -->
+              <div class="pt-2 sm:pt-3">
+                <h3
+                  class="font-serif text-base sm:text-xl font-semibold text-sage-900 leading-tight"
+                >
+                  Resepsi Pernikahan
+                </h3>
+                <p
+                  class="mt-0.5 text-[11px] sm:text-xs font-medium text-sage-700 leading-snug"
+                >
+                  Pukul 11.00 &ndash; 14.00 WIB
+                </p>
+              </div>
             </div>
 
-            <a
-              href="https://maps.google.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-sage-100 hover:bg-sage-200/80 border border-sage-200 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-sage-900 transition"
+            <!-- Lokasi Acara, Alamat Lengkap (Diperbesar & Tanpa Terpotong) & Map -->
+            <div
+              data-anim="blur-up"
+              data-anim-delay="6"
+              class="event-location-wrap mt-3 sm:mt-4 flex flex-col gap-2 sm:gap-2.5"
             >
-              <svg
-                class="w-3.5 h-3.5 text-sage-700"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                viewBox="0 0 24 24"
+              <div class="text-center px-1">
+                <p
+                  class="event-venue-name text-xs sm:text-sm font-semibold text-sage-900 leading-snug"
+                >
+                  Glasshouse Botanical Hall, Bekasi
+                </p>
+                <p
+                  class="event-venue-address mt-0.5 text-[11.5px] sm:text-xs text-sage-700 leading-relaxed"
+                >
+                  Jl. Raya Mustika Jaya No. 12, Kec. Mustika Jaya, Kota Bekasi,
+                  Jawa Barat 17158
+                </p>
+              </div>
+
+              <div
+                class="w-full h-18 sm:h-28 rounded-2xl overflow-hidden border border-sage-200/80 bg-sage-100"
               >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
-                />
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
-                />
-              </svg>
-              <span>Buka Petunjuk Arah Google Maps</span>
-            </a>
+                <iframe
+                  title="Lokasi Acara"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0537!2d106.9924!3d-6.2415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTQnMjkuNCJTIDEwNsKwNTknMzIuNiJF!5e0!3m2!1sid!2sid!4v1700000000000"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+
+              <a
+                href="https://maps.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-sage-100 hover:bg-sage-200/80 border border-sage-200 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-sage-900 transition"
+              >
+                <svg
+                  class="w-3.5 h-3.5 text-sage-700"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                  />
+                </svg>
+                <span>Buka Petunjuk Arah Google Maps</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
