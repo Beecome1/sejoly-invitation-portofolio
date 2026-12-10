@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "../modern-core/modern-base.css";
+@source "../sage/index.html";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-calligraphy: "Pinyon Script", cursive;
+  --font-script: "Alex Brush", cursive;
+
+  --color-sage-50: #f6f8f6;
+  --color-sage-100: #ebf0ec;
+  --color-sage-200: #d5e0d7;
+  --color-sage-300: #b7c9ba;
+  --color-sage-400: #93ac98;
+  --color-sage-600: #637e68;
+  --color-sage-700: #4c6350;
+  --color-sage-800: #384a3c;
+  --color-sage-900: #253228;
+  --color-sage-950: #161f18;
+  --color-champagne: #bfa37a;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .perspective-stage {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+}
+
+@keyframes leaf-sway {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(5px) rotate(2.5deg);
+  }
+}
+
+.animate-leaf-ambient {
+  animation: leaf-sway 6s ease-in-out infinite;
+  transform-origin: top center;
+}

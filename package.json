@@ -10,7 +10,9 @@
     "watch:ivory-gold": "npx @tailwindcss/cli -i ./dist/demo/basic/ivory-gold/input.css -o ./dist/demo/basic/ivory-gold/output.css --watch",
     "build:ivory-gold": "npx @tailwindcss/cli -i ./dist/demo/basic/ivory-gold/input.css -o ./dist/demo/basic/ivory-gold/output.css --minify",
     "watch:moonlight": "npx @tailwindcss/cli -i ./dist/demo/basic/moonlight/input.css -o ./dist/demo/basic/moonlight/output.css --watch",
-    "build:moonlight": "npx @tailwindcss/cli -i ./dist/demo/basic/moonlight/input.css -o ./dist/demo/basic/moonlight/output.css --minify"
+    "build:moonlight": "npx @tailwindcss/cli -i ./dist/demo/basic/moonlight/input.css -o ./dist/demo/basic/moonlight/output.css --minify",
+    "watch:sage": "npx @tailwindcss/cli -i ./dist/demo/modern/sage/input.css -o ./dist/demo/modern/sage/output.css --watch",
+    "build:sage": "npx @tailwindcss/cli -i ./dist/demo/modern/sage/input.css -o ./dist/demo/modern/sage/output.css --minify"
   },
   "keywords": [],
   "author": "",
