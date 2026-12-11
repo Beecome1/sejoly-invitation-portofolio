@@ -87,7 +87,7 @@ export const DATA_UNDANGAN = {
     videoJudul: "Prewedding Teaser",
     videoSubjudul: "Cuplikan momen menjelang hari bahagia",
     videoThumbnail: "./assets/img/video-thumb.webp",
-    videoUrl: "https://www.youtube.com",
+    videoUrl: "https://www.youtube.com/embed/qrjSLC-5Nc0?si=syzi4fou1bc4B0Jg",
     liveJudul: "Live Streaming YouTube",
     liveJadwal: "Sabtu, 09 Januari 2027 • Pukul 08.00 WIB",
     liveUrl: "https://www.youtube.com",
@@ -213,6 +213,62 @@ export function renderData() {
     setAttr(`bank-${n}-copy`, "data-copy-text", item.norek);
   });
 
+  // Buat iframe Google Maps secara dinamis saat tab Acara dibuka
+  const mapContainer = document.getElementById("maps-container");
+  const eventSection = document.getElementById("section-event");
+  const mapUrl = DATA_UNDANGAN?.acara?.lokasi?.embedUrl;
+
+  if (mapContainer && eventSection && mapUrl) {
+    const injectMap = () => {
+      if (
+        !eventSection.classList.contains("hidden") &&
+        !mapContainer.dataset.loaded
+      ) {
+        mapContainer.dataset.loaded = "true";
+        const iframe = document.createElement("iframe");
+        iframe.id = "maps-embed";
+        iframe.title = "Lokasi Acara";
+        iframe.src = mapUrl;
+        iframe.width = mapContainer.offsetWidth || 320;
+        iframe.height = mapContainer.offsetHeight || 150;
+        iframe.className = "w-full h-full border-0 block";
+        iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+        mapContainer.replaceChildren(iframe);
+      }
+    };
+
+    injectMap();
+    const observer = new MutationObserver(injectMap);
+    observer.observe(eventSection, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  }
+
+  // Segarkan pemutar YouTube saat tab Live/Media pertama kali dibuka
+  const videoFrame = document.getElementById("video-teaser-frame");
+  const mediaSection = document.getElementById("section-media");
+  if (videoFrame && mediaSection) {
+    const refreshVideo = () => {
+      const isVisible =
+        !mediaSection.classList.contains("hidden") &&
+        mediaSection.offsetParent !== null;
+
+      if (isVisible && !videoFrame.dataset.refreshed && videoFrame.src) {
+        videoFrame.dataset.refreshed = "true";
+        const url = videoFrame.src;
+        videoFrame.src = url;
+      }
+    };
+
+    refreshVideo();
+    const mediaObserver = new MutationObserver(refreshVideo);
+    mediaObserver.observe(mediaSection, {
+      attributes: true,
+      attributeFilter: ["class", "style"],
+    });
+  }
+
   // 5. Kompatibilitas ID Klasik (Aman tanpa error jika elemen tidak ada di template)
   setText("sampul-nama-mempelai", mempelai.panggilan);
   setText("hero-nama-mempelai", mempelai.panggilan);
@@ -246,11 +302,9 @@ export function renderData() {
 
   setText("lokasi-nama-tempat", acara.lokasi.namaTempat);
   setText("lokasi-alamat-lengkap", acara.lokasi.alamat);
-  setAttr("maps-embed", "src", acara.lokasi.embedUrl);
+
   setAttr("maps-link-arah", "href", acara.lokasi.linkArah);
 
-  setAttr("video-teaser-thumb", "src", media.videoThumbnail);
-  setAttr("video-teaser-link", "href", media.videoUrl);
   setText("live-jadwal", media.liveJadwal);
   setAttr("live-link", "href", media.liveUrl);
 
@@ -261,22 +315,32 @@ export function renderData() {
 
 document.addEventListener("DOMContentLoaded", renderData);
 
-// Segarkan kanvas Google Maps saat tab Acara pertama kali dibuka
-const eventSection = document.getElementById("section-event");
+// Muat peta saat tab Acara terlihat & sesuaikan ulang saat ukuran Inspect PC berubah
+const mapContainer = document.getElementById("maps-container");
 const mapFrame = document.getElementById("maps-embed");
-if (eventSection && mapFrame) {
-  const observer = new MutationObserver(() => {
-    if (
-      !eventSection.classList.contains("hidden") &&
-      !mapFrame.dataset.refreshed
-    ) {
-      mapFrame.dataset.refreshed = "true";
-      const currentSrc = mapFrame.src;
-      if (currentSrc) mapFrame.src = currentSrc;
+const mapUrl = DATA_UNDANGAN?.acara?.lokasi?.embedUrl;
+
+if (mapContainer && mapFrame && mapUrl) {
+  let resizeTimer;
+
+  const loadFullMap = () => {
+    if (mapContainer.offsetWidth > 0 && mapContainer.offsetHeight > 0) {
+      if (mapFrame.dataset.loaded === "true") {
+        mapFrame.src = "about:blank";
+        requestAnimationFrame(() => {
+          mapFrame.src = mapUrl;
+        });
+      } else {
+        mapFrame.src = mapUrl;
+        mapFrame.dataset.loaded = "true";
+      }
     }
+  };
+
+  const resizeObserver = new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(loadFullMap, 300);
   });
-  observer.observe(eventSection, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
+
+  resizeObserver.observe(mapContainer);
 }
