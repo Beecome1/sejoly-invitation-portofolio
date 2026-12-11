@@ -903,6 +903,7 @@
               <span
                 data-anim="blur-right"
                 data-anim-delay="7"
+                data-bind="cerita.0.waktu"
                 class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-sage-600"
               >
                 Oktober 2022 &bull; Pertama Bertemu
@@ -910,6 +911,7 @@
               <h3
                 data-anim="blur-left"
                 data-anim-delay="7"
+                data-bind="cerita.0.judul"
                 class="font-serif text-sm sm:text-lg font-semibold text-sage-900 leading-tight mt-0.5"
               >
                 Pertemuan Tanpa Sengaja
@@ -917,6 +919,7 @@
               <p
                 data-anim="blur-up"
                 data-anim-delay="7"
+                data-bind="cerita.0.deskripsi"
                 class="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-sage-600 leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-none"
               >
                 Berawal dari diskusi singkat di sebuah kedai kopi sudut kota,
@@ -940,6 +943,7 @@
               <span
                 data-anim="blur-left"
                 data-anim-delay="7"
+                data-bind="cerita.1.waktu"
                 class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-sage-600"
               >
                 Mei 2025 &bull; Lamaran
@@ -947,6 +951,7 @@
               <h3
                 data-anim="blur-right"
                 data-anim-delay="7"
+                data-bind="cerita.1.judul"
                 class="font-serif text-sm sm:text-lg font-semibold text-sage-900 leading-tight mt-0.5"
               >
                 Mengikat Janji
@@ -954,6 +959,7 @@
               <p
                 data-anim="blur-down"
                 data-anim-delay="7"
+                data-bind="cerita.1.deskripsi"
                 class="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-sage-600 leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-none"
               >
                 Di hadapan kedua keluarga besar, kami memantapkan hati untuk
@@ -976,6 +982,7 @@
               <span
                 data-anim="blur-right"
                 data-anim-delay="7"
+                data-bind="cerita.2.waktu"
                 class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-champagne"
               >
                 Desember 2026 &bull; Hari Bahagia
@@ -983,6 +990,7 @@
               <h3
                 data-anim="blur-left"
                 data-anim-delay="7"
+                data-bind="cerita.2.judul"
                 class="font-serif text-sm sm:text-lg font-semibold text-sage-900 leading-tight mt-0.5"
               >
                 Menuju Pelaminan
@@ -990,6 +998,7 @@
               <p
                 data-anim="blur-up"
                 data-anim-delay="7"
+                data-bind="cerita.2.deskripsi"
                 class="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-sage-600 leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-none"
               >
                 Dengan memohon ridho Tuhan Yang Maha Esa, kami memulai babak
@@ -1002,6 +1011,7 @@
           <p
             data-anim="zoom-in"
             data-anim-delay="9"
+            data-bind="kutipan.penutupStory"
             class="text-[10px] sm:text-xs italic text-sage-600 text-center shrink-0 mt-1.5 sm:mt-4"
           >
             &ldquo;Setiap langkah kecil membawa kami pada hari yang paling
@@ -1026,8 +1036,8 @@
             class="w-full max-w-md flex flex-col items-center gap-3 sm:gap-4 mt-auto mb-3.5 sm:mb-5 shrink-0"
           >
             <header
-              data-anim="blur-up"
-              data-anim-delay="1"
+              data-anim="blur-down"
+              data-anim-delay="5"
               class="w-full text-center"
             >
               <span
@@ -1036,15 +1046,18 @@
                 Save The Date
               </span>
               <p
+                data-anim="blur-right"
+                data-anim-delay="5"
+                data-bind="acara.tanggalUtama"
                 class="font-serif text-xl sm:text-3xl font-semibold text-sage-900 leading-tight mt-0.5"
               >
                 Sabtu, 20 Desember 2026
               </p>
             </header>
 
-            <div data-anim="blur-up" data-anim-delay="2" class="w-full">
+            <div data-anim="zoom-in" data-anim-delay="12" class="w-full">
               <sejoly-countdown
-                date="2026-12-20T08:00:00+07:00"
+                date="2027-01-09T08:00:00+07:00"
                 color="#253228"
                 accent-color="#BFA37A"
                 border-color="rgba(191, 163, 122, 0.35)"
@@ -1058,12 +1071,10 @@
           <!-- KELOMPOK BAWAH: RANGKAIAN ACARA, AKAD-RESEPSI 1 BORDER & LOKASI/MAP -->
           <div class="w-full max-w-md flex flex-col mb-auto shrink-0">
             <!-- Judul Rangkaian Acara Tepat di Atas Akad Nikah -->
-            <div
-              data-anim="blur-up"
-              data-anim-delay="3"
-              class="text-center mb-2 sm:mb-2.5"
-            >
+            <div class="text-center mb-2 sm:mb-2.5">
               <h2
+                data-anim="blur-right"
+                data-anim-delay="5"
                 class="font-serif italic text-lg sm:text-2xl font-semibold text-sage-900 leading-tight"
               >
                 Rangkaian Acara
@@ -1072,18 +1083,23 @@
 
             <!-- Akad Nikah & Resepsi Pernikahan dalam Satu Border -->
             <div
-              data-anim="blur-up"
-              data-anim-delay="4"
+              data-anim="zoom-in"
+              data-anim-delay="5"
               class="event-combined-card rounded-2xl bg-sage-50/90 border border-sage-200/85 px-4 py-2.5 sm:px-5 sm:py-4 text-center"
             >
               <!-- Akad Nikah -->
               <div class="pb-2 sm:pb-3">
                 <h3
+                  data-anim="blur-right"
+                  data-anim-delay="7"
                   class="font-serif text-base sm:text-xl font-semibold text-sage-900 leading-tight"
                 >
                   Akad Nikah
                 </h3>
                 <p
+                  data-anim="blur-left"
+                  data-anim-delay="7"
+                  data-bind="acara.akad.waktu"
                   class="mt-0.5 text-[11px] sm:text-xs font-medium text-sage-700 leading-snug"
                 >
                   Pukul 08.00 &ndash; 10.00 WIB
@@ -1103,11 +1119,16 @@
               <!-- Resepsi Pernikahan -->
               <div class="pt-2 sm:pt-3">
                 <h3
+                  data-anim="blur-right"
+                  data-anim-delay="7"
                   class="font-serif text-base sm:text-xl font-semibold text-sage-900 leading-tight"
                 >
                   Resepsi Pernikahan
                 </h3>
                 <p
+                  data-anim="blur-left"
+                  data-anim-delay="7"
+                  data-bind="acara.resepsi.waktu"
                   class="mt-0.5 text-[11px] sm:text-xs font-medium text-sage-700 leading-snug"
                 >
                   Pukul 11.00 &ndash; 14.00 WIB
@@ -1123,11 +1144,17 @@
             >
               <div class="text-center px-1">
                 <p
+                  data-anim="blur-down"
+                  data-anim-delay="7"
+                  data-bind="acara.lokasi.namaTempat"
                   class="event-venue-name text-xs sm:text-sm font-semibold text-sage-900 leading-snug"
                 >
                   Glasshouse Botanical Hall, Bekasi
                 </p>
                 <p
+                  data-anim="blur-up"
+                  data-anim-delay="7"
+                  data-bind="acara.lokasi.alamat"
                   class="event-venue-address mt-0.5 text-[11.5px] sm:text-xs text-sage-700 leading-relaxed"
                 >
                   Jl. Raya Mustika Jaya No. 12, Kec. Mustika Jaya, Kota Bekasi,
@@ -1136,18 +1163,22 @@
               </div>
 
               <div
+                data-anim="blur-right"
+                data-anim-delay="7"
                 class="w-full h-18 sm:h-28 rounded-2xl overflow-hidden border border-sage-200/80 bg-sage-100"
               >
                 <iframe
-                  title="Lokasi Acara"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0537!2d106.9924!3d-6.2415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTQnMjkuNCJTIDEwNsKwNTknMzIuNiJF!5e0!3m2!1sid!2sid!4v1700000000000"
-                  class="w-full h-full border-0"
-                  loading="lazy"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4934022879647!2d106.79989807594333!3d-6.198447660724919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f6bd98dfef5f%3A0xae2394df1ae5ced6!2sHotel%20Santika%20Premiere%20Slipi%20-%20Jakarta!5e0!3m2!1sen!2sid!4v1796963776967!5m2!1sen!2sid"
+                  width="100%"
+                  height="100%"
+                  class="absolute inset-0 w-full h-full border-0 block"
                   referrerpolicy="no-referrer-when-downgrade"
                 ></iframe>
               </div>
 
               <a
+                data-anim="blur-up"
+                data-anim-delay="12"
                 href="https://maps.google.com"
                 target="_blank"
                 rel="noopener noreferrer"

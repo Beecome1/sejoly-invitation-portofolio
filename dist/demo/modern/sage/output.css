@@ -2817,8 +2817,20 @@ html {
   #section-story .my-auto {
     gap: 0.65rem !important;
   }
-  #section-event div:has(> iframe), #section-event iframe {
-    height: 4.5rem !important;
+  #section-event div:has(> iframe) {
+    position: relative !important;
+    width: 100% !important;
+    height: 6rem !important;
+    overflow: hidden !important;
+  }
+  #section-event iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    display: block !important;
+    border: 0 !important;
   }
 }
 @media (max-width: 639px) and (min-height: 680px) {
@@ -2913,7 +2925,7 @@ html {
     line-height: 1.45 !important;
   }
   #section-event div:has(> iframe), #section-event iframe {
-    height: 8.5rem !important;
+    height: 9.5rem !important;
   }
   #section-event a[href*="maps"] {
     padding-top: 0.65rem !important;

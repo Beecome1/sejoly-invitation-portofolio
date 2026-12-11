@@ -41,7 +41,7 @@ export const DATA_UNDANGAN = {
       waktu: "Oktober 2022 • Pertama Bertemu",
       judul: "Pertemuan Tanpa Sengaja",
       deskripsi:
-        "Berawal dari diskusi singkat di sebuah kedai kopi sudut kota, percakapan sederhana tumbuh menjadi ruang pulang yang paling nyaman.",
+        "Berawal dari diskusi singkat di sebuah kedai kopi sudut kota, percakapan sederhana tumbuh menjadi ruang pulang yang nyaman.",
     },
     {
       waktu: "Mei 2025 • Lamaran",
@@ -64,13 +64,13 @@ export const DATA_UNDANGAN = {
     akad: {
       judul: "Akad Nikah",
       tanggal: "Sabtu, 09 Januari 2027",
-      waktu: "Pukul 08.00 – 10.00 WIB",
+      waktu: "Pukul 08.00 – 11.00 WIB",
       lokasi: "Hotel Santika Premiere Slipi, Jakarta",
     },
     resepsi: {
       judul: "Resepsi Pernikahan",
       tanggal: "Sabtu, 09 Januari 2027",
-      waktu: "Pukul 11.00 – 14.00 WIB",
+      waktu: "Pukul 13.00 – 17.00 WIB",
       lokasi: "Hotel Santika Premiere Slipi, Jakarta",
     },
     lokasi: {
@@ -78,8 +78,8 @@ export const DATA_UNDANGAN = {
       alamat:
         "Jl. K.S. Tubun No.7, RT.1/RW.7, Slipi, Kec. Palmerah, Kota Jakarta Barat, DKI Jakarta 11410",
       embedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4934022879734!2d106.79989807593621!3d-6.198447660724944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f6bd98dfef5f%3A0xae2394df1ae5ced6!2sHotel%20Santika%20Premiere%20Slipi%20-%20Jakarta!5e0!3m2!1sen!2sid!4v1796632454887!5m2!1sen!2sid",
-      linkArah: "https://maps.app.goo.gl/ydJkrdNggpBTWKHH7",
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4934022879647!2d106.79989807594333!3d-6.198447660724919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f6bd98dfef5f%3A0xae2394df1ae5ced6!2sHotel%20Santika%20Premiere%20Slipi%20-%20Jakarta!5e0!3m2!1sen!2sid!4v1796963776967!5m2!1sen!2sid",
+      linkArah: "https://maps.app.goo.gl/Qh6x5bgiGBms5jMF7",
     },
   },
 
@@ -260,3 +260,23 @@ export function renderData() {
 }
 
 document.addEventListener("DOMContentLoaded", renderData);
+
+// Segarkan kanvas Google Maps saat tab Acara pertama kali dibuka
+const eventSection = document.getElementById("section-event");
+const mapFrame = document.getElementById("maps-embed");
+if (eventSection && mapFrame) {
+  const observer = new MutationObserver(() => {
+    if (
+      !eventSection.classList.contains("hidden") &&
+      !mapFrame.dataset.refreshed
+    ) {
+      mapFrame.dataset.refreshed = "true";
+      const currentSrc = mapFrame.src;
+      if (currentSrc) mapFrame.src = currentSrc;
+    }
+  });
+  observer.observe(eventSection, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+}

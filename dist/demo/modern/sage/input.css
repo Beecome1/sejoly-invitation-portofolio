@@ -173,9 +173,21 @@
   }
 
   /* Tab Acara layar pendek */
-  #section-event div:has(> iframe),
+  #section-event div:has(> iframe) {
+    position: relative !important;
+    width: 100% !important;
+    height: 6rem !important; /* ~96px agar pin peta terlihat jelas */
+    overflow: hidden !important;
+  }
+
   #section-event iframe {
-    height: 4.5rem !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    display: block !important;
+    border: 0 !important;
   }
 }
 
@@ -314,7 +326,7 @@
 
   #section-event div:has(> iframe),
   #section-event iframe {
-    height: 8.5rem !important;
+    height: 9.5rem !important; /* ~152px di layar tinggi */
   }
 
   #section-event a[href*="maps"] {
