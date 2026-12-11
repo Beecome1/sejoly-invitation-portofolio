@@ -175,15 +175,17 @@
             The Wedding Invitation
           </span>
           <h1
+            data-bind="mempelai.panggilan"
             class="font-calligraphy text-5xl sm:text-4xl text-sage-50 tracking-tight leading-none mt-5"
           >
             Nadya
             <span class="font-normal text-champagne">&amp;</span> Farhan
           </h1>
           <p
+            data-bind="acara.akad.tanggal"
             class="mt-5 text-xs sm:text-sm tracking-[0.22em] uppercase text-sage-300 font-medium"
           >
-            Sabtu, 20 Desember 2026
+            Sabtu, 09 Januari 2027
           </p>
         </header>
 
@@ -211,6 +213,7 @@
                 class="w-full h-full rounded-full border border-sage-900/35 bg-linear-to-tl from-[#B2956B] to-[#CEB48B] flex flex-col items-center justify-center shadow-inner"
               >
                 <span
+                  data-bind="mempelai.inisial"
                   class="font-serif text-2xl sm:text-3xl font-bold text-sage-900 tracking-wider leading-none"
                 >
                   N<span class="italic font-normal mx-0.5">&amp;</span>F
@@ -435,106 +438,176 @@
             </div>
           </header>
 
-          <!-- Daftar Mempelai (Gap Vertikal Lega) -->
+          <!-- DAFTAR MEMPELAI -->
           <div
-            data-anim="fade-in"
-            data-anim-delay="5"
-            class="w-full max-w-md flex flex-col gap-6 sm:gap-8 my-auto"
+            class="w-full max-w-md flex flex-col gap-2 sm:gap-7 my-auto shrink-0"
           >
-            <!-- BARIS 1: MEMPELAI WANITA (Foto di Kiri, Teks di Kanan) -->
+            <!-- MEMPELAI WANITA (TOMBOL INSTAGRAM DI SEBELAH KANAN) -->
             <div
-              class="flex items-center gap-4 sm:gap-6 rounded-2xl bg-sage-50/85 backdrop-blur-[2px] border border-sage-200/70 p-3 sm:p-4 text-left"
+              data-anim="blur-right"
+              data-anim-delay="3"
+              class="flex items-center gap-3 sm:gap-6 rounded-2xl bg-sage-50/90 border border-sage-200/70 p-2.5 sm:p-4 text-left"
             >
               <div
-                data-anim="iris-open"
-                data-anim-delay="6"
-                class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full overflow-hidden border-[3px] border-sage-200 shadow-sm"
+                class="relative w-16 h-16 sm:w-24 sm:h-24 aspect-square shrink-0 rounded-full overflow-hidden"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80"
+                  data-anim="iris-open"
+                  data-anim-delay="7"
+                  id="foto-wanita"
+                  data-bind-src="mempelai.wanita.foto"
+                  src="./assets/img/foto-mempelai-wanita.webp"
                   alt="Mempelai Wanita"
-                  class="w-full h-full object-cover"
+                  class="w-full h-full object-cover object-top block rounded-full"
                 />
               </div>
-              <div class="flex-1 min-w-0">
+              <div class="flex-1 min-w-0 flex flex-col">
                 <span
-                  data-anim="fade-right"
-                  data-anim-delay="6"
-                  class="block text-[10px] font-semibold uppercase tracking-widest text-champagne"
+                  data-anim="blur-right"
+                  data-anim-delay="5"
+                  class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-champagne"
                 >
                   Mempelai Wanita
                 </span>
                 <h1
-                  data-anim="fade-left"
-                  data-anim-delay="6"
-                  class="font-serif font-semibold text-lg sm:text-2xl text-sage-900 leading-tight mt-2"
+                  id="nama-wanita"
+                  data-anim="blur-left"
+                  data-anim-delay="7"
+                  data-bind="mempelai.wanita.namaLengkap"
+                  class="font-serif text-base sm:text-2xl font-semibold text-sage-900 leading-tight mt-0.5"
                 >
-                  Nadya Putri Maharani
+                  Nadia Putri Maharani
                 </h1>
                 <p
-                  data-anim="fade-up"
-                  data-anim-delay="6"
-                  class="text-[11px] sm:text-xs text-sage-600 mt-1 leading-snug"
+                  id="ortu-wanita"
+                  data-anim="blur-up"
+                  data-anim-delay="7"
+                  data-bind="mempelai.wanita.ortu"
+                  class="text-[10px] sm:text-xs text-sage-600 mt-0.5 sm:mt-1 leading-snug"
                 >
-                  Putri dari Bapak Hendra Wijaya &amp; Ibu Siti Aminah
+                  Putri Pertama dari Bapak Hendra Wijaya &amp; Ibu Siti Aminah
                 </p>
+
+                <!-- Link Instagram Mempelai Wanita (Posisi Kanan & Diperbesar) -->
+                <a
+                  id="ig-wanita"
+                  data-anim="zoom-in"
+                  data-anim-delay="7"
+                  data-bind-href="mempelai.wanita.igUrl"
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram Mempelai Wanita"
+                  class="self-end mt-2 sm:mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sage-100 hover:bg-sage-200/80 border border-sage-300/80 px-3.5 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-semibold text-sage-900 shadow-2xs transition"
+                >
+                  <svg
+                    class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-champagne shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  <span
+                    id="ig-wanita-text"
+                    data-bind="mempelai.wanita.igUsername"
+                    >@nadiaputri</span
+                  >
+                </a>
               </div>
             </div>
 
-            <!-- PEMBATAS DEKORATIF -->
+            <!-- PEMBATAS '&' -->
             <div
+              data-anim="spin-bloom"
               data-anim-delay="5"
-              class="flex items-center justify-center gap-3 my-1"
+              class="flex items-center justify-center gap-3"
             >
+              <span class="h-px w-12 sm:w-14 bg-sage-200"></span>
               <span
-                data-anim="fade-right"
-                class="inline-block h-px w-14 bg-sage-200"
-              ></span>
-              <span
-                data-anim="zoom-in"
-                class="inline-block font-serif italic text-lg text-champagne leading-none"
+                class="font-serif italic text-base sm:text-lg text-champagne leading-none"
                 >&amp;</span
               >
-              <span
-                data-anim="fade-left"
-                class="inline-block h-px w-14 bg-sage-200"
-              ></span>
+              <span class="h-px w-12 sm:w-14 bg-sage-200"></span>
             </div>
 
-            <!-- BARIS 2: MEMPELAI PRIA (Teks di Kiri, Foto di Kanan) -->
+            <!-- MEMPELAI PRIA (TOMBOL INSTAGRAM DI SEBELAH KIRI) -->
             <div
-              class="flex items-center justify-between gap-4 sm:gap-6 rounded-2xl bg-sage-50/85 backdrop-blur-[2px] border border-sage-200/70 p-3 sm:p-4 text-right"
+              data-anim="blur-right"
+              data-anim-delay="3"
+              class="flex items-center justify-between gap-3 sm:gap-6 rounded-2xl bg-sage-50/90 border border-sage-200/70 p-2.5 sm:p-4 text-right"
             >
-              <div class="flex-1 min-w-0">
+              <div class="flex-1 min-w-0 flex flex-col">
                 <span
-                  data-anim="fade-left"
-                  data-anim-delay="6"
-                  class="block text-[10px] font-semibold uppercase tracking-widest text-champagne"
+                  data-anim="blur-left"
+                  data-anim-delay="7"
+                  class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-champagne"
                 >
                   Mempelai Pria
                 </span>
                 <h2
-                  data-anim="fade-right"
-                  data-anim-delay="6"
-                  class="font-serif text-lg sm:text-2xl font-semibold text-sage-900 leading-tight mt-0.5"
+                  data-anim="blur-right"
+                  data-anim-delay="7"
+                  id="nama-pria"
+                  data-bind="mempelai.pria.namaLengkap"
+                  class="font-serif text-base sm:text-2xl font-semibold text-sage-900 leading-tight mt-0.5"
                 >
-                  Farhan Pratama
+                  Farhan Giovanni Pratama
                 </h2>
                 <p
-                  data-anim="fade-up"
-                  data-anim-delay="6"
-                  class="text-[11px] sm:text-xs text-sage-600 mt-1 leading-snug"
+                  data-anim="blur-up"
+                  data-anim-delay="7"
+                  id="ortu-pria"
+                  data-bind="mempelai.pria.ortu"
+                  class="text-[10px] sm:text-xs text-sage-600 mt-0.5 sm:mt-1 leading-snug"
                 >
-                  Putra dari Bapak Ahmad Fauzi &amp; Ibu Ratna Dewi
+                  Putra Kedua dari Bapak H. Abdullah &amp; Ibu Hj. Khadijah
                 </p>
+
+                <!-- Link Instagram Mempelai Pria (Posisi Kiri & Diperbesar) -->
+                <a
+                  data-anim="zoom-in"
+                  data-anim-delay="7"
+                  id="ig-pria"
+                  data-bind-href="mempelai.pria.igUrl"
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram Mempelai Pria"
+                  class="self-start mt-2 sm:mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sage-100 hover:bg-sage-200/80 border border-sage-300/80 px-3.5 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-semibold text-sage-900 shadow-2xs transition"
+                >
+                  <svg
+                    class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-champagne shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  <span id="ig-pria-text" data-bind="mempelai.pria.igUsername"
+                    >@farhangio</span
+                  >
+                </a>
               </div>
-              <div
-                data-anim="iris-open"
-                data-anim-delay="6"
-                class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full overflow-hidden border-[3px] border-sage-200 shadow-sm"
-              >
+              <div class="relative w-16 h-16 sm:w-24 sm:h-24">
                 <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80"
+                  data-anim="iris-open"
+                  data-anim-delay="7"
+                  id="foto-pria"
+                  data-bind-src="mempelai.pria.foto"
+                  src="./assets/img/foto-mempelai-pria.webp"
                   alt="Mempelai Pria"
                   class="w-full h-full object-cover"
                 />
@@ -545,7 +618,7 @@
           <!-- Ayat Al-Qur'an QS. Ar-Rum: 21 -->
           <blockquote
             data-anim="fade-in"
-            data-anim-delay="5"
+            data-anim-delay="3"
             class="w-full max-w-md rounded-2xl bg-sage-50/90 backdrop-blur-[2px] border border-sage-200/80 px-3 py-2 sm:px-5 sm:py-3.5 mt-0 sm:mt-4 mb-6 text-center shrink-0"
           >
             <p

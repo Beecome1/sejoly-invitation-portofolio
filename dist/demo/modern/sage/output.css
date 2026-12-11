@@ -443,9 +443,6 @@
   .my-0\.5 {
     margin-block: calc(var(--spacing) * 0.5);
   }
-  .my-1 {
-    margin-block: var(--spacing);
-  }
   .my-3 {
     margin-block: calc(var(--spacing) * 3);
   }
@@ -569,6 +566,9 @@
   .aspect-4\/3 {
     aspect-ratio: 4/3;
   }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
   .aspect-video {
     aspect-ratio: var(--aspect-video);
   }
@@ -613,9 +613,6 @@
   }
   .h-18 {
     height: calc(var(--spacing) * 18);
-  }
-  .h-20 {
-    height: calc(var(--spacing) * 20);
   }
   .h-24 {
     height: calc(var(--spacing) * 24);
@@ -700,9 +697,6 @@
   }
   .w-12 {
     width: calc(var(--spacing) * 12);
-  }
-  .w-14 {
-    width: calc(var(--spacing) * 14);
   }
   .w-16 {
     width: calc(var(--spacing) * 16);
@@ -977,6 +971,12 @@
     margin-block-start: calc(calc(var(--spacing) * 12) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 12) * calc(1 - var(--tw-space-y-reverse)));
   }
+  .self-end {
+    align-self: flex-end;
+  }
+  .self-start {
+    align-self: flex-start;
+  }
   .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1026,10 +1026,6 @@
   .border-2 {
     border-style: var(--tw-border-style);
     border-width: 2px;
-  }
-  .border-\[3px\] {
-    border-style: var(--tw-border-style);
-    border-width: 3px;
   }
   .border-y {
     border-block-style: var(--tw-border-style);
@@ -1102,6 +1098,12 @@
     border-color: color-mix(in srgb, #d5e0d7 85%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-sage-200) 85%, transparent);
+    }
+  }
+  .border-sage-300\/80 {
+    border-color: color-mix(in srgb, #b7c9ba 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-sage-300) 80%, transparent);
     }
   }
   .border-sage-900\/35 {
@@ -1235,12 +1237,6 @@
   }
   .bg-sage-50 {
     background-color: var(--color-sage-50);
-  }
-  .bg-sage-50\/85 {
-    background-color: color-mix(in srgb, #f6f8f6 85%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-sage-50) 85%, transparent);
-    }
   }
   .bg-sage-50\/90 {
     background-color: color-mix(in srgb, #f6f8f6 90%, transparent);
@@ -1470,14 +1466,17 @@
   .object-center {
     object-position: center;
   }
+  .object-top {
+    object-position: top;
+  }
   .p-1\.5 {
     padding: calc(var(--spacing) * 1.5);
   }
   .p-2 {
     padding: calc(var(--spacing) * 2);
   }
-  .p-3 {
-    padding: calc(var(--spacing) * 3);
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
   }
   .p-3\.5 {
     padding: calc(var(--spacing) * 3.5);
@@ -1919,6 +1918,10 @@
     --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .shadow-2xs {
+    --tw-shadow: 0 1px var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-\[0_12px_32px_rgba\(0\,0\,0\,0\.45\)\] {
     --tw-shadow: 0 12px 32px var(--tw-shadow-color, rgba(0,0,0,0.45));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2220,6 +2223,9 @@
     .sm\:mt-2 {
       margin-top: calc(var(--spacing) * 2);
     }
+    .sm\:mt-2\.5 {
+      margin-top: calc(var(--spacing) * 2.5);
+    }
     .sm\:mt-4 {
       margin-top: calc(var(--spacing) * 4);
     }
@@ -2244,6 +2250,9 @@
     .sm\:h-3\.5 {
       height: calc(var(--spacing) * 3.5);
     }
+    .sm\:h-4 {
+      height: calc(var(--spacing) * 4);
+    }
     .sm\:h-6 {
       height: calc(var(--spacing) * 6);
     }
@@ -2267,6 +2276,12 @@
     }
     .sm\:w-3\.5 {
       width: calc(var(--spacing) * 3.5);
+    }
+    .sm\:w-4 {
+      width: calc(var(--spacing) * 4);
+    }
+    .sm\:w-14 {
+      width: calc(var(--spacing) * 14);
     }
     .sm\:w-24 {
       width: calc(var(--spacing) * 24);
@@ -2319,8 +2334,8 @@
     .sm\:gap-6 {
       gap: calc(var(--spacing) * 6);
     }
-    .sm\:gap-8 {
-      gap: calc(var(--spacing) * 8);
+    .sm\:gap-7 {
+      gap: calc(var(--spacing) * 7);
     }
     .sm\:p-4 {
       padding: calc(var(--spacing) * 4);
@@ -2340,6 +2355,9 @@
     .sm\:p-14 {
       padding: calc(var(--spacing) * 14);
     }
+    .sm\:px-4 {
+      padding-inline: calc(var(--spacing) * 4);
+    }
     .sm\:px-5 {
       padding-inline: calc(var(--spacing) * 5);
     }
@@ -2348,6 +2366,9 @@
     }
     .sm\:px-8 {
       padding-inline: calc(var(--spacing) * 8);
+    }
+    .sm\:py-1\.5 {
+      padding-block: calc(var(--spacing) * 1.5);
     }
     .sm\:py-2 {
       padding-block: calc(var(--spacing) * 2);
@@ -2709,6 +2730,42 @@ html {
   animation: leaf-sway 6s ease-in-out infinite;
   transform-origin: top center;
 }
+#section-home div:has(> #foto-wanita), #section-home div:has(> #foto-pria) {
+  position: relative !important;
+  display: block !important;
+  width: 4.85rem !important;
+  height: 4.85rem !important;
+  min-width: 4.85rem !important;
+  min-height: 4.85rem !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+}
+@media (min-width: 640px), (min-height: 680px) {
+  #section-home div:has(> #foto-wanita), #section-home div:has(> #foto-pria) {
+    width: 6rem !important;
+    height: 6rem !important;
+    min-width: 6rem !important;
+    min-height: 6rem !important;
+  }
+}
+#foto-wanita, #foto-pria {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  border-radius: 9999px !important;
+}
 @media (max-width: 639px) {
   [data-tab-panel] > div {
     overflow-y: hidden !important;
@@ -2716,39 +2773,52 @@ html {
     padding-top: 0.875rem !important;
     padding-bottom: 0.875rem !important;
   }
-  [data-tab-panel] article, [data-tab-panel] .gift-card, #section-home .my-auto, #section-home .my-auto > div {
+  [data-tab-panel] article, [data-tab-panel] .gift-card, #section-event .event-combined-card, #section-home .my-auto, #section-home .my-auto > div {
     flex-shrink: 0 !important;
   }
   #section-home header {
     padding-top: 0 !important;
-    margin-bottom: 0.25rem !important;
+    margin-bottom: 0.15rem !important;
   }
   #section-home header p {
-    font-size: 1.5rem !important;
-    line-height: 1.2 !important;
+    font-size: 1.45rem !important;
+    line-height: 1.15 !important;
   }
   #section-home .my-auto {
-    gap: 0.35rem !important;
+    gap: 0.25rem !important;
   }
   #section-home .my-auto > div[data-anim] {
-    padding: 0.5rem 0.75rem !important;
-    gap: 0.75rem !important;
+    padding: 0.45rem 0.75rem !important;
+    gap: 0.65rem !important;
   }
-  #section-home .my-auto > div[data-anim] > div:has(img) {
-    width: 3.75rem !important;
-    height: 3.75rem !important;
+  #section-home .my-auto p {
+    font-size: 0.625rem !important;
+    line-height: 1.3 !important;
   }
-  #section-home blockquote {
+  #ig-wanita, #ig-pria {
+    margin-top: 0.35rem !important;
+    padding: 0.28rem 0.75rem !important;
+    font-size: 0.72rem !important;
+    line-height: 1.2 !important;
+  }
+  #ig-wanita svg, #ig-pria svg {
+    width: 0.85rem !important;
+    height: 0.85rem !important;
+  }
+  #section-home .z-10 > :last-child {
     margin-top: 0 !important;
-    margin-bottom: 1.5rem !important;
-    padding: 0.5rem 0.75rem !important;
+    margin-bottom: 1.4rem !important;
+    padding: 0.45rem 0.7rem !important;
   }
-  #section-home blockquote p {
-    font-size: 0.65rem !important;
-    line-height: 1.35 !important;
+  #section-home .z-10 > :last-child p {
+    font-size: 0.625rem !important;
+    line-height: 1.32 !important;
+  }
+  #section-story .my-auto {
+    gap: 0.65rem !important;
   }
   #section-event div:has(> iframe), #section-event iframe {
-    height: 5.25rem !important;
+    height: 4.5rem !important;
   }
 }
 @media (max-width: 639px) and (min-height: 680px) {
@@ -2762,78 +2832,93 @@ html {
   [data-tab-panel] header > span {
     font-size: 0.6875rem !important;
   }
+  #section-home > div {
+    padding: 1rem 1.1rem !important;
+  }
+  #section-home header p {
+    font-size: 1.65rem !important;
+    line-height: 1.18 !important;
+  }
   #section-home .my-auto {
-    gap: 0.85rem !important;
+    gap: 0.55rem !important;
   }
   #section-home .my-auto > div[data-anim] {
-    padding: 0.9rem 1rem !important;
-    gap: 1rem !important;
-  }
-  #section-home .my-auto > div[data-anim] > div:has(img) {
-    width: 4.75rem !important;
-    height: 4.75rem !important;
+    padding: 0.7rem 0.85rem !important;
+    gap: 0.85rem !important;
   }
   #section-home h1, #section-home h2 {
-    font-size: 1.2rem !important;
+    font-size: 1.125rem !important;
   }
   #section-home .my-auto p {
-    font-size: 0.75rem !important;
-    line-height: 1.4 !important;
+    font-size: 0.7rem !important;
+    line-height: 1.38 !important;
   }
-  #section-home .z-10 > :last-child {
-    width: 88% !important;
-    padding: 0.95rem 1.1rem !important;
+  #ig-wanita, #ig-pria {
+    margin-top: 0.4rem !important;
+    padding: 0.32rem 0.85rem !important;
+    font-size: 0.75rem !important;
+  }
+  #section-home blockquote, #section-home .z-10 > :last-child {
+    width: 92% !important;
+    padding: 0.6rem 0.85rem !important;
     margin-top: 0.25rem !important;
-    margin-bottom: 3.25rem !important;
+    margin-bottom: 2.15rem !important;
   }
-  #section-home .z-10 > :last-child p {
-    font-size: 0.875rem !important;
-    line-height: 1.6 !important;
+  #section-home blockquote p, #section-home .z-10 > :last-child p {
+    font-size: 0.72rem !important;
+    line-height: 1.45 !important;
   }
-  #section-home .z-10 > :last-child footer, #section-home .z-10 > :last-child span {
-    font-size: 0.75rem !important;
-    margin-top: 0.45rem !important;
+  #section-home blockquote footer, #section-home .z-10 > :last-child footer, #section-home .z-10 > :last-child span {
+    font-size: 0.65rem !important;
+    margin-top: 0.3rem !important;
   }
   #section-story .my-auto {
-    gap: 0.9rem !important;
+    gap: 1.65rem !important;
   }
   #section-story article {
-    padding: 0.85rem 1rem !important;
+    padding: 1rem 1.1rem !important;
   }
   #section-story article h3 {
     font-size: 1.1rem !important;
   }
   #section-story article p, #section-story > div > p {
-    font-size: 0.75rem !important;
-    line-height: 1.5 !important;
+    font-size: 0.78rem !important;
+    line-height: 1.55 !important;
   }
-  #section-event #countdown-timer > div {
-    padding-top: 0.65rem !important;
-    padding-bottom: 0.65rem !important;
+  #section-event header p {
+    font-size: 1.7rem !important;
+    line-height: 1.2 !important;
   }
-  #section-event [data-cd] {
-    font-size: 1.35rem !important;
+  #section-event h2 {
+    font-size: 1.4rem !important;
   }
-  #section-event .my-auto {
-    gap: 0.85rem !important;
+  #section-event .event-combined-card {
+    padding: 1rem 1.15rem !important;
   }
-  #section-event article {
-    padding: 0.9rem 1rem !important;
-  }
-  #section-event article h3 {
+  #section-event .event-combined-card h3 {
     font-size: 1.2rem !important;
   }
-  #section-event article p {
-    font-size: 0.75rem !important;
-    margin-top: 0.25rem !important;
+  #section-event .event-combined-card p {
+    font-size: 0.8125rem !important;
+  }
+  #section-event .event-location-wrap {
+    margin-top: 1.15rem !important;
+    gap: 0.65rem !important;
+  }
+  #section-event .event-venue-name {
+    font-size: 0.875rem !important;
+  }
+  #section-event .event-venue-address {
+    font-size: 0.8125rem !important;
+    line-height: 1.45 !important;
   }
   #section-event div:has(> iframe), #section-event iframe {
-    height: 8.75rem !important;
+    height: 8.5rem !important;
   }
   #section-event a[href*="maps"] {
     padding-top: 0.65rem !important;
     padding-bottom: 0.65rem !important;
-    font-size: 0.75rem !important;
+    font-size: 0.78rem !important;
   }
   #section-media .my-auto {
     gap: 1rem !important;
@@ -2865,185 +2950,6 @@ html {
     padding-top: 0.5rem !important;
     padding-bottom: 0.5rem !important;
     font-size: 0.75rem !important;
-  }
-}
-@media (max-width: 639px) and (min-height: 731px) {
-  [data-tab-panel] > div {
-    padding: 1.35rem 1.25rem !important;
-  }
-  [data-tab-panel] header h2, #section-home header p {
-    font-size: 1.85rem !important;
-    line-height: 1.2 !important;
-  }
-  [data-tab-panel] header > span {
-    font-size: 0.6875rem !important;
-  }
-  #section-home .my-auto {
-    gap: 0.85rem !important;
-  }
-  #section-home .my-auto > div[data-anim] {
-    padding: 0.9rem 1rem !important;
-    gap: 1rem !important;
-  }
-  #section-home .my-auto > div[data-anim] > div:has(img) {
-    width: 4.75rem !important;
-    height: 4.75rem !important;
-  }
-  #section-home h1, #section-home h2 {
-    font-size: 1.2rem !important;
-  }
-  #section-home .my-auto p {
-    font-size: 0.75rem !important;
-    line-height: 1.4 !important;
-  }
-  #section-home blockquote {
-    width: 92% !important;
-    padding: 0.95rem 1.1rem !important;
-    margin-top: 0.25rem !important;
-    margin-bottom: 3.25rem !important;
-  }
-  #section-home blockquote p {
-    font-size: 0.875rem !important;
-    line-height: 1.6 !important;
-  }
-  #section-home blockquote footer {
-    font-size: 0.75rem !important;
-    margin-top: 0.45rem !important;
-  }
-  @media (max-width: 639px) {
-    [data-tab-panel] article, [data-tab-panel] .gift-card, #section-event .event-combined-card {
-      flex-shrink: 0 !important;
-    }
-    #section-event div:has(> iframe), #section-event iframe {
-      height: 4.5rem !important;
-    }
-  }
-  @media (max-width: 639px) and (min-height: 680px) {
-    #section-event header p {
-      font-size: 1.7rem !important;
-      line-height: 1.2 !important;
-    }
-    #section-event h2 {
-      font-size: 1.4rem !important;
-    }
-    #section-event .event-combined-card {
-      padding: 1rem 1.15rem !important;
-    }
-    #section-event .event-combined-card h3 {
-      font-size: 1.2rem !important;
-    }
-    #section-event .event-combined-card p {
-      font-size: 0.8125rem !important;
-    }
-    #section-event .event-location-wrap {
-      margin-top: 1.15rem !important;
-      gap: 0.65rem !important;
-    }
-    #section-event .event-venue-name {
-      font-size: 0.875rem !important;
-    }
-    #section-event .event-venue-address {
-      font-size: 0.8125rem !important;
-      line-height: 1.45 !important;
-    }
-    #section-event div:has(> iframe), #section-event iframe {
-      height: 8.5rem !important;
-    }
-    #section-event a[href*="maps"] {
-      padding-top: 0.65rem !important;
-      padding-bottom: 0.65rem !important;
-      font-size: 0.78rem !important;
-    }
-  }
-  #section-media .my-auto {
-    gap: 1rem !important;
-  }
-  #section-media iframe, #section-media .aspect-video {
-    max-height: 13.5rem !important;
-    height: 13.5rem !important;
-  }
-  #section-gift header p {
-    font-size: 0.75rem !important;
-    line-height: 1.5 !important;
-    margin-top: 0.35rem !important;
-  }
-  #section-gift .my-auto {
-    gap: 0.85rem !important;
-  }
-  #section-gift .gift-card {
-    padding: 0.9rem 1rem !important;
-  }
-  #section-gift .font-mono {
-    font-size: 1.05rem !important;
-  }
-  #section-gift .gift-card span, #section-gift .gift-card p {
-    font-size: 0.75rem !important;
-    line-height: 1.45 !important;
-  }
-  #section-gift button {
-    margin-top: 0.65rem !important;
-    padding-top: 0.5rem !important;
-    padding-bottom: 0.5rem !important;
-    font-size: 0.75rem !important;
-  }
-}
-@media (max-width: 639px) {
-  [data-tab-panel] > div {
-    overflow-y: hidden !important;
-    justify-content: space-between !important;
-    padding-top: 0.875rem !important;
-    padding-bottom: 0.875rem !important;
-  }
-  [data-tab-panel] article, [data-tab-panel] .gift-card, #section-home .my-auto, #section-home .my-auto > div {
-    flex-shrink: 0 !important;
-  }
-  #section-home header {
-    padding-top: 0 !important;
-    margin-bottom: 0.25rem !important;
-  }
-  #section-home header p {
-    font-size: 1.5rem !important;
-    line-height: 1.2 !important;
-  }
-  #section-home .my-auto {
-    gap: 0.35rem !important;
-  }
-  #section-home .my-auto > div[data-anim] {
-    padding: 0.5rem 0.75rem !important;
-    gap: 0.75rem !important;
-  }
-  #section-home .my-auto > div[data-anim] > div:has(img) {
-    width: 3.75rem !important;
-    height: 3.75rem !important;
-  }
-  #section-home blockquote {
-    margin-top: 0 !important;
-    margin-bottom: 1.5rem !important;
-    padding: 0.5rem 0.75rem !important;
-  }
-  #section-home blockquote p {
-    font-size: 0.65rem !important;
-    line-height: 1.35 !important;
-  }
-  #section-event iframe {
-    height: 5.25rem !important;
-  }
-  [data-tab-panel] > div {
-    overflow-y: hidden !important;
-    justify-content: space-between !important;
-    padding-top: 0.875rem !important;
-    padding-bottom: 0.875rem !important;
-  }
-  [data-tab-panel] > div > .my-auto {
-    margin-top: auto !important;
-    margin-bottom: auto !important;
-    min-height: 0 !important;
-  }
-  [data-tab-panel] article, [data-tab-panel] .gift-card {
-    flex-shrink: 0 !important;
-  }
-  #section-event iframe {
-    height: 5.25rem !important;
   }
 }
 @property --tw-translate-x {

@@ -1,152 +1,262 @@
 export const DATA_UNDANGAN = {
-  panggilan: "Nadia & Farhan",
-  tanggalUtama: "Sabtu, 09 Januari 2027",
-  targetCountdown: "2027-01-09T09:00:00+07:00",
-  gambar: {
-    sampul: "./assets/img/foto-sampul.webp",
-    hero: "./assets/img/hero-image.webp",
-  },
-  wanita: {
-    nama: "Nadia Putri",
-    foto: "./assets/img/foto-mempelai-wanita.webp",
-    ortu: "Putri Pertama dari Bapak Ridwan Kamil dan Ibu Siti Aminah",
-    igUsername: "@nadiaaputri",
-    igUrl: "https://instagram.com",
+  meta: {
+    judulHalaman: "The Wedding of Nadia & Farhan",
+    audioUrl: "./assets/audio/backsound.mp3",
   },
 
-  pria: {
-    nama: "Farhan Giovanni",
-    foto: "./assets/img/foto-mempelai-pria.webp",
-    ortu: "Putra Kedua dari Bapak H. Abdullah & Ibu Hj. Khadijah",
-    igUsername: "@faarhangio",
-    igUrl: "https://instagram.com",
-  },
-  acara: {
-    akadTanggal: "Sabtu, 07 Januari 2027",
-    akadWaktu: "Pukul 08.00 - 11:00 WIB",
-    akadLokasi: "Hotel Santika Premiere Slipi, Jakarta",
-    resepsiTanggal: "Sabtu, 07 Januari 2027",
-    resepsiWaktu: "Pukul 13.00 - 16.00 WIB",
-    resepsiLokasi: "Hotel Santika Premiere Slipi, Jakarta",
+  mempelai: {
+    panggilan: "Nadya & Farhan",
+    inisial: "N & F",
+    gambar: {
+      sampul: "./assets/img/foto-sampul.webp",
+      hero: "./assets/img/hero-image.webp",
+    },
+    wanita: {
+      namaPanggilan: "Nadya",
+      namaLengkap: "Nadya Putri Maharani",
+      foto: "./assets/img/foto-mempelai-wanita.webp",
+      ortu: "Putri Pertama dari Bapak Heru Wijaya & Ibu Siti Aminah",
+      igUsername: "@nadiaputri",
+      igUrl: "https://instagram.com",
+    },
+    pria: {
+      namaPanggilan: "Farhan",
+      namaLengkap: "Farhan Giovanni Pratama",
+      foto: "./assets/img/foto-mempelai-pria.webp",
+      ortu: "Putra Kedua dari Bapak H. Abdullah & Ibu Hj. Khadijah",
+      igUsername: "@farhangio",
+      igUrl: "https://instagram.com",
+    },
   },
 
-  lokasi: {
-    namaTempat: "Hotel Santika Premiere Slipi, Jakarta",
-    alamat:
-      "Jl. K.S. Tubun No.7, RT.1/RW.7, Slipi, Kec. Palmerah, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11410",
-    embedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4934022879734!2d106.79989807593621!3d-6.198447660724944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f6bd98dfef5f%3A0xae2394df1ae5ced6!2sHotel%20Santika%20Premiere%20Slipi%20-%20Jakarta!5e0!3m2!1sen!2sid!4v1796632454887!5m2!1sen!2sid",
-    linkArah: "https://maps.app.goo.gl/ydJkrdNggpBTWKHH7",
+  kutipan: {
+    ayat: "“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir.”",
+    sumber: "QS. Ar-Rum : 21",
+    penutupStory:
+      "“Setiap langkah kecil membawa kami pada hari yang paling dinantikan.”",
   },
 
-  amplop: [
+  cerita: [
     {
-      bank: "Bank BCA",
-      norek: "7123456789",
-      atasNama: "a.n. Nadia Putri",
+      waktu: "Oktober 2022 • Pertama Bertemu",
+      judul: "Pertemuan Tanpa Sengaja",
+      deskripsi:
+        "Berawal dari diskusi singkat di sebuah kedai kopi sudut kota, percakapan sederhana tumbuh menjadi ruang pulang yang paling nyaman.",
     },
     {
-      bank: "Bank BCA",
-      norek: "8890123456",
-      atasNama: "a.n. Farhan Giovanni",
+      waktu: "Mei 2025 • Lamaran",
+      judul: "Mengikat Janji",
+      deskripsi:
+        "Di hadapan kedua keluarga besar, kami memantapkan hati untuk melangkah menuju ikatan yang lebih suci dan bermakna.",
+    },
+    {
+      waktu: "Januari 2027 • Hari Bahagia",
+      judul: "Menuju Pelaminan",
+      deskripsi:
+        "Dengan memohon ridho Tuhan Yang Maha Esa, kami memulai babak baru kehidupan sebagai sepasang suami istri.",
     },
   ],
+
+  acara: {
+    tanggalUtama: "Sabtu, 09 Januari 2027",
+    targetCountdown: "2027-01-09T08:00:00+07:00",
+    dressCode: "Earth Tone, Sage Green, Cream & White",
+    akad: {
+      judul: "Akad Nikah",
+      tanggal: "Sabtu, 09 Januari 2027",
+      waktu: "Pukul 08.00 – 10.00 WIB",
+      lokasi: "Hotel Santika Premiere Slipi, Jakarta",
+    },
+    resepsi: {
+      judul: "Resepsi Pernikahan",
+      tanggal: "Sabtu, 09 Januari 2027",
+      waktu: "Pukul 11.00 – 14.00 WIB",
+      lokasi: "Hotel Santika Premiere Slipi, Jakarta",
+    },
+    lokasi: {
+      namaTempat: "Hotel Santika Premiere Slipi, Jakarta",
+      alamat:
+        "Jl. K.S. Tubun No.7, RT.1/RW.7, Slipi, Kec. Palmerah, Kota Jakarta Barat, DKI Jakarta 11410",
+      embedUrl:
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4934022879734!2d106.79989807593621!3d-6.198447660724944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f6bd98dfef5f%3A0xae2394df1ae5ced6!2sHotel%20Santika%20Premiere%20Slipi%20-%20Jakarta!5e0!3m2!1sen!2sid!4v1796632454887!5m2!1sen!2sid",
+      linkArah: "https://maps.app.goo.gl/ydJkrdNggpBTWKHH7",
+    },
+  },
+
+  media: {
+    videoJudul: "Prewedding Teaser",
+    videoSubjudul: "Cuplikan momen menjelang hari bahagia",
+    videoThumbnail: "./assets/img/video-thumb.webp",
+    videoUrl: "https://www.youtube.com",
+    liveJudul: "Live Streaming YouTube",
+    liveJadwal: "Sabtu, 09 Januari 2027 • Pukul 08.00 WIB",
+    liveUrl: "https://www.youtube.com",
+  },
+
+  galeri: [
+    "./assets/img/galeri-1.webp",
+    "./assets/img/galeri-2.webp",
+    "./assets/img/galeri-3.webp",
+    "./assets/img/galeri-4.webp",
+    "./assets/img/galeri-5.webp",
+    "./assets/img/galeri-6.webp",
+    "./assets/img/galeri-7.webp",
+    "./assets/img/galeri-8.webp",
+    "./assets/img/galeri-9.webp",
+    "./assets/img/galeri-10.webp",
+    "./assets/img/galeri-11.webp",
+    "./assets/img/galeri-12.webp",
+  ],
+
+  hadiah: {
+    pengantar:
+      "Doa restu Anda merupakan karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.",
+    rekening: [
+      {
+        bank: "Bank BCA",
+        norek: "7123456789",
+        atasNama: "a.n. Nadia Putri Maharani",
+      },
+      {
+        bank: "Bank Mandiri",
+        norek: "8890123456",
+        atasNama: "a.n. Farhan Giovanni Pratama",
+      },
+    ],
+    kadoFisik: {
+      penerima: "Nadia & Farhan (0812-3456-7890)",
+      alamat:
+        "Jl. K.S. Tubun No.7, Slipi, Kec. Palmerah, Kota Jakarta Barat, DKI Jakarta 11410",
+    },
+  },
 };
-function setText(id, value) {
-  const el = document.getElementById(id);
-  if (el && value !== undefined) {
-    el.textContent = value;
-  }
+
+/* =========================================================
+   UTILITAS PEMBACA PATH OBJEK & BINDING DOM AMAN
+   ========================================================= */
+function getByPath(obj, path) {
+  return path.split(".").reduce((acc, key) => acc?.[key], obj);
 }
 
-function renderData() {
-  // Teks Utama
-  document.getElementById("sampul-nama-mempelai").textContent =
-    DATA_UNDANGAN.panggilan;
-  document.getElementById("hero-nama-mempelai").textContent =
-    DATA_UNDANGAN.panggilan;
-  document.getElementById("penutup-nama-mempelai").textContent =
-    DATA_UNDANGAN.panggilan;
-  document.getElementById("hero-tanggal").textContent =
-    DATA_UNDANGAN.tanggalUtama;
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el && value !== undefined) el.textContent = value;
+}
 
-  // Gambar Sampul & Background Hero
-  const imgSampul = document.getElementById("foto-sampul");
-  if (imgSampul) {
-    imgSampul.src = DATA_UNDANGAN.gambar.sampul;
-    imgSampul.alt = `Foto Sampul ${DATA_UNDANGAN.panggilan}`;
-  }
+function setAttr(id, attr, value) {
+  const el = document.getElementById(id);
+  if (el && value !== undefined) el.setAttribute(attr, value);
+}
 
-  const imgHero = document.getElementById("foto-hero");
-  if (imgHero) {
-    imgHero.src = DATA_UNDANGAN.gambar.hero;
-    imgHero.alt = `Background ${DATA_UNDANGAN.panggilan}`;
-  }
+export function renderData() {
+  const { meta, mempelai, kutipan, cerita, acara, media, galeri, hadiah } =
+    DATA_UNDANGAN;
 
-  // Data & Foto Mempelai Pria
-  const imgPria = document.getElementById("foto-pria");
-  if (imgPria) {
-    imgPria.src = DATA_UNDANGAN.pria.foto;
-    imgPria.alt = DATA_UNDANGAN.pria.nama;
-  }
-  document.getElementById("nama-pria").textContent = DATA_UNDANGAN.pria.nama;
-  document.getElementById("ortu-pria").textContent = DATA_UNDANGAN.pria.ortu;
-  // Instagram Mempelai Pria
-  const igPria = document.getElementById("ig-pria");
-  const igPriaText = document.getElementById("ig-pria-text");
-  if (igPria) igPria.href = DATA_UNDANGAN.pria.igUrl;
-  if (igPriaText) igPriaText.textContent = DATA_UNDANGAN.pria.igUsername;
+  // 1. Judul Tab Browser & Audio
+  if (meta?.judulHalaman) document.title = meta.judulHalaman;
+  const audioEl = document.getElementById("wedding-audio");
+  if (audioEl && meta?.audioUrl) audioEl.src = meta.audioUrl;
 
-  // Data & Foto Mempelai Wanita
-  const imgWanita = document.getElementById("foto-wanita");
-  if (imgWanita) {
-    imgWanita.src = DATA_UNDANGAN.wanita.foto;
-    imgWanita.alt = DATA_UNDANGAN.wanita.nama;
-  }
-  document.getElementById("nama-wanita").textContent =
-    DATA_UNDANGAN.wanita.nama;
-  document.getElementById("ortu-wanita").textContent =
-    DATA_UNDANGAN.wanita.ortu;
-  // Instagram Mempelai Wanita
-  const igWanita = document.getElementById("ig-wanita");
-  const igWanitaText = document.getElementById("ig-wanita-text");
-  if (igWanita) igWanita.href = DATA_UNDANGAN.wanita.igUrl;
-  if (igWanitaText) igWanitaText.textContent = DATA_UNDANGAN.wanita.igUsername;
-
-  // Data Jadwal Akad & Resepsi
-  setText("akad-tanggal", DATA_UNDANGAN.acara.akadTanggal);
-  setText("akad-waktu", DATA_UNDANGAN.acara.akadWaktu);
-  setText("akad-lokasi", DATA_UNDANGAN.acara.akadLokasi);
-  setText("resepsi-tanggal", DATA_UNDANGAN.acara.resepsiTanggal);
-  setText("resepsi-waktu", DATA_UNDANGAN.acara.resepsiWaktu);
-  setText("resepsi-lokasi", DATA_UNDANGAN.acara.resepsiLokasi);
-
-  // Data Lokasi Maps
-  if (DATA_UNDANGAN.lokasi) {
-    setText("lokasi-nama-tempat", DATA_UNDANGAN.lokasi.namaTempat);
-    setText("lokasi-alamat-lengkap", DATA_UNDANGAN.lokasi.alamat);
-
-    const iframeMaps = document.getElementById("maps-embed");
-    if (iframeMaps && DATA_UNDANGAN.lokasi.embedUrl) {
-      iframeMaps.src = DATA_UNDANGAN.lokasi.embedUrl;
+  // 2. Sinkronisasi Otomatis ke Web Component <sejoly-countdown>
+  document.querySelectorAll("sejoly-countdown").forEach((el) => {
+    if (acara?.targetCountdown) {
+      el.setAttribute("date", acara.targetCountdown);
     }
-
-    const linkMaps = document.getElementById("maps-link-arah");
-    if (linkMaps && DATA_UNDANGAN.lokasi.linkArah) {
-      linkMaps.href = DATA_UNDANGAN.lokasi.linkArah;
-    }
-  }
-
-  // Data Amplop Digital
-  DATA_UNDANGAN.amplop.forEach((item, index) => {
-    const num = index + 1;
-    const elBank = document.getElementById(`bank-${num}-nama`);
-    const elNorek = document.getElementById(`bank-${num}-norek`);
-    const elAn = document.getElementById(`bank-${num}-an`);
-    if (elBank) elBank.textContent = item.bank;
-    if (elNorek) elNorek.textContent = item.norek;
-    if (elAn) elAn.textContent = item.atasNama;
   });
+
+  // 3. Universal Attribute Binding (Dipakai untuk semua template modern ke depan)
+  // Contoh HTML: <h1 data-bind="mempelai.wanita.namaLengkap"></h1>
+  document.querySelectorAll("[data-bind]").forEach((el) => {
+    const val = getByPath(DATA_UNDANGAN, el.dataset.bind);
+    if (val !== undefined) el.textContent = val;
+  });
+
+  // Contoh HTML: <img data-bind-src="mempelai.wanita.foto" />
+  document.querySelectorAll("[data-bind-src]").forEach((el) => {
+    const val = getByPath(DATA_UNDANGAN, el.dataset.bindSrc);
+    if (val) el.src = val;
+  });
+
+  // Contoh HTML: <a data-bind-href="acara.lokasi.linkArah"></a>
+  document.querySelectorAll("[data-bind-href]").forEach((el) => {
+    const val = getByPath(DATA_UNDANGAN, el.dataset.bindHref);
+    if (val) el.href = val;
+  });
+
+  // Contoh HTML: <button data-bind-copy="hadiah.rekening.0.norek">Salin</button>
+  document.querySelectorAll("[data-bind-copy]").forEach((el) => {
+    const val = getByPath(DATA_UNDANGAN, el.dataset.bindCopy);
+    if (val) el.setAttribute("data-copy-text", val);
+  });
+
+  // 4. Binding Otomatis Daftar Love Story, Galeri & Rekening
+  cerita?.forEach((item, index) => {
+    const n = index + 1;
+    setText(`story-${n}-waktu`, item.waktu);
+    setText(`story-${n}-judul`, item.judul);
+    setText(`story-${n}-deskripsi`, item.deskripsi);
+  });
+
+  galeri?.forEach((src, index) => {
+    const img = document.getElementById(`galeri-${index + 1}`);
+    if (img && src) {
+      img.src = src;
+      img.alt = `Galeri ${mempelai.panggilan} ${index + 1}`;
+    }
+  });
+
+  hadiah?.rekening?.forEach((item, index) => {
+    const n = index + 1;
+    setText(`bank-${n}-nama`, item.bank);
+    setText(`bank-${n}-norek`, item.norek);
+    setText(`bank-${n}-an`, item.atasNama);
+    setAttr(`bank-${n}-copy`, "data-copy-text", item.norek);
+  });
+
+  // 5. Kompatibilitas ID Klasik (Aman tanpa error jika elemen tidak ada di template)
+  setText("sampul-nama-mempelai", mempelai.panggilan);
+  setText("hero-nama-mempelai", mempelai.panggilan);
+  setText("penutup-nama-mempelai", mempelai.panggilan);
+  setText("hero-tanggal", acara.tanggalUtama);
+
+  setAttr("foto-sampul", "src", mempelai.gambar.sampul);
+  setAttr("foto-hero", "src", mempelai.gambar.hero);
+
+  setAttr("foto-pria", "src", mempelai.pria.foto);
+  setText("nama-pria", mempelai.pria.namaLengkap);
+  setText("ortu-pria", mempelai.pria.ortu);
+  setAttr("ig-pria", "href", mempelai.pria.igUrl);
+  setText("ig-pria-text", mempelai.pria.igUsername);
+
+  setAttr("foto-wanita", "src", mempelai.wanita.foto);
+  setText("nama-wanita", mempelai.wanita.namaLengkap);
+  setText("ortu-wanita", mempelai.wanita.ortu);
+  setAttr("ig-wanita", "href", mempelai.wanita.igUrl);
+  setText("ig-wanita-text", mempelai.wanita.igUsername);
+
+  setText("kutipan-ayat", kutipan.ayat);
+  setText("kutipan-sumber", kutipan.sumber);
+
+  setText("akad-tanggal", acara.akad.tanggal);
+  setText("akad-waktu", acara.akad.waktu);
+  setText("akad-lokasi", acara.akad.lokasi);
+  setText("resepsi-tanggal", acara.resepsi.tanggal);
+  setText("resepsi-waktu", acara.resepsi.waktu);
+  setText("resepsi-lokasi", acara.resepsi.lokasi);
+
+  setText("lokasi-nama-tempat", acara.lokasi.namaTempat);
+  setText("lokasi-alamat-lengkap", acara.lokasi.alamat);
+  setAttr("maps-embed", "src", acara.lokasi.embedUrl);
+  setAttr("maps-link-arah", "href", acara.lokasi.linkArah);
+
+  setAttr("video-teaser-thumb", "src", media.videoThumbnail);
+  setAttr("video-teaser-link", "href", media.videoUrl);
+  setText("live-jadwal", media.liveJadwal);
+  setAttr("live-link", "href", media.liveUrl);
+
+  setText("kado-penerima", hadiah.kadoFisik.penerima);
+  setText("kado-alamat", hadiah.kadoFisik.alamat);
+  setAttr("kado-copy", "data-copy-text", hadiah.kadoFisik.alamat);
 }
 
 document.addEventListener("DOMContentLoaded", renderData);

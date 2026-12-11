@@ -52,16 +52,52 @@
 }
 
 /* =========================================================
-   KUNCI TOTAL SCROLL DI DALAM SEMUA TAB PADA LAYAR HP
+   1. KUNCI FOTO PROFIL MEMPELAI AGAR FULL 100% LINGKARAN
    ========================================================= */
+#section-home div:has(> #foto-wanita),
+#section-home div:has(> #foto-pria) {
+  position: relative !important;
+  display: block !important;
+  width: 4.85rem !important;
+  height: 4.85rem !important;
+  min-width: 4.85rem !important;
+  min-height: 4.85rem !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+}
+
+@media (min-width: 640px), (min-height: 680px) {
+  #section-home div:has(> #foto-wanita),
+  #section-home div:has(> #foto-pria) {
+    width: 6rem !important;
+    height: 6rem !important;
+    min-width: 6rem !important;
+    min-height: 6rem !important;
+  }
+}
+
+#foto-wanita,
+#foto-pria {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  border-radius: 9999px !important;
+}
+
 /* =========================================================
-   KUNCI SCROLL & PENYESUAIAN PROPORSI LAYAR HP (< 640px)
-   ========================================================= */
-/* =========================================================
-   KUNCI SCROLL & PENYESUAIAN PROPORSI LAYAR HP (< 640px)
-   ========================================================= */
-/* =========================================================
-   1. KUNCI SCROLL & PROPORSI HP LAYAR PENDEK (OPPO RENO 4/5)
+   2. KUNCI SCROLL & PROPORSI HP LAYAR PENDEK (OPPO RENO 4/5)
    ========================================================= */
 @media (max-width: 639px) {
   /* Matikan scroll internal di seluruh tab & jaga posisi judul atas */
@@ -72,62 +108,79 @@
     padding-bottom: 0.875rem !important;
   }
 
-  /* Cegah kartu di dalam tab menyusut hingga memotong/menimpa elemen */
+  /* Cegah kartu menyusut hingga memotong/menimpa elemen */
   [data-tab-panel] article,
   [data-tab-panel] .gift-card,
+  #section-event .event-combined-card,
   #section-home .my-auto,
   #section-home .my-auto > div {
     flex-shrink: 0 !important;
   }
 
-  /* Proporsi khusus tab Home pada layar pendek */
+  /* Tab Home layar pendek */
   #section-home header {
     padding-top: 0 !important;
-    margin-bottom: 0.25rem !important;
+    margin-bottom: 0.15rem !important;
   }
 
   #section-home header p {
-    font-size: 1.5rem !important;
-    line-height: 1.2 !important;
+    font-size: 1.45rem !important;
+    line-height: 1.15 !important;
   }
 
   #section-home .my-auto {
-    gap: 0.35rem !important;
+    gap: 0.25rem !important;
   }
 
   #section-home .my-auto > div[data-anim] {
-    padding: 0.5rem 0.75rem !important;
-    gap: 0.75rem !important;
+    padding: 0.45rem 0.75rem !important;
+    gap: 0.65rem !important;
   }
 
-  #section-home .my-auto > div[data-anim] > div:has(img) {
-    width: 3.75rem !important;
-    height: 3.75rem !important;
+  #section-home .my-auto p {
+    font-size: 0.625rem !important;
+    line-height: 1.3 !important;
   }
 
-  #section-home blockquote {
+  #ig-wanita,
+  #ig-pria {
+    margin-top: 0.35rem !important;
+    padding: 0.28rem 0.75rem !important;
+    font-size: 0.72rem !important;
+    line-height: 1.2 !important;
+  }
+
+  #ig-wanita svg,
+  #ig-pria svg {
+    width: 0.85rem !important;
+    height: 0.85rem !important;
+  }
+
+  #section-home .z-10 > :last-child {
     margin-top: 0 !important;
-    margin-bottom: 1.5rem !important;
-    padding: 0.5rem 0.75rem !important;
+    margin-bottom: 1.4rem !important;
+    padding: 0.45rem 0.7rem !important;
   }
 
-  #section-home blockquote p {
-    font-size: 0.65rem !important;
-    line-height: 1.35 !important;
+  #section-home .z-10 > :last-child p {
+    font-size: 0.625rem !important;
+    line-height: 1.32 !important;
   }
 
-  /* Tinggi peta Google Maps pada tab Acara layar pendek */
+  /* Tab Story layar pendek */
+  #section-story .my-auto {
+    gap: 0.65rem !important;
+  }
+
+  /* Tab Acara layar pendek */
   #section-event div:has(> iframe),
   #section-event iframe {
-    height: 5.25rem !important;
+    height: 4.5rem !important;
   }
 }
 
 /* =========================================================
-   2. SKALA PROPORSIONAL UNTUK HP LAYAR TINGGI (IQOO NEO 10, DLL)
-   ========================================================= */
-/* =========================================================
-   2. SKALA PROPORSIONAL UNTUK HP LAYAR TINGGI (IQOO NEO 10, DLL)
+   3. SKALA PROPORSIONAL UNTUK HP LAYAR TINGGI (IQOO NEO 10, DLL)
    ========================================================= */
 @media (max-width: 639px) and (min-height: 680px) {
   /* Ruang dalam kartu utama lebih lega */
@@ -146,57 +199,71 @@
     font-size: 0.6875rem !important;
   }
 
-  /* Tab Home: perbesar foto mempelai, nama, orang tua */
+  /* Tab Home: seimbangkan ruang vertikal agar muat lega di iPhone 16 (393x852) */
+  #section-home > div {
+    padding: 1rem 1.1rem !important;
+  }
+
+  #section-home header p {
+    font-size: 1.65rem !important;
+    line-height: 1.18 !important;
+  }
+
   #section-home .my-auto {
-    gap: 0.85rem !important;
+    gap: 0.55rem !important;
   }
 
   #section-home .my-auto > div[data-anim] {
-    padding: 0.9rem 1rem !important;
-    gap: 1rem !important;
-  }
-
-  #section-home .my-auto > div[data-anim] > div:has(img) {
-    width: 4.75rem !important;
-    height: 4.75rem !important;
+    padding: 0.7rem 0.85rem !important;
+    gap: 0.85rem !important;
   }
 
   #section-home h1,
   #section-home h2 {
-    font-size: 1.2rem !important;
+    font-size: 1.125rem !important;
   }
 
   #section-home .my-auto p {
+    font-size: 0.7rem !important;
+    line-height: 1.38 !important;
+  }
+
+  #ig-wanita,
+  #ig-pria {
+    margin-top: 0.4rem !important;
+    padding: 0.32rem 0.85rem !important;
     font-size: 0.75rem !important;
-    line-height: 1.4 !important;
   }
 
-  /* Kotak Ayat Al-Qur'an: diangkat di atas floral sudut bawah & teks diperbesar */
+  /* Kotak Ayat Al-Qur'an: ukuran huruf proporsional & tidak menekan kontainer */
+  #section-home blockquote,
   #section-home .z-10 > :last-child {
-    width: 88% !important;
-    padding: 0.95rem 1.1rem !important;
+    width: 92% !important;
+    padding: 0.6rem 0.85rem !important;
     margin-top: 0.25rem !important;
-    margin-bottom: 3.25rem !important;
+    margin-bottom: 2.15rem !important;
   }
 
+  #section-home blockquote p,
   #section-home .z-10 > :last-child p {
-    font-size: 0.875rem !important;
-    line-height: 1.6 !important;
+    font-size: 0.72rem !important; /* ~11.5px, tetap jelas terbaca tanpa meluber */
+    line-height: 1.45 !important;
   }
 
+  #section-home blockquote footer,
   #section-home .z-10 > :last-child footer,
   #section-home .z-10 > :last-child span {
-    font-size: 0.75rem !important;
-    margin-top: 0.45rem !important;
+    font-size: 0.65rem !important;
+    margin-top: 0.3rem !important;
   }
 
-  /* Tab Story */
+  /* Tab Story layar tinggi */
   #section-story .my-auto {
-    gap: 0.9rem !important;
+    gap: 1.65rem !important;
   }
 
   #section-story article {
-    padding: 0.85rem 1rem !important;
+    padding: 1rem 1.1rem !important;
   }
 
   #section-story article h3 {
@@ -205,49 +272,58 @@
 
   #section-story article p,
   #section-story > div > p {
-    font-size: 0.75rem !important;
-    line-height: 1.5 !important;
+    font-size: 0.78rem !important;
+    line-height: 1.55 !important;
   }
 
-  /* Tab Acara */
-  #section-event #countdown-timer > div {
-    padding-top: 0.65rem !important;
-    padding-bottom: 0.65rem !important;
+  /* Tab Acara layar tinggi */
+  #section-event header p {
+    font-size: 1.7rem !important;
+    line-height: 1.2 !important;
   }
 
-  #section-event [data-cd] {
-    font-size: 1.35rem !important;
+  #section-event h2 {
+    font-size: 1.4rem !important;
   }
 
-  #section-event .my-auto {
-    gap: 0.85rem !important;
+  #section-event .event-combined-card {
+    padding: 1rem 1.15rem !important;
   }
 
-  #section-event article {
-    padding: 0.9rem 1rem !important;
-  }
-
-  #section-event article h3 {
+  #section-event .event-combined-card h3 {
     font-size: 1.2rem !important;
   }
 
-  #section-event article p {
-    font-size: 0.75rem !important;
-    margin-top: 0.25rem !important;
+  #section-event .event-combined-card p {
+    font-size: 0.8125rem !important;
+  }
+
+  #section-event .event-location-wrap {
+    margin-top: 1.15rem !important;
+    gap: 0.65rem !important;
+  }
+
+  #section-event .event-venue-name {
+    font-size: 0.875rem !important;
+  }
+
+  #section-event .event-venue-address {
+    font-size: 0.8125rem !important;
+    line-height: 1.45 !important;
   }
 
   #section-event div:has(> iframe),
   #section-event iframe {
-    height: 8.75rem !important;
+    height: 8.5rem !important;
   }
 
   #section-event a[href*="maps"] {
     padding-top: 0.65rem !important;
     padding-bottom: 0.65rem !important;
-    font-size: 0.75rem !important;
+    font-size: 0.78rem !important;
   }
 
-  /* Tab Live / Media */
+  /* Tab Live / Media layar tinggi */
   #section-media .my-auto {
     gap: 1rem !important;
   }
@@ -258,7 +334,7 @@
     height: 13.5rem !important;
   }
 
-  /* Tab Gift */
+  /* Tab Gift layar tinggi */
   #section-gift header p {
     font-size: 0.75rem !important;
     line-height: 1.5 !important;
@@ -288,267 +364,5 @@
     padding-top: 0.5rem !important;
     padding-bottom: 0.5rem !important;
     font-size: 0.75rem !important;
-  }
-}
-@media (max-width: 639px) and (min-height: 731px) {
-  /* Ruang dalam kartu utama lebih lega */
-  [data-tab-panel] > div {
-    padding: 1.35rem 1.25rem !important;
-  }
-
-  /* Perbesar judul utama di setiap tab */
-  [data-tab-panel] header h2,
-  #section-home header p {
-    font-size: 1.85rem !important;
-    line-height: 1.2 !important;
-  }
-
-  [data-tab-panel] header > span {
-    font-size: 0.6875rem !important;
-  }
-
-  /* Tab Home: perbesar foto mempelai, nama, orang tua & kotak ayat */
-  #section-home .my-auto {
-    gap: 0.85rem !important;
-  }
-
-  #section-home .my-auto > div[data-anim] {
-    padding: 0.9rem 1rem !important;
-    gap: 1rem !important;
-  }
-
-  #section-home .my-auto > div[data-anim] > div:has(img) {
-    width: 4.75rem !important;
-    height: 4.75rem !important;
-  }
-
-  #section-home h1,
-  #section-home h2 {
-    font-size: 1.2rem !important;
-  }
-
-  #section-home .my-auto p {
-    font-size: 0.75rem !important;
-    line-height: 1.4 !important;
-  }
-
-  /* Kotak Ayat Al-Qur'an: diangkat di atas floral bawah & teks diperbesar */
-  #section-home blockquote {
-    width: 92% !important;
-    padding: 0.95rem 1.1rem !important;
-    margin-top: 0.25rem !important;
-    margin-bottom: 3.25rem !important;
-  }
-
-  #section-home blockquote p {
-    font-size: 0.875rem !important; /* 14px, lebih jelas terbaca di layar besar */
-    line-height: 1.6 !important;
-  }
-
-  #section-home blockquote footer {
-    font-size: 0.75rem !important; /* 12px */
-    margin-top: 0.45rem !important;
-  }
-
-  /* Tab Story: jarak timeline lebih renggang & teks lebih besar */
-  /* =========================================================
-   DI DALAM BLOK @media (max-width: 639px) (LAYAR PENDEK)
-   ========================================================= */
-  @media (max-width: 639px) {
-    /* ... aturan tab lain tetap ... */
-
-    [data-tab-panel] article,
-    [data-tab-panel] .gift-card,
-    #section-event .event-combined-card {
-      flex-shrink: 0 !important;
-    }
-
-    #section-event div:has(> iframe),
-    #section-event iframe {
-      height: 4.5rem !important;
-    }
-  }
-
-  /* =========================================================
-   DI DALAM BLOK @media (max-width: 639px) and (min-height: 680px) (LAYAR TINGGI)
-   ========================================================= */
-  @media (max-width: 639px) and (min-height: 680px) {
-    /* ... aturan tab lain tetap ... */
-
-    /* Tab Acara: jarak lega & ukuran alamat diperbesar di layar HP tinggi */
-    #section-event header p {
-      font-size: 1.7rem !important;
-      line-height: 1.2 !important;
-    }
-
-    #section-event h2 {
-      font-size: 1.4rem !important;
-    }
-
-    #section-event .event-combined-card {
-      padding: 1rem 1.15rem !important;
-    }
-
-    #section-event .event-combined-card h3 {
-      font-size: 1.2rem !important;
-    }
-
-    #section-event .event-combined-card p {
-      font-size: 0.8125rem !important;
-    }
-
-    #section-event .event-location-wrap {
-      margin-top: 1.15rem !important;
-      gap: 0.65rem !important;
-    }
-
-    #section-event .event-venue-name {
-      font-size: 0.875rem !important; /* 14px */
-    }
-
-    #section-event .event-venue-address {
-      font-size: 0.8125rem !important; /* 13px, tampil penuh tanpa terpotong */
-      line-height: 1.45 !important;
-    }
-
-    #section-event div:has(> iframe),
-    #section-event iframe {
-      height: 8.5rem !important;
-    }
-
-    #section-event a[href*="maps"] {
-      padding-top: 0.65rem !important;
-      padding-bottom: 0.65rem !important;
-      font-size: 0.78rem !important;
-    }
-  }
-
-  /* Tab Live / Media: perbesar bingkai video & jarak kartu */
-  #section-media .my-auto {
-    gap: 1rem !important;
-  }
-
-  #section-media iframe,
-  #section-media .aspect-video {
-    max-height: 13.5rem !important;
-    height: 13.5rem !important;
-  }
-
-  /* Tab Gift: teks pengantar, kartu bank & tombol salin lebih proporsional */
-  #section-gift header p {
-    font-size: 0.75rem !important;
-    line-height: 1.5 !important;
-    margin-top: 0.35rem !important;
-  }
-
-  #section-gift .my-auto {
-    gap: 0.85rem !important;
-  }
-
-  #section-gift .gift-card {
-    padding: 0.9rem 1rem !important;
-  }
-
-  #section-gift .font-mono {
-    font-size: 1.05rem !important;
-  }
-
-  #section-gift .gift-card span,
-  #section-gift .gift-card p {
-    font-size: 0.75rem !important;
-    line-height: 1.45 !important;
-  }
-
-  #section-gift button {
-    margin-top: 0.65rem !important;
-    padding-top: 0.5rem !important;
-    padding-bottom: 0.5rem !important;
-    font-size: 0.75rem !important;
-  }
-}
-@media (max-width: 639px) {
-  /* 1. Matikan scroll internal di seluruh tab & jaga posisi judul atas */
-  [data-tab-panel] > div {
-    overflow-y: hidden !important;
-    justify-content: space-between !important;
-    padding-top: 0.875rem !important;
-    padding-bottom: 0.875rem !important;
-  }
-
-  /* 2. Cegah kartu di dalam tab menyusut hingga memotong/menimpa elemen */
-  [data-tab-panel] article,
-  [data-tab-panel] .gift-card,
-  #section-home .my-auto,
-  #section-home .my-auto > div {
-    flex-shrink: 0 !important;
-  }
-
-  /* 3. Proporsi khusus tab Home agar Mempelai Wanita, Pria & Ayat muat lega */
-  #section-home header {
-    padding-top: 0 !important;
-    margin-bottom: 0.25rem !important;
-  }
-
-  #section-home header p {
-    font-size: 1.5rem !important;
-    line-height: 1.2 !important;
-  }
-
-  #section-home .my-auto {
-    gap: 0.35rem !important;
-  }
-
-  #section-home .my-auto > div[data-anim] {
-    padding: 0.5rem 0.75rem !important;
-    gap: 0.75rem !important;
-  }
-
-  #section-home .my-auto > div[data-anim] > div:has(img) {
-    width: 3.75rem !important;
-    height: 3.75rem !important;
-  }
-
-  /* Angkat kotak ayat 24px ke atas agar bebas dari ornamen floral sudut bawah */
-  #section-home blockquote {
-    margin-top: 0 !important;
-    margin-bottom: 1.5rem !important;
-    padding: 0.5rem 0.75rem !important;
-  }
-
-  #section-home blockquote p {
-    font-size: 0.65rem !important;
-    line-height: 1.35 !important;
-  }
-
-  /* 4. Padatkan tinggi peta Google Maps pada tab Acara */
-  #section-event iframe {
-    height: 5.25rem !important;
-  }
-}
-@media (max-width: 639px) {
-  /* 1. Matikan scroll internal di seluruh tab & cegah judul terpotong di atas */
-  [data-tab-panel] > div {
-    overflow-y: hidden !important;
-    justify-content: space-between !important;
-    padding-top: 0.875rem !important;
-    padding-bottom: 0.875rem !important;
-  }
-
-  /* 2. Pastikan pembungkus tengah tidak mendorong judul melewati batas atas */
-  [data-tab-panel] > div > .my-auto {
-    margin-top: auto !important;
-    margin-bottom: auto !important;
-    min-height: 0 !important;
-  }
-
-  /* 3. Cegah kartu Acara & Gift menyusut hingga memotong teks/tombol */
-  [data-tab-panel] article,
-  [data-tab-panel] .gift-card {
-    flex-shrink: 0 !important;
-  }
-
-  /* 4. Padatkan tinggi peta Google Maps pada tab Acara agar kartu Resepsi tampil penuh */
-  #section-event iframe {
-    height: 5.25rem !important;
   }
 }
