@@ -1,7 +1,7 @@
 export const DATA_UNDANGAN = {
   meta: {
     judulHalaman: "The Wedding of Nadia & Farhan",
-    audioUrl: "./assets/audio/backsound.mp3",
+    audioUrl: "./assets/audio/canon violin-piano.mp3",
   },
 
   mempelai: {
@@ -131,6 +131,9 @@ export const DATA_UNDANGAN = {
   },
 };
 
+// Ekspos ke window agar terbaca oleh Web Component (<sejoly-audio> & <sejoly-rsvp>)
+window.DATA_UNDANGAN = DATA_UNDANGAN;
+
 /* =========================================================
    UTILITAS PEMBACA PATH OBJEK & BINDING DOM AMAN
    ========================================================= */
@@ -154,8 +157,8 @@ export function renderData() {
 
   // 1. Judul Tab Browser & Audio
   if (meta?.judulHalaman) document.title = meta.judulHalaman;
-  const audioEl = document.getElementById("wedding-audio");
-  if (audioEl && meta?.audioUrl) audioEl.src = meta.audioUrl;
+  if (meta?.audioUrl) {
+  }
 
   // 2. Sinkronisasi Otomatis ke Web Component <sejoly-countdown>
   document.querySelectorAll("sejoly-countdown").forEach((el) => {
@@ -165,25 +168,24 @@ export function renderData() {
   });
 
   // 3. Universal Attribute Binding (Dipakai untuk semua template modern ke depan)
-  // Contoh HTML: <h1 data-bind="mempelai.wanita.namaLengkap"></h1>
   document.querySelectorAll("[data-bind]").forEach((el) => {
     const val = getByPath(DATA_UNDANGAN, el.dataset.bind);
     if (val !== undefined) el.textContent = val;
   });
 
-  // Contoh HTML: <img data-bind-src="mempelai.wanita.foto" />
   document.querySelectorAll("[data-bind-src]").forEach((el) => {
     const val = getByPath(DATA_UNDANGAN, el.dataset.bindSrc);
-    if (val) el.src = val;
+    if (val) {
+      el.src = val;
+      el.setAttribute("src", val);
+    }
   });
 
-  // Contoh HTML: <a data-bind-href="acara.lokasi.linkArah"></a>
   document.querySelectorAll("[data-bind-href]").forEach((el) => {
     const val = getByPath(DATA_UNDANGAN, el.dataset.bindHref);
     if (val) el.href = val;
   });
 
-  // Contoh HTML: <button data-bind-copy="hadiah.rekening.0.norek">Salin</button>
   document.querySelectorAll("[data-bind-copy]").forEach((el) => {
     const val = getByPath(DATA_UNDANGAN, el.dataset.bindCopy);
     if (val) el.setAttribute("data-copy-text", val);
@@ -314,33 +316,3 @@ export function renderData() {
 }
 
 document.addEventListener("DOMContentLoaded", renderData);
-
-// Muat peta saat tab Acara terlihat & sesuaikan ulang saat ukuran Inspect PC berubah
-const mapContainer = document.getElementById("maps-container");
-const mapFrame = document.getElementById("maps-embed");
-const mapUrl = DATA_UNDANGAN?.acara?.lokasi?.embedUrl;
-
-if (mapContainer && mapFrame && mapUrl) {
-  let resizeTimer;
-
-  const loadFullMap = () => {
-    if (mapContainer.offsetWidth > 0 && mapContainer.offsetHeight > 0) {
-      if (mapFrame.dataset.loaded === "true") {
-        mapFrame.src = "about:blank";
-        requestAnimationFrame(() => {
-          mapFrame.src = mapUrl;
-        });
-      } else {
-        mapFrame.src = mapUrl;
-        mapFrame.dataset.loaded = "true";
-      }
-    }
-  };
-
-  const resizeObserver = new ResizeObserver(() => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(loadFullMap, 300);
-  });
-
-  resizeObserver.observe(mapContainer);
-}

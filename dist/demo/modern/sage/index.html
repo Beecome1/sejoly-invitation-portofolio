@@ -10,8 +10,6 @@
     <link rel="icon" href="../../../../assets/img/fav-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Pinyon+Script&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
       rel="stylesheet"
@@ -21,11 +19,6 @@
   <body
     class="fixed inset-0 viewport-lock w-screen overflow-hidden overscroll-none bg-sage-50 text-sage-900 font-sans antialiased flex flex-col justify-between select-none"
   >
-    <!-- Audio Element Hook -->
-    <audio id="wedding-audio" loop preload="none">
-      <source src="./assets/audio/backsound.mp3" type="audio/mpeg" />
-    </audio>
-
     <!-- Dekorasi Sudut Minimalis -->
     <div
       aria-hidden="true"
@@ -52,8 +45,6 @@
         id="sampul-door-left"
         class="absolute inset-y-0 left-0 w-1/2 bg-linear-to-br from-sage-900 via-sage-900 to-sage-800 overflow-hidden transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
       >
-        <!-- Garis Bingkai Dalam Kiri -->
-
         <!-- Ornamen Daun Botanikal Sudut Kiri Atas & Bawah -->
         <svg
           aria-hidden="true"
@@ -162,7 +153,7 @@
         </svg>
       </div>
 
-      <!-- LAPISAN KONTEN & SEGEL LILIN DI TENAH PINTU -->
+      <!-- LAPISAN KONTEN & SEGEL LILIN DI TENGAH PINTU -->
       <div
         id="sampul-center-content"
         class="relative z-10 h-full w-full max-w-md mx-auto px-6 py-10 sm:py-12 flex flex-col items-center justify-between text-center transition-all duration-500 ease-out"
@@ -251,15 +242,16 @@
       </div>
     </section>
 
-    <!-- Viewport Konten Utama (Tanpa Scroll Halaman) -->
+    <!-- Viewport Konten Utama (Diberi jarak bawah aman di atas <nav>) -->
     <main
       data-anim="zoom-in"
       data-anim-delay="1"
       id="tab-viewport"
-      class="relative z-10 flex-1 min-h-0 w-full max-w-3xl mx-auto overflow-hidden px-3 py-3 sm:px-6 sm:py-6"
+      style="padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px))"
+      class="relative z-10 flex-1 min-h-0 w-full max-w-3xl mx-auto overflow-hidden px-3 pt-3 pb-24 sm:px-6 sm:pt-6"
     >
       <!-- =========================================================
-         TAB 1: HOME (HERO SECTION)
+         1. TAB HOME (HERO SECTION)
          ========================================================= -->
       <section
         id="section-home"
@@ -271,13 +263,12 @@
           aria-hidden="true"
           class="pointer-events-none absolute inset-0 overflow-hidden z-0"
         >
-          <!-- Sudut Kiri Atas & Helai Daun Jatuh -->
+          <!-- Sudut Kiri Atas -->
           <svg
             viewBox="0 0 190 340"
             fill="none"
             class="animate-leaf-sway absolute top-0 left-0 w-32 sm:w-44 h-auto opacity-80"
           >
-            <!-- Ranting Sudut Kiri Atas -->
             <path
               d="M-6 8C24 26 48 54 64 92"
               stroke="#637E68"
@@ -306,13 +297,12 @@
             />
           </svg>
 
-          <!-- Sudut Kanan Atas & Helai Daun Jatuh -->
+          <!-- Sudut Kanan Atas -->
           <svg
             viewBox="0 0 190 340"
             fill="none"
             class="animate-leaf-sway-delayed absolute top-0 right-0 w-32 sm:w-44 h-auto opacity-80"
           >
-            <!-- Ranting Sudut Kanan Atas -->
             <path
               d="M196 10C166 28 142 56 126 94"
               stroke="#637E68"
@@ -369,7 +359,6 @@
 
           <!-- Sudut Kanan Bawah -->
           <svg
-            data-anim="fade-left"
             viewBox="0 0 150 120"
             fill="none"
             class="animate-leaf-sway-delayed absolute bottom-0 right-0 w-28 sm:w-36 h-auto opacity-70"
@@ -401,7 +390,7 @@
         >
           <!-- HEADER MINIMALIS: YOU ARE INVITED TO + THE WEDDING OF -->
           <header
-            class="w-full flex flex-col items-center justify-center text-center pt-2 sm:pt-3 mb-4 sm:mb-6 shrink-0"
+            class="w-full flex flex-col items-center justify-center text-center pt-1 sm:pt-3 mb-2 sm:mb-6 shrink-0"
           >
             <span
               data-anim="blur-down"
@@ -488,7 +477,7 @@
                   Putri Pertama dari Bapak Hendra Wijaya &amp; Ibu Siti Aminah
                 </p>
 
-                <!-- Link Instagram Mempelai Wanita (Posisi Kanan & Diperbesar) -->
+                <!-- Link Instagram Mempelai Wanita -->
                 <a
                   id="ig-wanita"
                   data-anim="zoom-in"
@@ -570,7 +559,7 @@
                   Putra Kedua dari Bapak H. Abdullah &amp; Ibu Hj. Khadijah
                 </p>
 
-                <!-- Link Instagram Mempelai Pria (Posisi Kiri & Diperbesar) -->
+                <!-- Link Instagram Mempelai Pria -->
                 <a
                   data-anim="zoom-in"
                   data-anim-delay="7"
@@ -601,7 +590,9 @@
                   >
                 </a>
               </div>
-              <div class="relative w-16 h-16 sm:w-24 sm:h-24">
+              <div
+                class="relative w-16 h-16 sm:w-24 sm:h-24 aspect-square shrink-0 rounded-full overflow-hidden"
+              >
                 <img
                   data-anim="iris-open"
                   data-anim-delay="7"
@@ -609,7 +600,7 @@
                   data-bind-src="mempelai.pria.foto"
                   src="./assets/img/foto-mempelai-pria.webp"
                   alt="Mempelai Pria"
-                  class="w-full h-full object-cover"
+                  class="w-full h-full object-cover object-top block rounded-full"
                 />
               </div>
             </div>
@@ -619,10 +610,11 @@
           <blockquote
             data-anim="fade-in"
             data-anim-delay="3"
-            class="w-full max-w-md rounded-2xl bg-sage-50/90 backdrop-blur-[2px] border border-sage-200/80 px-3 py-2 sm:px-5 sm:py-3.5 mt-0 sm:mt-4 mb-6 text-center shrink-0"
+            class="w-full max-w-md rounded-2xl bg-sage-50/90 backdrop-blur-[2px] border border-sage-200/80 px-3 py-2 sm:px-5 sm:py-3.5 mt-1 sm:mt-4 text-center shrink-0"
           >
             <p
               data-anim="fade-right"
+              data-bind="kutipan.ayat"
               class="text-[10.5px] sm:text-xs text-sage-700 italic leading-relaxed"
             >
               &ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia
@@ -634,6 +626,7 @@
             </p>
             <footer
               data-anim="fade-left"
+              data-bind="kutipan.sumber"
               class="mt-1 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-champagne"
             >
               QS. Ar-Rum : 21
@@ -650,7 +643,6 @@
         data-tab-panel="story"
         class="hidden relative h-full w-full flex-col bg-white/80 backdrop-blur-sm border border-sage-200/80 rounded-3xl shadow-sm overflow-hidden"
       >
-        <!-- DEKORASI ORNAMEN BUNGA SUDUT (ABSOLUTE, TIDAK MEMENGARUHI TINGGI KARTU) -->
         <!-- Bunga Sudut Kiri Atas -->
         <svg
           aria-hidden="true"
@@ -670,7 +662,6 @@
             stroke-width="1.1"
             stroke-linecap="round"
           />
-          <!-- Dedaunan Sage -->
           <path
             d="M26 26C38 14 54 15 61 24C49 31 35 31 26 26Z"
             fill="#93AC98"
@@ -687,7 +678,6 @@
             d="M46 54C38 67 40 82 48 88C55 76 54 63 46 54Z"
             fill="#B7C9BA"
           />
-          <!-- Kuntum Bunga Champagne -->
           <g transform="translate(36, 36)">
             <circle cx="0" cy="-7" r="4.5" fill="#E8D8C0" />
             <circle cx="6.5" cy="-2" r="4.5" fill="#DFC8A6" />
@@ -718,7 +708,6 @@
             stroke-width="1.1"
             stroke-linecap="round"
           />
-          <!-- Dedaunan Sage -->
           <path
             d="M154 26C142 14 126 15 119 24C131 31 145 31 154 26Z"
             fill="#93AC98"
@@ -735,7 +724,6 @@
             d="M134 54C142 67 140 82 132 88C125 76 126 63 134 54Z"
             fill="#B7C9BA"
           />
-          <!-- Kuntum Bunga Champagne -->
           <g transform="translate(144, 36)">
             <circle cx="0" cy="-7" r="4.5" fill="#E8D8C0" />
             <circle cx="6.5" cy="-2" r="4.5" fill="#DFC8A6" />
@@ -801,7 +789,7 @@
         <div
           class="relative z-10 h-full w-full flex flex-col items-center justify-between px-4 py-3.5 sm:px-8 sm:py-7 overflow-hidden"
         >
-          <!-- Header Tab + Ornamen Bunga di Bawah "Kisah Cinta Kami" -->
+          <!-- Header Tab + Ornamen Bunga -->
           <header class="w-full text-center shrink-0 mb-1.5 sm:mb-4">
             <span
               data-anim="blur-down"
@@ -830,7 +818,6 @@
                 fill="none"
                 class="w-44 sm:w-56 h-5 sm:h-6"
               >
-                <!-- Sulur Garis Emas Champagne Kiri & Kanan -->
                 <path
                   d="M12 14C46 14 74 14 102 14"
                   stroke="#BFA37A"
@@ -843,7 +830,6 @@
                   stroke-width="1.1"
                   stroke-linecap="round"
                 />
-                <!-- Daun Kiri -->
                 <path
                   d="M88 14C81 7 70 7 65 12C72 16 81 16 88 14Z"
                   fill="#93AC98"
@@ -852,7 +838,6 @@
                   d="M98 14C92 20 82 21 77 16C84 13 92 13 98 14Z"
                   fill="#B7C9BA"
                 />
-                <!-- Daun Kanan -->
                 <path
                   d="M152 14C159 7 170 7 175 12C168 16 159 16 152 14Z"
                   fill="#93AC98"
@@ -861,7 +846,6 @@
                   d="M142 14C148 20 158 21 163 16C156 13 148 13 142 14Z"
                   fill="#B7C9BA"
                 />
-                <!-- Kuntum Bunga Utama di Tengah -->
                 <g transform="translate(120, 14)">
                   <ellipse cx="0" cy="-6" rx="3.2" ry="5" fill="#DFC8A6" />
                   <ellipse cx="0" cy="6" rx="3.2" ry="5" fill="#DFC8A6" />
@@ -869,7 +853,6 @@
                   <ellipse cx="6" cy="0" rx="5" ry="3.2" fill="#E8D8C0" />
                   <circle cx="0" cy="0" r="3" fill="#BFA37A" />
                 </g>
-                <!-- Titik Aksen Ujung Sulur -->
                 <circle cx="48" cy="14" r="1.5" fill="#BFA37A" />
                 <circle cx="192" cy="14" r="1.5" fill="#BFA37A" />
               </svg>
@@ -880,7 +863,6 @@
           <div
             class="relative w-full max-w-lg flex flex-col gap-2.5 sm:gap-6 my-auto pl-6 sm:pl-8"
           >
-            <!-- Garis Vertikal Timeline -->
             <span
               data-anim="fade-right"
               data-anim-delay="11"
@@ -985,7 +967,7 @@
                 data-bind="cerita.2.waktu"
                 class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-champagne"
               >
-                Desember 2026 &bull; Hari Bahagia
+                Januari 2027 &bull; Hari Bahagia
               </span>
               <h3
                 data-anim="blur-left"
@@ -1021,7 +1003,7 @@
       </section>
 
       <!-- =========================================================
-         3. TAB ACARA (POSISI TURUN SEIMBANG, GAP LEGA & ALAMAT JELAS)
+         3. TAB ACARA
          ========================================================= -->
       <section
         id="section-event"
@@ -1031,7 +1013,7 @@
         <div
           class="relative z-10 h-full w-full flex flex-col items-center justify-between px-4 py-3.5 sm:px-8 sm:py-7 overflow-hidden"
         >
-          <!-- KELOMPOK ATAS: SAVE THE DATE + TANGGAL + COUNTDOWN (TURUN SEIMBANG DENGAN mt-auto) -->
+          <!-- KELOMPOK ATAS: SAVE THE DATE + TANGGAL + COUNTDOWN -->
           <div
             class="w-full max-w-md flex flex-col items-center gap-3 sm:gap-4 mt-auto mb-3.5 sm:mb-5 shrink-0"
           >
@@ -1051,7 +1033,7 @@
                 data-bind="acara.tanggalUtama"
                 class="font-serif text-xl sm:text-3xl font-semibold text-sage-900 leading-tight mt-0.5"
               >
-                Sabtu, 20 Desember 2026
+                Sabtu, 09 Januari 2027
               </p>
             </header>
 
@@ -1068,9 +1050,8 @@
             </div>
           </div>
 
-          <!-- KELOMPOK BAWAH: RANGKAIAN ACARA, AKAD-RESEPSI 1 BORDER & LOKASI/MAP -->
+          <!-- KELOMPOK BAWAH: RANGKAIAN ACARA, AKAD-RESEPSI & LOKASI/MAP -->
           <div class="w-full max-w-md flex flex-col mb-auto shrink-0">
-            <!-- Judul Rangkaian Acara Tepat di Atas Akad Nikah -->
             <div class="text-center mb-2 sm:mb-2.5">
               <h2
                 data-anim="blur-right"
@@ -1081,7 +1062,6 @@
               </h2>
             </div>
 
-            <!-- Akad Nikah & Resepsi Pernikahan dalam Satu Border -->
             <div
               data-anim="zoom-in"
               data-anim-delay="5"
@@ -1102,7 +1082,7 @@
                   data-bind="acara.akad.waktu"
                   class="mt-0.5 text-[11px] sm:text-xs font-medium text-sage-700 leading-snug"
                 >
-                  Pukul 08.00 &ndash; 10.00 WIB
+                  Pukul 08.00 &ndash; 11.00 WIB
                 </p>
               </div>
 
@@ -1131,12 +1111,12 @@
                   data-bind="acara.resepsi.waktu"
                   class="mt-0.5 text-[11px] sm:text-xs font-medium text-sage-700 leading-snug"
                 >
-                  Pukul 11.00 &ndash; 14.00 WIB
+                  Pukul 13.00 &ndash; 17.00 WIB
                 </p>
               </div>
             </div>
 
-            <!-- Lokasi Acara, Alamat Lengkap (Diperbesar & Tanpa Terpotong) & Map -->
+            <!-- Lokasi Acara & Map -->
             <div
               data-anim="blur-up"
               data-anim-delay="6"
@@ -1149,7 +1129,7 @@
                   data-bind="acara.lokasi.namaTempat"
                   class="event-venue-name text-xs sm:text-sm font-semibold text-sage-900 leading-snug"
                 >
-                  Glasshouse Botanical Hall, Bekasi
+                  Hotel Santika Premiere Slipi, Jakarta
                 </p>
                 <p
                   data-anim="blur-up"
@@ -1157,8 +1137,8 @@
                   data-bind="acara.lokasi.alamat"
                   class="event-venue-address mt-0.5 text-[11.5px] sm:text-xs text-sage-700 leading-relaxed"
                 >
-                  Jl. Raya Mustika Jaya No. 12, Kec. Mustika Jaya, Kota Bekasi,
-                  Jawa Barat 17158
+                  Jl. K.S. Tubun No.7, RT.1/RW.7, Slipi, Kec. Palmerah, Kota
+                  Jakarta Barat, DKI Jakarta 11410
                 </p>
               </div>
 
@@ -1203,15 +1183,16 @@
       </section>
 
       <!-- =========================================================
-     TAB LIVE & MEDIA (#section-media)
-     ========================================================= -->
+         4. TAB LIVE & MEDIA (#section-media)
+         ========================================================= -->
       <section
         id="section-media"
         data-tab-panel="media"
-        class="fixed inset-0 z-10 flex items-center justify-center p-3 sm:p-6 pb-20 sm:pb-24"
+        style="padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px))"
+        class="hidden fixed inset-0 z-10 items-center justify-center px-3 pt-3 pb-24 sm:px-6 sm:pt-6"
       >
         <div
-          class="relative w-full max-w-xl h-full max-h-205 rounded-3xl bg-white/95 backdrop-blur-md border border-sage-200/80 shadow-xl overflow-hidden flex flex-col items-center justify-between px-4 py-4 sm:px-8 sm:py-7"
+          class="relative w-full max-w-3xl h-full rounded-3xl bg-white/80 backdrop-blur-sm border border-sage-200/80 shadow-sm overflow-hidden flex flex-col items-center justify-between px-4 py-4 sm:px-8 sm:py-7"
         >
           <!-- Header Section -->
           <header class="text-center shrink-0">
@@ -1235,13 +1216,12 @@
           <div
             class="w-full max-w-md flex flex-col gap-3 sm:gap-5 my-auto shrink-0"
           >
-            <!-- KARTU 1: PREWEDDING TEASER (TANPA TOMBOL YOUTUBE & TEKS CENTER) -->
+            <!-- KARTU 1: PREWEDDING TEASER -->
             <article
               data-anim="zoom-in"
               data-anim-delay="12"
               class="rounded-2xl bg-sage-50/90 border border-sage-200/80 p-2.5 sm:p-4"
             >
-              <!-- Bingkai Video -->
               <div
                 class="relative w-full aspect-video rounded-xl overflow-hidden bg-sage-100 border border-sage-200/70"
               >
@@ -1266,7 +1246,6 @@
                 ></iframe>
               </div>
 
-              <!-- Judul & Subjudul Center -->
               <div class="mt-2.5 sm:mt-3 text-center px-1">
                 <h3
                   data-anim="blur-right"
@@ -1339,14 +1318,14 @@
       </section>
 
       <!-- =========================================================
-         TAB 5: WEDDING GALLERY (12 KOLOM / 12 FOTO)
+         5. TAB WEDDING GALLERY (12 KOLOM / 12 FOTO)
          ========================================================= -->
       <section
         id="section-gallery"
         data-tab-panel="gallery"
-        class="hidden h-full w-full flex-col justify-between bg-white/80 backdrop-blur-sm border border-sage-200/80 rounded-3xl p-4 sm:p-6 shadow-sm overflow-y-auto no-scrollbar"
+        class="hidden h-full w-full flex-col justify-between bg-white/80 backdrop-blur-sm border border-sage-200/80 rounded-3xl p-4 sm:p-6 shadow-sm overflow-hidden"
       >
-        <div class="text-center mb-2">
+        <div class="text-center mb-2 shrink-0">
           <p
             class="text-[11px] uppercase tracking-[0.2em] text-champagne font-semibold"
           >
@@ -1370,6 +1349,7 @@
             class="col-span-4 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-1"
               src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=75"
               alt="Gallery 1"
               class="w-full h-full object-cover"
@@ -1381,6 +1361,7 @@
             class="col-span-4 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-2"
               src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=75"
               alt="Gallery 2"
               class="w-full h-full object-cover"
@@ -1392,6 +1373,7 @@
             class="col-span-4 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-3"
               src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=400&q=75"
               alt="Gallery 3"
               class="w-full h-full object-cover"
@@ -1405,6 +1387,7 @@
             class="col-span-3 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-4"
               src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=400&q=75"
               alt="Gallery 4"
               class="w-full h-full object-cover"
@@ -1416,6 +1399,7 @@
             class="col-span-6 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-5"
               src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=75"
               alt="Gallery 5"
               class="w-full h-full object-cover"
@@ -1427,6 +1411,7 @@
             class="col-span-3 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-6"
               src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=400&q=75"
               alt="Gallery 6"
               class="w-full h-full object-cover"
@@ -1440,6 +1425,7 @@
             class="col-span-6 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-7"
               src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=600&q=75"
               alt="Gallery 7"
               class="w-full h-full object-cover"
@@ -1451,6 +1437,7 @@
             class="col-span-3 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-8"
               src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=400&q=75"
               alt="Gallery 8"
               class="w-full h-full object-cover"
@@ -1462,6 +1449,7 @@
             class="col-span-3 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-9"
               src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=400&q=75"
               alt="Gallery 9"
               class="w-full h-full object-cover"
@@ -1475,6 +1463,7 @@
             class="col-span-4 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-10"
               src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=400&q=75"
               alt="Gallery 10"
               class="w-full h-full object-cover"
@@ -1486,6 +1475,7 @@
             class="col-span-4 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-11"
               src="https://images.unsplash.com/photo-1460978812857-470ed1c77af0?auto=format&fit=crop&w=400&q=75"
               alt="Gallery 11"
               class="w-full h-full object-cover"
@@ -1497,6 +1487,7 @@
             class="col-span-4 rounded-xl overflow-hidden bg-sage-100 border border-sage-200/60"
           >
             <img
+              id="galeri-12"
               src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?auto=format&fit=crop&w=400&q=75"
               alt="Gallery 12"
               class="w-full h-full object-cover"
@@ -1506,9 +1497,6 @@
         </div>
       </section>
 
-      <!-- =========================================================
-         TAB 6: WEDDING GIFT & KADO FISIK
-         ========================================================= -->
       <!-- =========================================================
          6. TAB GIFT (DIGITAL GIFT & PENGIRIMAN KADO FISIK)
          ========================================================= -->
@@ -1521,59 +1509,84 @@
           class="relative z-10 h-full w-full flex flex-col items-center justify-between px-3.5 py-3 sm:px-8 sm:py-7 overflow-hidden"
         >
           <!-- Header & Kalimat Pengantar Utuh -->
-          <header
-            data-anim="blur-up"
-            data-anim-delay="1"
-            class="w-full max-w-md text-center shrink-0"
-          >
+          <header class="w-full max-w-md text-center shrink-0">
             <span
+              data-anim="zoom-in"
+              data-anim-delay="3"
               class="block text-[9px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-champagne"
             >
               Love &amp; Blessings
             </span>
             <h2
+              data-anim="blur-right"
+              data-anim-delay="3"
               class="font-serif text-xl sm:text-3xl font-semibold text-sage-900 leading-tight mt-0.5"
             >
               Wedding Gift
             </h2>
-            <p class="mt-1 text-[10px] sm:text-xs text-sage-600 leading-snug">
+            <p
+              data-anim="blur-left"
+              data-anim-delay="3"
+              data-bind="hadiah.pengantar"
+              class="mt-1 text-[10px] sm:text-xs text-sage-600 leading-snug"
+            >
               Doa restu Anda merupakan karunia terindah bagi kami. Namun jika
               memberi adalah ungkapan tanda kasih, Anda dapat memberi kado
               secara cashless.
             </p>
           </header>
 
-          <!-- Daftar Rekening & Kado Fisik (Semua Teks & Tombol Tampil Penuh) -->
+          <!-- Daftar Rekening & Kado Fisik -->
           <div
             class="w-full max-w-md flex flex-col gap-2 sm:gap-3 my-auto shrink-0"
           >
             <!-- Kartu 1: Bank BCA -->
             <div
-              data-anim="blur-right"
-              data-anim-delay="3"
+              data-anim="zoom-in"
+              data-anim-delay="7"
               class="gift-card rounded-2xl bg-sage-900 text-sage-50 px-3.5 py-2.5 sm:p-4 shadow-xs"
             >
               <div
                 class="flex items-center justify-between text-[9.5px] sm:text-xs"
               >
-                <span class="font-bold tracking-wider uppercase text-champagne"
+                <span
+                  data-anim="blur-right"
+                  data-anim-delay="12"
+                  data-bind="hadiah.rekening.0.bank"
+                  class="block font-bold tracking-wider uppercase text-champagne"
                   >Bank BCA</span
                 >
-                <span class="text-sage-300">Digital Gift</span>
+                <span
+                  data-anim="blur-left"
+                  data-anim-delay="12"
+                  class="block text-sage-300"
+                  >Digital Gift</span
+                >
               </div>
               <div class="mt-1 flex items-baseline justify-between gap-2">
                 <p
+                  data-anim="blur-right"
+                  data-anim-delay="12"
+                  data-bind="hadiah.rekening.0.norek"
                   class="font-mono text-sm sm:text-lg font-semibold tracking-wider text-white"
                 >
-                  7390812456
+                  7123456789
                 </p>
-                <p class="text-[10px] sm:text-xs text-sage-200 truncate">
-                  a.n. Nadya Putri Maharani
+                <p
+                  data-anim="blur-right"
+                  data-anim-delay="12"
+                  data-bind="hadiah.rekening.0.atasNama"
+                  class="text-[10px] sm:text-xs text-sage-200 truncate"
+                >
+                  a.n. Nadia Putri Maharani
                 </p>
               </div>
               <button
+                data-anim="blur-up"
+                data-anim-delay="12"
+                data-bind-copy="hadiah.rekening.0.norek"
                 type="button"
-                data-copy-text="7390812456"
+                data-copy-text="7123456789"
                 class="mt-2 w-full rounded-xl bg-white/15 hover:bg-white/25 active:scale-[0.99] py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-medium text-white transition cursor-pointer"
               >
                 Salin Nomor Rekening
@@ -1582,31 +1595,51 @@
 
             <!-- Kartu 2: Bank Mandiri -->
             <div
-              data-anim="blur-left"
-              data-anim-delay="5"
+              data-anim="zoom-in"
+              data-anim-delay="7"
               class="gift-card rounded-2xl bg-sage-800 text-sage-50 px-3.5 py-2.5 sm:p-4 shadow-xs"
             >
               <div
                 class="flex items-center justify-between text-[9.5px] sm:text-xs"
               >
-                <span class="font-bold tracking-wider uppercase text-champagne"
+                <span
+                  data-anim="blur-right"
+                  data-anim-delay="12"
+                  data-bind="hadiah.rekening.1.bank"
+                  class="font-bold tracking-wider uppercase text-champagne"
                   >Bank Mandiri</span
                 >
-                <span class="text-sage-300">Digital Gift</span>
+                <span
+                  data-anim="blur-left"
+                  data-anim-delay="12"
+                  class="block text-sage-300"
+                  >Digital Gift</span
+                >
               </div>
               <div class="mt-1 flex items-baseline justify-between gap-2">
                 <p
+                  data-anim="blur-right"
+                  data-anim-delay="12"
+                  data-bind="hadiah.rekening.1.norek"
                   class="font-mono text-sm sm:text-lg font-semibold tracking-wider text-white"
                 >
-                  156009872341
+                  8890123456
                 </p>
-                <p class="text-[10px] sm:text-xs text-sage-200 truncate">
-                  a.n. Farhan Pratama
+                <p
+                  data-anim="blur-left"
+                  data-anim-delay="12"
+                  data-bind="hadiah.rekening.1.atasNama"
+                  class="text-[10px] sm:text-xs text-sage-200 truncate"
+                >
+                  a.n. Farhan Giovanni Pratama
                 </p>
               </div>
               <button
+                data-anim="blur-up"
+                data-anim-delay="12"
+                data-bind-copy="hadiah.rekening.1.norek"
                 type="button"
-                data-copy-text="156009872341"
+                data-copy-text="8890123456"
                 class="mt-2 w-full rounded-xl bg-white/15 hover:bg-white/25 active:scale-[0.99] py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-medium text-white transition cursor-pointer"
               >
                 Salin Nomor Rekening
@@ -1615,29 +1648,40 @@
 
             <!-- Kartu 3: Pengiriman Kado Fisik -->
             <div
-              data-anim="blur-up"
+              data-anim="zoom-in"
               data-anim-delay="7"
               class="gift-card rounded-2xl bg-sage-50/90 border border-sage-200/80 px-3.5 py-2.5 sm:p-4 text-left"
             >
               <span
+                data-anim="blur-right"
+                data-anim-delay="12"
                 class="inline-block rounded-full bg-sage-200/70 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-sage-800"
               >
                 Pengiriman Kado Fisik
               </span>
               <p
+                data-anim="blur-down"
+                data-anim-delay="12"
+                data-bind="hadiah.kadoFisik.penerima"
                 class="mt-1 text-[10.5px] sm:text-xs font-semibold text-sage-900 leading-snug"
               >
-                Penerima: Nadya &amp; Farhan (0812-3456-7890)
+                Penerima: Nadia &amp; Farhan (0812-3456-7890)
               </p>
               <p
+                data-anim="blur-left"
+                data-anim-delay="12"
+                data-bind="hadiah.kadoFisik.alamat"
                 class="mt-0.5 text-[10px] sm:text-xs text-sage-600 leading-snug"
               >
-                Cluster Botanical Residence Blok C3 No. 12, Mustika Jaya, Kota
-                Bekasi, Jawa Barat 17158
+                Jl. K.S. Tubun No.7, Slipi, Kec. Palmerah, Kota Jakarta Barat,
+                DKI Jakarta 11410
               </p>
               <button
+                data-anim="blur-up"
+                data-anim-delay="12"
+                data-bind-copy="hadiah.kadoFisik.alamat"
                 type="button"
-                data-copy-text="Cluster Botanical Residence Blok C3 No. 12, Mustika Jaya, Kota Bekasi, Jawa Barat 17158"
+                data-copy-text="Jl. K.S. Tubun No.7, Slipi, Kec. Palmerah, Kota Jakarta Barat, DKI Jakarta 11410"
                 class="mt-2 w-full rounded-xl bg-sage-700 hover:bg-sage-800 active:scale-[0.99] py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-medium text-white transition cursor-pointer"
               >
                 Salin Alamat Pengiriman
@@ -1646,32 +1690,77 @@
           </div>
         </div>
       </section>
+
+      <!-- =========================================================
+         7. TAB RSVP & UCAPAN (#section-rsvp)
+         ========================================================= -->
+      <section
+        id="section-rsvp"
+        data-tab-panel="rsvp"
+        style="padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px))"
+        class="hidden fixed inset-0 z-10 items-center justify-center px-3 pt-3 pb-24 sm:px-6 sm:pt-6"
+      >
+        <div
+          class="relative w-full max-w-3xl h-full rounded-3xl bg-white/80 backdrop-blur-sm border border-sage-200/80 shadow-sm overflow-hidden flex flex-col justify-between px-4 py-3.5 sm:px-8 sm:py-6"
+        >
+          <!-- Header Section -->
+          <header
+            data-anim="blur-up"
+            data-anim-delay="1"
+            class="text-center shrink-0"
+          >
+            <span
+              class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.25em] text-champagne"
+            >
+              Konfirmasi &amp; Doa
+            </span>
+            <h2
+              class="font-serif text-lg sm:text-2xl font-semibold text-sage-900 mt-0.5 leading-tight"
+            >
+              RSVP &amp; Ucapan
+            </h2>
+          </header>
+
+          <!-- Wadah Konten RSVP Terkunci (Tanpa Scroll) -->
+          <div
+            data-anim="blur-up"
+            data-anim-delay="3"
+            class="w-full max-w-md mx-auto flex-1 min-h-0 overflow-hidden flex flex-col mt-2 sm:mt-3"
+          >
+            <sejoly-rsvp
+              demo="true"
+              client-id="sejoly-demo"
+              wedding-id="modern-sage"
+              class="block w-full h-full min-h-0 overflow-hidden"
+            ></sejoly-rsvp>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- =========================================================
-       BOTTOM NAVIGATION BAR (7 MENU UTAMA)
-       ========================================================= -->
+    <!-- Bilah Navigasi Bawah (8 Tombol Terkunci 1 Baris) -->
     <nav
-      id="bottom-navigation"
       aria-label="Navigasi Undangan"
-      class="relative z-50 shrink-0 w-full bg-white/95 backdrop-blur-md border-t border-sage-200/80 px-2 pt-2 safe-bottom-bar"
+      style="padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px))"
+      class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-sage-200/80 px-1 pt-2 pb-2.5 sm:px-4 sm:py-2.5"
     >
       <div
-        class="max-w-3xl mx-auto h-full grid grid-cols-7 items-center gap-0.5 sm:gap-1.5"
+        class="max-w-xl mx-auto flex flex-nowrap items-center justify-between gap-0.5 sm:gap-1.5"
       >
-        <!-- 1. HOME -->
+        <!-- 1. Home -->
         <button
           type="button"
           data-tab-target="home"
           aria-selected="true"
-          class="group flex flex-col items-center justify-center h-14 rounded-2xl bg-sage-100 text-sage-800 transition cursor-pointer"
+          class="flex-1 min-w-0 min-h-12 sm:min-h-13.5 flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-2.5 px-0.5 sm:px-2 rounded-xl bg-sage-100 text-sage-800 transition cursor-pointer"
         >
           <svg
-            class="w-5 h-5"
+            class="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.75"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -1680,24 +1769,26 @@
             />
           </svg>
           <span
-            class="text-[10px] sm:text-[11px] font-semibold mt-1 tracking-tight"
-            >Home</span
+            class="text-[9px] sm:text-[11px] tracking-tighter sm:tracking-normal font-semibold leading-none whitespace-nowrap"
           >
+            Home
+          </span>
         </button>
 
-        <!-- 2. LOVE STORY -->
+        <!-- 2. Story -->
         <button
           type="button"
           data-tab-target="story"
           aria-selected="false"
-          class="group flex flex-col items-center justify-center h-14 rounded-2xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
+          class="flex-1 min-w-0 min-h-12 sm:min-h-13.5 flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-2.5 px-0.5 sm:px-2 rounded-xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
         >
           <svg
-            class="w-5 h-5"
+            class="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.75"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -1706,24 +1797,26 @@
             />
           </svg>
           <span
-            class="text-[10px] sm:text-[11px] font-medium mt-1 tracking-tight"
-            >Story</span
+            class="text-[9px] sm:text-[11px] tracking-tighter sm:tracking-normal font-medium leading-none whitespace-nowrap"
           >
+            Story
+          </span>
         </button>
 
-        <!-- 3. DETAIL ACARA -->
+        <!-- 3. Acara -->
         <button
           type="button"
           data-tab-target="event"
           aria-selected="false"
-          class="group flex flex-col items-center justify-center h-14 rounded-2xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
+          class="flex-1 min-w-0 min-h-12 sm:min-h-13.5 flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-2.5 px-0.5 sm:px-2 rounded-xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
         >
           <svg
-            class="w-5 h-5"
+            class="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.75"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -1732,24 +1825,26 @@
             />
           </svg>
           <span
-            class="text-[10px] sm:text-[11px] font-medium mt-1 tracking-tight"
-            >Acara</span
+            class="text-[9px] sm:text-[11px] tracking-tighter sm:tracking-normal font-medium leading-none whitespace-nowrap"
           >
+            Acara
+          </span>
         </button>
 
-        <!-- 4. VIDEO TEASER & LIVE -->
+        <!-- 4. Live -->
         <button
           type="button"
           data-tab-target="media"
           aria-selected="false"
-          class="group flex flex-col items-center justify-center h-14 rounded-2xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
+          class="flex-1 min-w-0 min-h-12 sm:min-h-13.5 flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-2.5 px-0.5 sm:px-2 rounded-xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
         >
           <svg
-            class="w-5 h-5"
+            class="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.75"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -1758,24 +1853,26 @@
             />
           </svg>
           <span
-            class="text-[10px] sm:text-[11px] font-medium mt-1 tracking-tight"
-            >Live</span
+            class="text-[9px] sm:text-[11px] tracking-tighter sm:tracking-normal font-medium leading-none whitespace-nowrap"
           >
+            Live
+          </span>
         </button>
 
-        <!-- 5. GALLERY -->
+        <!-- 5. Gallery -->
         <button
           type="button"
           data-tab-target="gallery"
           aria-selected="false"
-          class="group flex flex-col items-center justify-center h-14 rounded-2xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
+          class="flex-1 min-w-0 min-h-12 sm:min-h-13.5 flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-2.5 px-0.5 sm:px-2 rounded-xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
         >
           <svg
-            class="w-5 h-5"
+            class="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.75"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -1784,24 +1881,54 @@
             />
           </svg>
           <span
-            class="text-[10px] sm:text-[11px] font-medium mt-1 tracking-tight"
-            >Gallery</span
+            class="text-[9px] sm:text-[11px] tracking-tighter sm:tracking-normal font-medium leading-none whitespace-nowrap"
           >
+            Gallery
+          </span>
         </button>
 
-        <!-- 6. WEDDING GIFT -->
+        <!-- 6. RSVP -->
+        <button
+          type="button"
+          data-tab-target="rsvp"
+          aria-selected="false"
+          class="flex-1 min-w-0 min-h-12 sm:min-h-13.5 flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-2.5 px-0.5 sm:px-2 rounded-xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
+        >
+          <svg
+            class="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"
+            />
+          </svg>
+          <span
+            class="text-[9px] sm:text-[11px] tracking-tighter sm:tracking-normal font-medium leading-none whitespace-nowrap"
+          >
+            RSVP
+          </span>
+        </button>
+
+        <!-- 7. Gift -->
         <button
           type="button"
           data-tab-target="gift"
           aria-selected="false"
-          class="group flex flex-col items-center justify-center h-14 rounded-2xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
+          class="flex-1 min-w-0 min-h-12 sm:min-h-13.5 flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-2.5 px-0.5 sm:px-2 rounded-xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
         >
           <svg
-            class="w-5 h-5"
+            class="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.75"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -1810,27 +1937,26 @@
             />
           </svg>
           <span
-            class="text-[10px] sm:text-[11px] font-medium mt-1 tracking-tight"
-            >Gift</span
+            class="text-[9px] sm:text-[11px] tracking-tighter sm:tracking-normal font-medium leading-none whitespace-nowrap"
           >
+            Gift
+          </span>
         </button>
 
-        <!-- 7. TOMBOL AUDIO ON / OFF -->
+        <!-- 8. Audio -->
         <button
           type="button"
-          id="btn-audio-toggle"
-          data-audio-state="off"
-          aria-label="Putar atau Hentikan Musik"
-          class="group flex flex-col items-center justify-center h-14 rounded-2xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
+          id="btn-audio"
+          aria-label="Putar atau Jeda Musik"
+          class="flex-1 min-w-0 min-h-12 sm:min-h-13.5 flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-2.5 px-0.5 sm:px-2 rounded-xl text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition cursor-pointer"
         >
-          <!-- Icon Audio ON (Tampilkan saat musik menyala) -->
           <svg
-            data-audio-icon="on"
-            class="hidden w-5 h-5 text-sage-700"
+            class="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.75"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -1838,29 +1964,21 @@
               d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"
             />
           </svg>
-          <!-- Icon Audio OFF (Default saat musik mati) -->
-          <svg
-            data-audio-icon="off"
-            class="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"
-            />
-          </svg>
           <span
-            data-audio-label
-            class="text-[10px] sm:text-[11px] font-medium mt-1 tracking-tight"
-            >Audio</span
+            class="text-[9px] sm:text-[11px] tracking-tighter sm:tracking-normal font-medium leading-none whitespace-nowrap"
           >
+            Audio
+          </span>
         </button>
       </div>
     </nav>
+
+    <!-- Pemutar Musik Latar (Terhubung otomatis ke #btn-audio & #btn-buka-undangan) -->
+    <sejoly-audio
+      id="sejoly-audio"
+      data-bind-src="meta.audioUrl"
+    ></sejoly-audio>
+
     <script type="module" src="./data-undangan.js" defer></script>
     <script
       type="module"

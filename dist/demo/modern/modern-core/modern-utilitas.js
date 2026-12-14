@@ -91,6 +91,7 @@ export function initNavigasiUndangan() {
 
   const DELAY_KONTEN_MS = 1100;
   let timerKonten = null;
+  let tabAktif = null; // Menyimpan nama tab yang sedang terbuka
   let bolehAnimasi = !(sampul && !sampul.classList.contains("hidden"));
 
   // Pastikan <main> dan elemen di dalam tab terkunci di posisi awal selama sampul tertutup
@@ -156,11 +157,18 @@ export function initNavigasiUndangan() {
   };
 
   const bukaTab = (targetName) => {
-    bolehAnimasi = true;
     const targetPanel = document.querySelector(
       `[data-tab-panel="${targetName}"]`,
     );
     if (!targetPanel) return;
+
+    // Abaikan jika user menekan tombol navigasi yang sedang aktif
+    if (tabAktif === targetName && !targetPanel.classList.contains("hidden")) {
+      return;
+    }
+
+    bolehAnimasi = true;
+    tabAktif = targetName;
 
     panels.forEach((panel) => {
       if (panel !== targetPanel) {
@@ -183,11 +191,15 @@ export function initNavigasiUndangan() {
       const label = btn.querySelector("span");
 
       if (isAktif) {
-        btn.setAttribute("aria-selected", "false");
-        void btn.offsetWidth;
         btn.setAttribute("aria-selected", "true");
+        btn.setAttribute("aria-current", "page");
+        btn.disabled = true;
 
-        btn.classList.add("bg-sage-100", "text-sage-800");
+        btn.classList.add(
+          "bg-sage-100",
+          "text-sage-800",
+          "pointer-events-none",
+        );
         btn.classList.remove(
           "text-sage-600",
           "hover:bg-sage-50",
@@ -199,7 +211,14 @@ export function initNavigasiUndangan() {
         }
       } else {
         btn.setAttribute("aria-selected", "false");
-        btn.classList.remove("bg-sage-100", "text-sage-800");
+        btn.removeAttribute("aria-current");
+        btn.disabled = false;
+
+        btn.classList.remove(
+          "bg-sage-100",
+          "text-sage-800",
+          "pointer-events-none",
+        );
         btn.classList.add(
           "text-sage-600",
           "hover:bg-sage-50",
@@ -222,12 +241,14 @@ export function initNavigasiUndangan() {
 
   navButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (btn.dataset.tabTarget === tabAktif) return;
       bukaTab(btn.dataset.tabTarget);
     });
   });
 
   inlineTriggers.forEach((trigger) => {
     trigger.addEventListener("click", () => {
+      if (trigger.dataset.tabTrigger === tabAktif) return;
       bukaTab(trigger.dataset.tabTrigger);
     });
   });
@@ -315,14 +336,10 @@ export function initAmplopDigital() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initNavigasiUndangan();
+  const navigasi = initNavigasiUndangan();
   initGuestSync();
   ambilNamaTamu();
   initAmplopDigital();
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  const navigasi = initNavigasiUndangan();
 
   initBukaUndangan(() => {
     navigasi?.bukaTab("home");

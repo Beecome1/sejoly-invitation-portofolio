@@ -1,35 +1,96 @@
 class SejolyRsvp extends HTMLElement {
+  static get observedAttributes() {
+    return ["guest-name", "demo"];
+  }
+
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
 
+    const globalCfg = window.DATA_UNDANGAN?.rsvp || {};
+
     // Konfigurasi Atribut HTML
-    this.isDemo = this.getAttribute("demo") === "true";
-    this.clientId = this.getAttribute("client-id") || "default-client";
-    this.weddingId = this.getAttribute("wedding-id") || "demo-wedding";
-    this.supabaseUrl = this.getAttribute("supabase-url") || "";
-    this.supabaseKey = this.getAttribute("supabase-key") || "";
+    this.isDemo =
+      this.getAttribute("demo") === "true" || Boolean(globalCfg.demo);
+    this.clientId =
+      this.getAttribute("client-id") || globalCfg.clientId || "default-client";
+    this.weddingId =
+      this.getAttribute("wedding-id") || globalCfg.weddingId || "demo-wedding";
+    this.supabaseUrl =
+      this.getAttribute("supabase-url") || globalCfg.supabaseUrl || "";
+    this.supabaseKey =
+      this.getAttribute("supabase-key") || globalCfg.supabaseKey || "";
 
     // State Komponen
     this.comments = [];
     this.currentPage = 1;
-    this.itemsPerPage = 5;
+    this.itemsPerPage = 2; // Disesuaikan otomatis berdasarkan sisa tinggi kontainer
     this.isEditing = false;
 
-    // Key penyimpanan unik per klien & acara agar tidak bentrok antar undangan
+    // Key penyimpanan unik per klien & acara
     this.storageKeySubmission = `sejoly_rsvp_sub_${this.clientId}_${this.weddingId}`;
     this.storageKeyDemoData = `sejoly_rsvp_demo_${this.clientId}_${this.weddingId}`;
     this.submittedEntry = this.getSavedSubmission();
   }
 
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (oldValue === newValue || !this.shadowRoot) return;
+
+    if (name === "guest-name" && newValue && !this.submittedEntry) {
+      const inputNama = this.shadowRoot.getElementById("input-nama");
+      if (inputNama) inputNama.value = newValue.trim();
+    }
+
+    if (name === "demo") {
+      this.isDemo = newValue === "true";
+      const banner = this.shadowRoot.querySelector(".demo-banner-wrap");
+      if (banner) {
+        banner.style.display = this.isDemo ? "block" : "none";
+      }
+    }
+  }
+
   connectedCallback() {
     this.render();
     this.autoFillGuestName();
-    this.initScrollAnimation();
+    this.setupAutoFitPagination();
     this.loadData();
   }
 
-  // Mengambil data kiriman sebelumnya dari perangkat ini (jika ada)
+  disconnectedCallback() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+    }
+  }
+
+  // Hitung otomatis jumlah komentar yang muat di kontainer agar tidak terjadi scroll
+  setupAutoFitPagination() {
+    const listContainer = this.shadowRoot.getElementById("comment-list");
+    if (!listContainer) return;
+
+    const recalculateFit = () => {
+      const availableHeight = listContainer.clientHeight;
+      if (availableHeight <= 0) return;
+
+      // Estimasi tinggi rata-rata 1 kartu komentar (~66px + 6px gap)
+      const estimatedCardHeight = 72;
+      const maxFit = Math.max(
+        1,
+        Math.min(6, Math.floor((availableHeight + 6) / estimatedCardHeight)),
+      );
+
+      if (maxFit !== this.itemsPerPage) {
+        this.itemsPerPage = maxFit;
+        this.updateUI();
+      }
+    };
+
+    this.resizeObserver = new ResizeObserver(() => {
+      requestAnimationFrame(recalculateFit);
+    });
+    this.resizeObserver.observe(listContainer);
+  }
+
   getSavedSubmission() {
     try {
       const raw = localStorage.getItem(this.storageKeySubmission);
@@ -47,7 +108,11 @@ class SejolyRsvp extends HTMLElement {
         params.get("tamu") ||
         params.get("kepada") ||
         params.get("guest");
-      if (urlName) return urlName.trim();
+      if (urlName) {
+        return decodeURIComponent(urlName.replace(/\+/g, " "))
+          .replace(/\s+/g, " ")
+          .trim();
+      }
 
       const attrName = this.getAttribute("guest-name");
       if (attrName) return attrName.trim();
@@ -84,7 +149,6 @@ class SejolyRsvp extends HTMLElement {
     localStorage.setItem(this.storageKeySubmission, JSON.stringify(entry));
   }
 
-  // Data contoh untuk Mode Demo (7 data agar paginasi > 5 langsung aktif)
   getDemoData() {
     return [
       {
@@ -140,7 +204,7 @@ class SejolyRsvp extends HTMLElement {
         nama: "Hendrik Simanjuntak",
         status: "hadir",
         ucapan:
-          "Horas! Selamat menempuh hidup baru untuk kedua mempelai. Tuhan memberkati rumah tangga kalian.",
+          "Selamat menempuh hidup baru untuk kedua mempelai. Tuhan memberkati rumah tangga kalian.",
         waktu: "4 hari yang lalu",
       },
     ];
@@ -154,7 +218,6 @@ class SejolyRsvp extends HTMLElement {
       return;
     }
 
-    // Fetch data dari Supabase berdasarkan client_id dan wedding_id
     try {
       const queryParams = new URLSearchParams({
         client_id: `eq.${this.clientId}`,
@@ -184,7 +247,6 @@ class SejolyRsvp extends HTMLElement {
         waktu: this.formatTimeAgo(item.created_at),
       }));
 
-      // Sinkronisasi data lokal jika ada pembaruan dari database
       if (this.submittedEntry) {
         const foundInDb = this.comments.find(
           (c) => String(c.id) === String(this.submittedEntry.id),
@@ -212,15 +274,12 @@ class SejolyRsvp extends HTMLElement {
     if (!nama || !status || !ucapan) return;
 
     btnSubmit.disabled = true;
-    btnSubmit.textContent = this.isEditing
-      ? "Menyimpan Perubahan..."
-      : "Mengirim...";
+    btnSubmit.textContent = this.isEditing ? "Menyimpan..." : "Mengirim...";
 
     const isDemoMode = this.isDemo || !this.supabaseUrl || !this.supabaseKey;
 
     try {
       if (this.isEditing && this.submittedEntry) {
-        // --- MODE EDIT UCAPAN ---
         const updatedEntry = {
           ...this.submittedEntry,
           nama,
@@ -230,7 +289,7 @@ class SejolyRsvp extends HTMLElement {
         };
 
         if (isDemoMode) {
-          await new Promise((r) => setTimeout(r, 350));
+          await new Promise((r) => setTimeout(r, 250));
           const idx = this.comments.findIndex(
             (c) => c.id === this.submittedEntry.id,
           );
@@ -263,8 +322,7 @@ class SejolyRsvp extends HTMLElement {
         this.saveSubmissionLocal(updatedEntry);
         this.isEditing = false;
       } else {
-        // --- MODE KIRIM BARU (1X PER PERANGKAT) ---
-        if (this.submittedEntry) return; // Proteksi ganda jika sudah pernah mengirim
+        if (this.submittedEntry) return;
 
         let savedEntry = {
           id: `local-${Date.now()}`,
@@ -275,7 +333,7 @@ class SejolyRsvp extends HTMLElement {
         };
 
         if (isDemoMode) {
-          await new Promise((r) => setTimeout(r, 350));
+          await new Promise((r) => setTimeout(r, 250));
           this.comments.unshift(savedEntry);
           sessionStorage.setItem(
             this.storageKeyDemoData,
@@ -328,7 +386,6 @@ class SejolyRsvp extends HTMLElement {
     this.isEditing = true;
     this.updateUI();
 
-    // Isi ulang form dengan data sebelumnya
     this.shadowRoot.getElementById("input-nama").value =
       this.submittedEntry.nama;
     this.shadowRoot.getElementById("input-status").value =
@@ -355,25 +412,6 @@ class SejolyRsvp extends HTMLElement {
     if (diffInHours < 24) return `${diffInHours} jam yang lalu`;
     const diffInDays = Math.floor(diffInHours / 24);
     return `${diffInDays} hari yang lalu`;
-  }
-
-  initScrollAnimation() {
-    const container = this.shadowRoot.querySelector(".rsvp-wrapper");
-    if (!container) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            container.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 },
-    );
-
-    observer.observe(container);
   }
 
   updateUI() {
@@ -409,9 +447,12 @@ class SejolyRsvp extends HTMLElement {
       btnCancelEdit.style.display = this.isEditing ? "block" : "none";
     }
 
-    // 3. Logika Paginasi (Maksimal 5 ucapan per halaman)
-    const totalPages = Math.ceil(this.comments.length / this.itemsPerPage);
-    if (this.currentPage > totalPages && totalPages > 0) {
+    // 3. Logika Paginasi
+    const totalPages = Math.max(
+      1,
+      Math.ceil(this.comments.length / this.itemsPerPage),
+    );
+    if (this.currentPage > totalPages) {
       this.currentPage = totalPages;
     }
 
@@ -424,7 +465,7 @@ class SejolyRsvp extends HTMLElement {
     // 4. Render Daftar Ucapan
     const listContainer = this.shadowRoot.getElementById("comment-list");
     if (currentItems.length === 0) {
-      listContainer.innerHTML = `<p class="empty-state">Belum ada ucapan. Jadilah yang pertama memberikan doa & ucapan!</p>`;
+      listContainer.innerHTML = `<p class="empty-state">Belum ada ucapan. Jadilah yang pertama memberikan doa &amp; ucapan!</p>`;
     } else {
       listContainer.innerHTML = currentItems
         .map((item) => {
@@ -436,30 +477,41 @@ class SejolyRsvp extends HTMLElement {
             String(item.id) === String(this.submittedEntry.id);
 
           return `
-                    <div class="comment-card ${isOwn ? "is-own-card" : ""}">
-                        <div class="comment-header">
-                            <span class="comment-name">
-                                ${this.escapeHTML(item.nama)}
-                                ${isOwn ? '<span class="own-tag">(Anda)</span>' : ""}
-                            </span>
-                            <span class="badge ${badgeClass}">${badgeText}</span>
-                        </div>
-                        <p class="comment-body">${this.escapeHTML(item.ucapan)}</p>
-                        <span class="comment-time">${item.waktu}</span>
-                    </div>
-                `;
+            <div class="comment-card ${isOwn ? "is-own-card" : ""}" title="${this.escapeHTML(item.ucapan)}">
+              <div class="comment-header">
+                <span class="comment-name">
+                  ${this.escapeHTML(item.nama)}
+                  ${isOwn ? '<span class="own-tag">(Anda)</span>' : ""}
+                </span>
+                <span class="badge ${badgeClass}">${badgeText}</span>
+              </div>
+              <p class="comment-body">${this.escapeHTML(item.ucapan)}</p>
+              <span class="comment-time">${item.waktu}</span>
+            </div>
+          `;
         })
         .join("");
     }
 
-    // 5. Kontrol Tombol Sebelumnya & Selanjutnya (Muncul jika > 5 ucapan)
+    // 5. Proteksi Anti-Overflow: Jika kartu komentar masih melebihi tinggi kontainer, kurangi 1 kartu & render ulang
+    if (
+      listContainer.clientHeight > 0 &&
+      listContainer.scrollHeight > listContainer.clientHeight + 1 &&
+      this.itemsPerPage > 1
+    ) {
+      this.itemsPerPage -= 1;
+      this.updateUI();
+      return;
+    }
+
+    // 6. Tampilkan Navigasi Sebelumnya & Selanjutnya jika komentar melebihi kapasitas kontainer
     const paginationContainer = this.shadowRoot.getElementById(
       "pagination-controls",
     );
     if (this.comments.length > this.itemsPerPage) {
       paginationContainer.style.display = "flex";
       this.shadowRoot.getElementById("page-info").textContent =
-        `Halaman ${this.currentPage} dari ${totalPages}`;
+        `Hal ${this.currentPage} dari ${totalPages}`;
       this.shadowRoot.getElementById("btn-prev").disabled =
         this.currentPage === 1;
       this.shadowRoot.getElementById("btn-next").disabled =
@@ -477,404 +529,437 @@ class SejolyRsvp extends HTMLElement {
 
   render() {
     this.shadowRoot.innerHTML = `
-            <style>
-                :host {
-                    display: block;
-                    width: 100%;
-                    max-width: 540px;
-                    margin: 0 auto;
-                    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-                    box-sizing: border-box;
-                }
+      <style>
+        :host {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          height: 100%;
+          min-height: 0;
+          overflow: hidden;
+          font-family: inherit;
+          color: #263329;
+          box-sizing: border-box;
+        }
 
-                *, *::before, *::after {
-                    box-sizing: border-box;
-                }
+        *, *::before, *::after {
+          box-sizing: border-box;
+        }
 
-                .rsvp-wrapper {
-                    background: rgba(255, 255, 255, 0.94);
-                    backdrop-filter: blur(10px);
-                    -webkit-backdrop-filter: blur(10px);
-                    border: 1px solid rgba(0, 0, 0, 0.08);
-                    border-radius: 16px;
-                    padding: 24px;
-                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-                    color: #2c2c2c;
+        /* Kontainer Utama Terkunci Penuh Tanpa Scroll */
+        .rsvp-wrapper {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          height: 100%;
+          min-height: 0;
+          overflow: hidden;
+          background: transparent;
+        }
 
-                    /* Animasi Scroll */
-                    opacity: 0;
-                    transform: translateY(35px);
-                    transition: opacity 2s cubic-bezier(0.22, 1, 0.36, 1),
-                                transform 2s cubic-bezier(0.22, 1, 0.36, 1);
-                }
+        .top-fixed-area {
+          flex-shrink: 0;
+        }
 
-                .rsvp-wrapper.is-visible {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
+        .demo-banner-wrap {
+          text-align: center;
+          margin-bottom: 6px;
+          display: ${this.isDemo ? "block" : "none"};
+        }
 
-                .demo-banner {
-                    display: ${this.isDemo ? "inline-block" : "none"};
-                    background: #f3f4f6;
-                    color: #4b5563;
-                    font-size: 11px;
-                    font-weight: 600;
-                    padding: 4px 10px;
-                    border-radius: 99px;
-                    margin-bottom: 12px;
-                    letter-spacing: 0.4px;
-                    text-transform: uppercase;
-                }
+        .demo-banner {
+          display: inline-flex;
+          align-items: center;
+          background: #f3f6f4;
+          border: 1px solid #d5e0d7;
+          color: #b08d57;
+          font-size: 9px;
+          font-weight: 700;
+          padding: 2px 9px;
+          border-radius: 99px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+        }
 
-                /* Statistik Kehadiran */
-                .stats-grid {
-                    display: grid;
-                    grid-template-columns: 1fr 1fr;
-                    gap: 12px;
-                    margin-bottom: 22px;
-                }
+        /* Statistik Kehadiran Ringkas */
+        .stats-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+          margin-bottom: 8px;
+        }
 
-                .stat-box {
-                    padding: 14px 12px;
-                    border-radius: 12px;
-                    text-align: center;
-                    transition: transform 0.2s ease;
-                }
+        .stat-box {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 7px;
+          padding: 6px 10px;
+          border-radius: 12px;
+        }
 
-                .stat-box:hover {
-                    transform: translateY(-2px);
-                }
+        .stat-hadir {
+          background-color: #eef4ef;
+          color: #2c4432;
+          border: 1px solid #cddbd0;
+        }
 
-                /* Hijau Pastel & Hijau Tua untuk Hadir */
-                .stat-hadir {
-                    background-color: #e8f5e9;
-                    color: #1b5e20;
-                    border: 1px solid #c8e6c9;
-                }
+        .stat-tidak-hadir {
+          background-color: #faf0ef;
+          color: #8b3a35;
+          border: 1px solid #ebd0cd;
+        }
 
-                /* Merah Pastel & Merah Tua untuk Tidak Hadir */
-                .stat-tidak-hadir {
-                    background-color: #ffebee;
-                    color: #b71c1c;
-                    border: 1px solid #ffcdd2;
-                }
+        .stat-number {
+          font-family: Georgia, 'Times New Roman', serif;
+          font-size: 16px;
+          font-weight: 700;
+          line-height: 1;
+        }
 
-                .stat-number {
-                    display: block;
-                    font-size: 26px;
-                    font-weight: 700;
-                    line-height: 1.2;
-                }
+        .stat-label {
+          font-size: 11px;
+          font-weight: 600;
+          line-height: 1;
+        }
 
-                .stat-label {
-                    display: block;
-                    font-size: 13px;
-                    font-weight: 600;
-                    margin-top: 2px;
-                }
+        /* Kotak Konfirmasi Sudah Mengirim */
+        .submitted-box {
+          display: none;
+          background: #f5f8f5;
+          border: 1px solid #d5e0d7;
+          border-radius: 12px;
+          padding: 10px 12px;
+          margin-bottom: 8px;
+          text-align: center;
+        }
 
-                /* Kotak Konfirmasi Sudah Mengirim (1x Perangkat) */
-                .submitted-box {
-                    display: none;
-                    background: #f8fafc;
-                    border: 1px solid #e2e8f0;
-                    border-radius: 12px;
-                    padding: 16px;
-                    margin-bottom: 24px;
-                    text-align: center;
-                }
+        .submitted-title {
+          font-size: 12px;
+          font-weight: 700;
+          color: #263329;
+          margin: 0 0 2px 0;
+        }
 
-                .submitted-title {
-                    font-size: 14px;
-                    font-weight: 700;
-                    color: #1e293b;
-                    margin: 0 0 4px 0;
-                }
+        .submitted-desc {
+          font-size: 11px;
+          color: #4d5f51;
+          margin: 0 0 7px 0;
+          line-height: 1.35;
+        }
 
-                .submitted-desc {
-                    font-size: 13px;
-                    color: #475569;
-                    margin: 0 0 12px 0;
-                    line-height: 1.45;
-                }
+        .btn-edit {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          padding: 5px 12px;
+          border-radius: 8px;
+          border: 1px solid #c5d3c8;
+          background: #ffffff;
+          color: #36493b;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
 
-                .btn-edit {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 6px;
-                    padding: 8px 16px;
-                    border-radius: 8px;
-                    border: 1px solid #cbd5e1;
-                    background: #ffffff;
-                    color: #334155;
-                    font-size: 13px;
-                    font-weight: 600;
-                    cursor: pointer;
-                    transition: all 0.2s;
-                }
+        .btn-edit:hover {
+          background: #eef4ef;
+        }
 
-                .btn-edit:hover {
-                    background: #f1f5f9;
-                    border-color: #94a3b8;
-                }
+        /* Form RSVP Padat Tanpa Scroll */
+        .rsvp-form {
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+          margin-bottom: 8px;
+        }
 
-                /* Form RSVP */
-                .rsvp-form {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 12px;
-                    margin-bottom: 24px;
-                }
+        .form-row-2 {
+          display: grid;
+          grid-template-columns: 1.15fr 0.85fr;
+          gap: 7px;
+        }
 
-                .form-control {
-                    width: 100%;
-                    padding: 11px 14px;
-                    border-radius: 10px;
-                    border: 1px solid #d1d5db;
-                    background-color: #ffffff;
-                    color: #1f2937;
-                    font-size: 14px;
-                    font-family: inherit;
-                    transition: border-color 0.2s, box-shadow 0.2s;
-                }
+        .form-control {
+          width: 100%;
+          padding: 7px 10px;
+          border-radius: 10px;
+          border: 1px solid #d3ddd5;
+          background-color: #fbfdfb;
+          color: #263329;
+          font-size: 12px;
+          font-family: inherit;
+          transition: border-color 0.2s, background-color 0.2s;
+        }
 
-                .form-control:focus {
-                    outline: none;
-                    border-color: #4b5563;
-                    box-shadow: 0 0 0 3px rgba(75, 85, 99, 0.12);
-                }
+        .form-control::placeholder {
+          color: #7c8d80;
+        }
 
-                textarea.form-control {
-                    resize: vertical;
-                    min-height: 85px;
-                }
+        .form-control:focus {
+          outline: none;
+          background-color: #ffffff;
+          border-color: #5c7361;
+        }
 
-                .form-actions {
-                    display: flex;
-                    gap: 10px;
-                }
+        textarea.form-control {
+          resize: none;
+          height: 52px;
+          line-height: 1.35;
+        }
 
-                .btn-submit {
-                    flex: 1;
-                    padding: 12px;
-                    border: none;
-                    border-radius: 10px;
-                    background-color: #2d3134;
-                    color: #ffffff;
-                    font-size: 14px;
-                    font-weight: 600;
-                    cursor: pointer;
-                    transition: background-color 0.2s, transform 0.1s;
-                }
+        .form-actions {
+          display: flex;
+          gap: 7px;
+        }
 
-                .btn-submit:hover {
-                    background-color: #1a1d1f;
-                }
+        .btn-submit {
+          flex: 1;
+          padding: 8px 12px;
+          border: none;
+          border-radius: 10px;
+          background-color: #475d4c;
+          color: #ffffff;
+          font-size: 12px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: background-color 0.2s;
+        }
 
-                .btn-submit:disabled {
-                    opacity: 0.6;
-                    cursor: not-allowed;
-                }
+        .btn-submit:hover {
+          background-color: #37493b;
+        }
 
-                .btn-cancel {
-                    display: none;
-                    padding: 12px 16px;
-                    border: 1px solid #d1d5db;
-                    border-radius: 10px;
-                    background-color: #ffffff;
-                    color: #4b5563;
-                    font-size: 14px;
-                    font-weight: 600;
-                    cursor: pointer;
-                }
+        .btn-submit:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
 
-                .btn-cancel:hover {
-                    background-color: #f3f4f6;
-                }
+        .btn-cancel {
+          display: none;
+          padding: 8px 12px;
+          border: 1px solid #d3ddd5;
+          border-radius: 10px;
+          background-color: #ffffff;
+          color: #4d5f51;
+          font-size: 12px;
+          font-weight: 600;
+          cursor: pointer;
+        }
 
-                /* Daftar Komentar */
-                .divider {
-                    height: 1px;
-                    background: rgba(0, 0, 0, 0.08);
-                    margin: 0 0 18px 0;
-                    border: none;
-                }
+        /* Pembatas */
+        .divider {
+          flex-shrink: 0;
+          height: 1px;
+          background: #e3ebe5;
+          margin: 0 0 8px 0;
+          border: none;
+        }
 
-                .comment-list {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 12px;
-                }
+        /* Area Daftar Komentar Mengisi Sisa Ruang Tanpa Overflow */
+        .comments-section {
+          flex: 1;
+          min-height: 0;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
 
-                .comment-card {
-                    background: #fafafa;
-                    border: 1px solid rgba(0, 0, 0, 0.06);
-                    border-radius: 12px;
-                    padding: 14px;
-                    animation: fadeInCard 0.35s ease;
-                }
+        .comment-list {
+          flex: 1;
+          min-height: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          overflow: hidden;
+        }
 
-                .comment-card.is-own-card {
-                    background: #ffffff;
-                    border-color: rgba(0, 0, 0, 0.16);
-                }
+        .comment-card {
+          flex-shrink: 0;
+          background: #f7faf7;
+          border: 1px solid #e1e9e3;
+          border-radius: 11px;
+          padding: 7px 10px;
+          animation: fadeInCard 0.25s ease;
+        }
 
-                @keyframes fadeInCard {
-                    from { opacity: 0; transform: translateY(6px); }
-                    to { opacity: 1; transform: translateY(0); }
-                }
+        .comment-card.is-own-card {
+          background: #ffffff;
+          border-color: #b08d57;
+        }
 
-                .comment-header {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    gap: 8px;
-                    margin-bottom: 6px;
-                }
+        @keyframes fadeInCard {
+          from { opacity: 0; transform: translateY(4px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
 
-                .comment-name {
-                    font-weight: 700;
-                    font-size: 14px;
-                    color: #1f2937;
-                }
+        .comment-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+          margin-bottom: 2px;
+        }
 
-                .own-tag {
-                    font-weight: 500;
-                    font-size: 12px;
-                    color: #6b7280;
-                    margin-left: 4px;
-                }
+        .comment-name {
+          font-weight: 700;
+          font-size: 11.5px;
+          color: #263329;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
 
-                .badge {
-                    font-size: 11px;
-                    font-weight: 600;
-                    padding: 3px 9px;
-                    border-radius: 99px;
-                    white-space: nowrap;
-                }
+        .own-tag {
+          font-weight: 600;
+          font-size: 10.5px;
+          color: #b08d57;
+          margin-left: 3px;
+        }
 
-                .badge-hadir {
-                    background-color: #e8f5e9;
-                    color: #1b5e20;
-                }
+        .badge {
+          font-size: 9.5px;
+          font-weight: 600;
+          padding: 1.5px 7px;
+          border-radius: 99px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
 
-                .badge-tidak-hadir {
-                    background-color: #ffebee;
-                    color: #b71c1c;
-                }
+        .badge-hadir {
+          background-color: #e6f0e8;
+          color: #2c4432;
+        }
 
-                .comment-body {
-                    margin: 0 0 8px 0;
-                    font-size: 13.5px;
-                    line-height: 1.5;
-                    color: #374151;
-                    word-break: break-word;
-                }
+        .badge-tidak-hadir {
+          background-color: #f9eae9;
+          color: #8b3a35;
+        }
 
-                .comment-time {
-                    display: block;
-                    font-size: 11.5px;
-                    color: #6b7280;
-                }
+        .comment-body {
+          margin: 0 0 2px 0;
+          font-size: 11px;
+          line-height: 1.35;
+          color: #3f5043;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
 
-                .empty-state {
-                    text-align: center;
-                    font-size: 13.5px;
-                    color: #6b7280;
-                    padding: 20px 0;
-                }
+        .comment-time {
+          display: block;
+          font-size: 9.5px;
+          color: #7c8d80;
+        }
 
-                /* Paginasi */
-                .pagination {
-                    display: none;
-                    justify-content: space-between;
-                    align-items: center;
-                    margin-top: 18px;
-                    padding-top: 14px;
-                    border-top: 1px solid rgba(0, 0, 0, 0.07);
-                }
+        .empty-state {
+          text-align: center;
+          font-size: 11.5px;
+          color: #6b7d6f;
+          margin: auto 0;
+        }
 
-                .btn-page {
-                    padding: 7px 14px;
-                    border-radius: 8px;
-                    border: 1px solid #d1d5db;
-                    background: #ffffff;
-                    color: #374151;
-                    font-size: 13px;
-                    font-weight: 500;
-                    cursor: pointer;
-                    transition: all 0.2s;
-                }
+        /* Tab Sebelumnya & Selanjutnya di Bagian Bawah Komentar */
+        .pagination {
+          flex-shrink: 0;
+          display: none;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 7px;
+          padding-top: 6px;
+          border-top: 1px solid #e3ebe5;
+        }
 
-                .btn-page:hover:not(:disabled) {
-                    background: #f3f4f6;
-                    border-color: #9ca3af;
-                }
+        .btn-page {
+          padding: 4px 10px;
+          border-radius: 8px;
+          border: 1px solid #d3ddd5;
+          background: #ffffff;
+          color: #37493b;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
 
-                .btn-page:disabled {
-                    opacity: 0.45;
-                    cursor: not-allowed;
-                }
+        .btn-page:hover:not(:disabled) {
+          background: #eef4ef;
+          border-color: #9db2a2;
+        }
 
-                .page-info {
-                    font-size: 12.5px;
-                    color: #4b5563;
-                    font-weight: 500;
-                }
-            </style>
+        .btn-page:disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
+        }
 
-            <div class="rsvp-wrapper">
-                <span class="demo-banner">Mode Demo</span>
+        .page-info {
+          font-size: 11px;
+          color: #556658;
+          font-weight: 500;
+        }
+      </style>
 
-                <!-- Statistik Kehadiran -->
-                <div class="stats-grid">
-                    <div class="stat-box stat-hadir">
-                        <span class="stat-number" id="count-hadir">0</span>
-                        <span class="stat-label">Hadir</span>
-                    </div>
-                    <div class="stat-box stat-tidak-hadir">
-                        <span class="stat-number" id="count-tidak-hadir">0</span>
-                        <span class="stat-label">Tidak Hadir</span>
-                    </div>
-                </div>
+      <div class="rsvp-wrapper">
+        <div class="top-fixed-area">
+          <div class="demo-banner-wrap">
+            <span class="demo-banner">Mode Demo</span>
+          </div>
 
-                <!-- Notifikasi Jika Perangkat Sudah Pernah Mengirim -->
-                <div class="submitted-box" id="submitted-box">
-                    <p class="submitted-title">Konfirmasi Kehadiran Terkirim</p>
-                    <p class="submitted-desc">
-                        Terima kasih, <strong id="submitted-name"></strong>. Status Anda tercatat sebagai <strong id="submitted-status"></strong>.
-                    </p>
-                    <button type="button" class="btn-edit" id="btn-edit-entry">✎ Edit Ucapan Saya</button>
-                </div>
-
-                <!-- Form RSVP & Ucapan -->
-                <form class="rsvp-form" id="rsvp-form">
-                    <input type="text" id="input-nama" class="form-control" placeholder="Nama Lengkap Anda" required maxlength="60">
-                    <select id="input-status" class="form-control" required>
-                    <option value="" disabled selected>-- Pilih Konfirmasi Kehadiran --</option>
-                        <option value="hadir">Konfirmasi: Hadir</option>
-                        <option value="tidak_hadir">Konfirmasi: Tidak Hadir</option>
-                    </select>
-                    <textarea id="input-ucapan" class="form-control" placeholder="Tuliskan ucapan & doa restu untuk kedua mempelai..." required maxlength="350"></textarea>
-                    <div class="form-actions">
-                        <button type="submit" id="btn-submit" class="btn-submit">Kirim Ucapan</button>
-                        <button type="button" id="btn-cancel-edit" class="btn-cancel">Batal</button>
-                    </div>
-                </form>
-
-                <hr class="divider">
-
-                <!-- Daftar Ucapan -->
-                <div class="comment-list" id="comment-list"></div>
-
-                <!-- Navigasi Halaman (Muncul jika > 5 ucapan) -->
-                <div class="pagination" id="pagination-controls">
-                    <button type="button" class="btn-page" id="btn-prev">← Sebelumnya</button>
-                    <span class="page-info" id="page-info">Halaman 1 dari 1</span>
-                    <button type="button" class="btn-page" id="btn-next">Selanjutnya →</button>
-                </div>
+          <!-- Statistik Kehadiran -->
+          <div class="stats-grid">
+            <div class="stat-box stat-hadir">
+              <span class="stat-number" id="count-hadir">0</span>
+              <span class="stat-label">Hadir</span>
             </div>
-        `;
+            <div class="stat-box stat-tidak-hadir">
+              <span class="stat-number" id="count-tidak-hadir">0</span>
+              <span class="stat-label">Tidak Hadir</span>
+            </div>
+          </div>
+
+          <!-- Notifikasi Jika Sudah Pernah Mengirim -->
+          <div class="submitted-box" id="submitted-box">
+            <p class="submitted-title">Konfirmasi Kehadiran Terkirim</p>
+            <p class="submitted-desc">
+              Terima kasih, <strong id="submitted-name"></strong> (<strong id="submitted-status"></strong>).
+            </p>
+            <button type="button" class="btn-edit" id="btn-edit-entry">✎ Edit Ucapan</button>
+          </div>
+
+          <!-- Form RSVP Ringkas (Nama & Status Sejajar 1 Baris) -->
+          <form class="rsvp-form" id="rsvp-form">
+            <div class="form-row-2">
+              <input type="text" id="input-nama" class="form-control" placeholder="Nama Lengkap" required maxlength="60">
+              <select id="input-status" class="form-control" required>
+                <option value="" disabled selected>Pilih Kehadiran</option>
+                <option value="hadir">Hadir</option>
+                <option value="tidak_hadir">Tidak Hadir</option>
+              </select>
+            </div>
+            <textarea id="input-ucapan" class="form-control" placeholder="Tuliskan ucapan &amp; doa restu..." required maxlength="350"></textarea>
+            <div class="form-actions">
+              <button type="submit" id="btn-submit" class="btn-submit">Kirim Ucapan</button>
+              <button type="button" id="btn-cancel-edit" class="btn-cancel">Batal</button>
+            </div>
+          </form>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Area Daftar Ucapan + Navigasi Sebelumnya / Selanjutnya -->
+        <div class="comments-section">
+          <div class="comment-list" id="comment-list"></div>
+
+          <div class="pagination" id="pagination-controls">
+            <button type="button" class="btn-page" id="btn-prev">← Sebelumnya</button>
+            <span class="page-info" id="page-info">Hal 1 dari 1</span>
+            <button type="button" class="btn-page" id="btn-next">Selanjutnya →</button>
+          </div>
+        </div>
+      </div>
+    `;
 
     // Event Listeners
     this.shadowRoot
