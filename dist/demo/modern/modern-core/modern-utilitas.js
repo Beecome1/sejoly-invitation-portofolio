@@ -6,7 +6,9 @@ export function ambilNamaTamu() {
   const namaBersih = tamu.trim();
 
   // 1. Tampilkan di teks sampul (cover)
-  const elTamu = document.getElementById("nama-tamu");
+  const elTamu =
+    document.getElementById("guest-name") ||
+    document.getElementById("nama-tamu");
   if (elTamu) elTamu.textContent = namaBersih;
 
   // 2. Otomatis isi kolom input nama pada Form RSVP (mendukung berbagai variasi ID/name)
@@ -47,7 +49,7 @@ export function getFormattedGuestName(defaultText = "") {
 
 export function initGuestSync(options = {}) {
   const {
-    guestSelector = "#nama-tamu, .nama-tamu, [data-guest-name]",
+    guestSelector = "#guest-name, #nama-tamu, .nama-tamu, [data-guest-name]",
     rsvpSelector = "sejoly-rsvp",
     fallbackDisplay = "Tamu Undangan",
   } = options;
@@ -301,10 +303,36 @@ export function initBukaUndangan(onSampulTerbuka) {
   });
 }
 
+async function salinTeksKeClipboard(teks) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(teks);
+    return;
+  }
+
+  // Fallback aman untuk WebView WhatsApp / Instagram atau pengujian IP lokal HTTP
+  const textarea = document.createElement("textarea");
+  textarea.value = teks;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  textarea.style.pointerEvents = "none";
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  textarea.setSelectionRange(0, teks.length);
+
+  const berhasil = document.execCommand("copy");
+  document.body.removeChild(textarea);
+
+  if (!berhasil) {
+    throw new Error("Perintah salin ditolak browser");
+  }
+}
+
 export function initAmplopDigital() {
   const btnToggle = document.getElementById("btn-toggle-amplop");
   const wadahAmplop = document.getElementById("wadah-amplop");
-  const tombolCopy = document.querySelectorAll(".btn-copy");
+  const timerTombol = new WeakMap();
 
   if (btnToggle && wadahAmplop) {
     btnToggle.addEventListener("click", () => {
@@ -312,26 +340,45 @@ export function initAmplopDigital() {
     });
   }
 
-  tombolCopy.forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const targetId = btn.getAttribute("data-copy-target");
-      const teksNorek = document.getElementById(targetId)?.textContent.trim();
-      if (!teksNorek) return;
+  // Event delegation agar mendukung [data-copy-text], [data-bind-copy], dan .btn-copy
+  document.addEventListener("click", async (event) => {
+    const btn = event.target.closest(
+      "[data-copy-text], [data-bind-copy], .btn-copy",
+    );
+    if (!btn) return;
 
-      try {
-        await navigator.clipboard.writeText(teksNorek);
-        const teksAsli = btn.textContent;
-        btn.textContent = "✓ Berhasil Disalin";
-        btn.classList.replace("bg-gold", "bg-emerald-700");
+    const targetId = btn.getAttribute("data-copy-target");
+    const teksSalin = (
+      btn.getAttribute("data-copy-text") ||
+      (targetId ? document.getElementById(targetId)?.textContent : "") ||
+      ""
+    ).trim();
 
-        setTimeout(() => {
-          btn.textContent = teksAsli;
-          btn.classList.replace("bg-emerald-700", "bg-gold");
-        }, 2000);
-      } catch {
-        alert("Gagal menyalin nomor rekening: " + teksNorek);
+    if (!teksSalin) return;
+
+    try {
+      await salinTeksKeClipboard(teksSalin);
+
+      if (!btn.dataset.originalText) {
+        btn.dataset.originalText = btn.textContent.trim();
       }
-    });
+
+      btn.textContent = "✓ Berhasil Disalin";
+      btn.classList.add("ring-2", "ring-champagne");
+
+      const timerLama = timerTombol.get(btn);
+      if (timerLama) clearTimeout(timerLama);
+
+      const timerBaru = setTimeout(() => {
+        btn.textContent = btn.dataset.originalText;
+        btn.classList.remove("ring-2", "ring-champagne");
+        timerTombol.delete(btn);
+      }, 2000);
+
+      timerTombol.set(btn, timerBaru);
+    } catch {
+      alert("Gagal menyalin otomatis. Silakan salin manual: " + teksSalin);
+    }
   });
 }
 

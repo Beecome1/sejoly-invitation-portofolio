@@ -1506,7 +1506,7 @@
         class="hidden relative h-full w-full flex-col bg-white/80 backdrop-blur-sm border border-sage-200/80 rounded-3xl shadow-sm overflow-hidden"
       >
         <div
-          class="relative z-10 h-full w-full flex flex-col items-center justify-between px-3.5 py-3 sm:px-8 sm:py-7 overflow-hidden"
+          class="relative z-10 h-full min-h-0 w-full flex flex-col items-center justify-between px-3.5 py-3 sm:px-8 sm:py-7 overflow-hidden"
         >
           <!-- Header & Kalimat Pengantar Utuh -->
           <header class="w-full max-w-md text-center shrink-0">
@@ -1538,18 +1538,19 @@
 
           <!-- Daftar Rekening & Kado Fisik -->
           <div
-            class="w-full max-w-md flex flex-col gap-2 sm:gap-3 my-auto shrink-0"
+            class="w-full max-w-md flex flex-col gap-1.5 sm:gap-3 my-auto min-h-0 shrink-0"
           >
             <!-- Kartu 1: Bank BCA -->
             <div
               data-anim="zoom-in"
               data-anim-delay="7"
-              class="gift-card rounded-2xl bg-sage-900 text-sage-50 px-3.5 py-2.5 sm:p-4 shadow-xs"
+              class="gift-card rounded-2xl bg-sage-900 text-sage-50 px-3.5 py-2 sm:p-4 shadow-xs"
             >
               <div
                 class="flex items-center justify-between text-[9.5px] sm:text-xs"
               >
                 <span
+                  id="bank-1-nama"
                   data-anim="blur-right"
                   data-anim-delay="12"
                   data-bind="hadiah.rekening.0.bank"
@@ -1565,6 +1566,7 @@
               </div>
               <div class="mt-1 flex items-baseline justify-between gap-2">
                 <p
+                  id="bank-1-norek"
                   data-anim="blur-right"
                   data-anim-delay="12"
                   data-bind="hadiah.rekening.0.norek"
@@ -1573,6 +1575,7 @@
                   7123456789
                 </p>
                 <p
+                  id="bank-1-an"
                   data-anim="blur-right"
                   data-anim-delay="12"
                   data-bind="hadiah.rekening.0.atasNama"
@@ -1582,12 +1585,13 @@
                 </p>
               </div>
               <button
+                id="bank-1-copy"
                 data-anim="blur-up"
                 data-anim-delay="12"
                 data-bind-copy="hadiah.rekening.0.norek"
-                type="button"
                 data-copy-text="7123456789"
-                class="mt-2 w-full rounded-xl bg-white/15 hover:bg-white/25 active:scale-[0.99] py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-medium text-white transition cursor-pointer"
+                type="button"
+                class="btn-copy mt-1.5 sm:mt-2 w-full rounded-xl bg-white/15 hover:bg-white/25 active:scale-[0.99] py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-medium text-white transition cursor-pointer"
               >
                 Salin Nomor Rekening
               </button>
@@ -1597,16 +1601,17 @@
             <div
               data-anim="zoom-in"
               data-anim-delay="7"
-              class="gift-card rounded-2xl bg-sage-800 text-sage-50 px-3.5 py-2.5 sm:p-4 shadow-xs"
+              class="gift-card rounded-2xl bg-sage-800 text-sage-50 px-3.5 py-2 sm:p-4 shadow-xs"
             >
               <div
                 class="flex items-center justify-between text-[9.5px] sm:text-xs"
               >
                 <span
+                  id="bank-2-nama"
                   data-anim="blur-right"
                   data-anim-delay="12"
                   data-bind="hadiah.rekening.1.bank"
-                  class="font-bold tracking-wider uppercase text-champagne"
+                  class="block font-bold tracking-wider uppercase text-champagne"
                   >Bank Mandiri</span
                 >
                 <span
@@ -1618,6 +1623,7 @@
               </div>
               <div class="mt-1 flex items-baseline justify-between gap-2">
                 <p
+                  id="bank-2-norek"
                   data-anim="blur-right"
                   data-anim-delay="12"
                   data-bind="hadiah.rekening.1.norek"
@@ -1626,6 +1632,7 @@
                   8890123456
                 </p>
                 <p
+                  id="bank-2-an"
                   data-anim="blur-left"
                   data-anim-delay="12"
                   data-bind="hadiah.rekening.1.atasNama"
@@ -1635,12 +1642,13 @@
                 </p>
               </div>
               <button
+                id="bank-2-copy"
                 data-anim="blur-up"
                 data-anim-delay="12"
                 data-bind-copy="hadiah.rekening.1.norek"
-                type="button"
                 data-copy-text="8890123456"
-                class="mt-2 w-full rounded-xl bg-white/15 hover:bg-white/25 active:scale-[0.99] py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-medium text-white transition cursor-pointer"
+                type="button"
+                class="btn-copy mt-1.5 sm:mt-2 w-full rounded-xl bg-white/15 hover:bg-white/25 active:scale-[0.99] py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-medium text-white transition cursor-pointer"
               >
                 Salin Nomor Rekening
               </button>
@@ -1650,7 +1658,7 @@
             <div
               data-anim="zoom-in"
               data-anim-delay="7"
-              class="gift-card rounded-2xl bg-sage-50/90 border border-sage-200/80 px-3.5 py-2.5 sm:p-4 text-left"
+              class="gift-card rounded-2xl bg-sage-50/90 border border-sage-200/80 px-3.5 py-2 sm:p-4 text-left"
             >
               <span
                 data-anim="blur-right"
@@ -1662,12 +1670,15 @@
               <p
                 data-anim="blur-down"
                 data-anim-delay="12"
-                data-bind="hadiah.kadoFisik.penerima"
                 class="mt-1 text-[10.5px] sm:text-xs font-semibold text-sage-900 leading-snug"
               >
-                Penerima: Nadia &amp; Farhan (0812-3456-7890)
+                Penerima:
+                <span id="kado-penerima" data-bind="hadiah.kadoFisik.penerima"
+                  >Nadia &amp; Farhan (0812-3456-7890)</span
+                >
               </p>
               <p
+                id="kado-alamat"
                 data-anim="blur-left"
                 data-anim-delay="12"
                 data-bind="hadiah.kadoFisik.alamat"
@@ -1677,12 +1688,13 @@
                 DKI Jakarta 11410
               </p>
               <button
+                id="kado-copy"
                 data-anim="blur-up"
                 data-anim-delay="12"
                 data-bind-copy="hadiah.kadoFisik.alamat"
-                type="button"
                 data-copy-text="Jl. K.S. Tubun No.7, Slipi, Kec. Palmerah, Kota Jakarta Barat, DKI Jakarta 11410"
-                class="mt-2 w-full rounded-xl bg-sage-700 hover:bg-sage-800 active:scale-[0.99] py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-medium text-white transition cursor-pointer"
+                type="button"
+                class="btn-copy mt-1.5 sm:mt-2 w-full rounded-xl bg-sage-700 hover:bg-sage-800 active:scale-[0.99] py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-medium text-white transition cursor-pointer"
               >
                 Salin Alamat Pengiriman
               </button>
