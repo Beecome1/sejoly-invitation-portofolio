@@ -1530,8 +1530,23 @@
   .object-cover {
     object-fit: cover;
   }
+  .object-\[10\%_75\%\] {
+    object-position: 10% 75%;
+  }
+  .object-\[30\%_50\%\] {
+    object-position: 30% 50%;
+  }
+  .object-\[30\%_55\%\] {
+    object-position: 30% 55%;
+  }
   .object-\[35\%_20\%\] {
     object-position: 35% 20%;
+  }
+  .object-\[40\%_55\%\] {
+    object-position: 40% 55%;
+  }
+  .object-\[50\%_25\%\] {
+    object-position: 50% 25%;
   }
   .object-center {
     object-position: center;
@@ -3051,10 +3066,10 @@ html {
     font-size: 0.75rem !important;
   }
   #section-home blockquote, #section-home .z-10 > :last-child {
-    width: 94% !important;
+    width: 88% !important;
     padding: 0.6rem 0.85rem !important;
     margin-top: 0.25rem !important;
-    margin-bottom: 0 !important;
+    margin-bottom: 2.5rem !important;
   }
   #section-home blockquote p, #section-home .z-10 > :last-child p {
     font-size: 0.72rem !important;
@@ -3142,6 +3157,16 @@ html {
     padding-top: 0.5rem !important;
     padding-bottom: 0.5rem !important;
     font-size: 0.75rem !important;
+  }
+}
+@media (max-width: 639px) and (min-width: 385px) and (min-height: 780px) {
+  #section-home header {
+    padding-top: 0.5rem !important;
+  }
+  #section-home blockquote, #section-home .z-10 > :last-child {
+    width: 84% !important;
+    max-width: 22rem !important;
+    margin-bottom: 3.75rem !important;
   }
 }
 @keyframes galleryPopUp {

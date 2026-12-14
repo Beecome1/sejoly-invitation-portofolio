@@ -52,7 +52,7 @@
 }
 
 /* =========================================================
-   0. JARAK BAWAH AMAN SEMUA SECTION DI ATAS NAVIGASI BAWAH
+0. JARAK BAWAH AMAN SEMUA SECTION DI ATAS NAVIGASI BAWAH
    (Tinggi <nav> HP ±67px, Desktop ±73px + safe-area-inset-bottom)
    ========================================================= */
 #tab-viewport,
@@ -75,7 +75,7 @@
 }
 
 /* =========================================================
-   1. KUNCI FOTO PROFIL MEMPELAI AGAR FULL 100% LINGKARAN
+1. KUNCI FOTO PROFIL MEMPELAI AGAR FULL 100% LINGKARAN
    ========================================================= */
 #section-home div:has(> #foto-wanita),
 #section-home div:has(> #foto-pria) {
@@ -120,7 +120,7 @@
 }
 
 /* =========================================================
-   2. KUNCI SCROLL & PROPORSI HP LAYAR PENDEK (OPPO RENO 4/5)
+2. KUNCI SCROLL & PROPORSI HP LAYAR PENDEK (OPPO RENO 4/5)
    ========================================================= */
 @media (max-width: 639px) {
   /* Matikan scroll internal di seluruh tab & jaga posisi judul atas */
@@ -268,7 +268,7 @@
 }
 
 /* =========================================================
-   3. SKALA PROPORSIONAL UNTUK HP LAYAR TINGGI (IQOO NEO 10, DLL)
+3. SKALA PROPORSIONAL UNTUK HP LAYAR TINGGI (IQOO NEO 10, DLL)
    ========================================================= */
 @media (max-width: 639px) and (min-height: 680px) {
   /* Ruang dalam kartu utama lebih lega */
@@ -323,13 +323,13 @@
     font-size: 0.75rem !important;
   }
 
-  /* Kotak Ayat Al-Qur'an: rapi di dasar kartu tanpa dorongan margin bawah */
+  /* Kotak Ayat Al-Qur'an: dinaikkan agar ornamen daun bergerak di sudut bawah terlihat utuh */
   #section-home blockquote,
   #section-home .z-10 > :last-child {
-    width: 94% !important;
+    width: 88% !important;
     padding: 0.6rem 0.85rem !important;
     margin-top: 0.25rem !important;
-    margin-bottom: 0 !important;
+    margin-bottom: 2.5rem !important;
   }
 
   #section-home blockquote p,
@@ -452,6 +452,22 @@
     padding-top: 0.5rem !important;
     padding-bottom: 0.5rem !important;
     font-size: 0.75rem !important;
+  }
+}
+
+/* =========================================================
+4. KHUSUS HP LAYAR PANJANG & LEBAR (IQOO NEO 10, IPHONE PRO MAX, DLL)
+   ========================================================= */
+@media (max-width: 639px) and (min-width: 385px) and (min-height: 780px) {
+  #section-home header {
+    padding-top: 0.5rem !important;
+  }
+
+  #section-home blockquote,
+  #section-home .z-10 > :last-child {
+    width: 84% !important;
+    max-width: 22rem !important;
+    margin-bottom: 3.75rem !important;
   }
 }
 
