@@ -13,8 +13,8 @@
     "build:moonlight": "npx @tailwindcss/cli -i ./dist/demo/basic/moonlight/input.css -o ./dist/demo/basic/moonlight/output.css --minify",
     "watch:sage": "npx @tailwindcss/cli -i ./dist/demo/modern/sage/input.css -o ./dist/demo/modern/sage/output.css --watch",
     "build:sage": "npx @tailwindcss/cli -i ./dist/demo/modern/sage/input.css -o ./dist/demo/modern/sage/output.css --minify",
-    "watch:deep-maroon": "npx @tailwindcss/cli -i ./dist/demo/modern/deep-maroon/input.css -o ./dist/demo/modern/deep-maroon/output.css --watch",
-    "build:deep-maroon": "npx @tailwindcss/cli -i ./dist/demo/modern/deep-maroon/input.css -o ./dist/demo/modern/deep-maroon/output.css --minify"
+    "watch:velvet-maroon": "npx @tailwindcss/cli -i ./dist/demo/modern/velvet-maroon/input.css -o ./dist/demo/modern/velvet-maroon/output.css --watch",
+    "build:velvet-maroon": "npx @tailwindcss/cli -i ./dist/demo/modern/velvet-maroon/input.css -o ./dist/demo/modern/velvet-maroon/output.css --minify"
   },
   "keywords": [],
   "author": "",
