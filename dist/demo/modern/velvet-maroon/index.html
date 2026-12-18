@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth overscroll-y-none">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -18,7 +18,7 @@
   </head>
   <body
     data-layout="scroll"
-    class="min-h-screen w-full overflow-x-hidden bg-maroon-950 text-maroon-950 font-sans antialiased selection:bg-maroon-300 selection:text-maroon-950"
+    class="min-h-screen w-full overflow-x-clip overscroll-y-none bg-maroon-950 text-maroon-950 font-sans antialiased selection:bg-maroon-300 selection:text-maroon-950"
   >
     <!-- =========================================================
        SAMPUL BUKA UNDANGAN (FLORAL BOTANI LEBAT + DAUN JATUH)
@@ -1391,7 +1391,14 @@
     <div
       id="page-background"
       aria-hidden="true"
-      class="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none"
+      class="fixed top-0 left-0 right-0 z-0 overflow-hidden pointer-events-none select-none bg-maroon-950"
+      style="
+        height: 100vh;
+        height: 100lvh;
+        transform: translate3d(0, 0, 0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+      "
     >
       <img
         id="bg-mempelai-img"
@@ -1416,7 +1423,7 @@
       class="relative z-10 w-full px-3 sm:px-6 py-3 sm:py-4 flex flex-col items-center gap-20 sm:gap-24 overflow-x-clip"
     >
       <!-- =======================================================
-           1. HERO CARD (AYAT + TANGGAL + COUNTDOWN)
+1. HERO CARD (AYAT + TANGGAL + COUNTDOWN)
            ======================================================= -->
       <section
         id="section-home"
@@ -1780,7 +1787,7 @@
       </section>
 
       <!-- =======================================================
-           2. RANGKAIAN ACARA (TRANSPARENT FULL-PAGE VELVET GLASS)
+2. RANGKAIAN ACARA (TRANSPARENT FULL-PAGE VELVET GLASS)
            ======================================================= -->
       <section
         id="section-event"
@@ -1967,7 +1974,7 @@
       </section>
 
       <!-- =======================================================
-           3. PREWEDDING TEASER & LIVE STREAMING (TRANSPARENT CARD)
+3. PREWEDDING TEASER & LIVE STREAMING (TRANSPARENT CARD)
            ======================================================= -->
       <section
         id="section-media"
@@ -2075,7 +2082,7 @@
       </section>
 
       <!-- =======================================================
-           4. GALERI FOTO (TRANSPARENT FULL-PAGE — 12 FOTO)
+4. GALERI FOTO (TRANSPARENT FULL-PAGE — 12 FOTO)
            ======================================================= -->
       <section
         id="section-gallery"
@@ -2252,7 +2259,7 @@
       </section>
 
       <!-- =======================================================
-           5. RSVP & UCAPAN DOA (TRANSPARENT FULL-PAGE CARD)
+5. RSVP & UCAPAN DOA (TRANSPARENT FULL-PAGE CARD)
            ======================================================= -->
       <section
         id="section-rsvp"
@@ -2294,7 +2301,7 @@
       </section>
 
       <!-- =======================================================
-           6. WEDDING GIFT & PENUTUP (TRANSPARENT FULL-PAGE CARD)
+6. WEDDING GIFT & PENUTUP (TRANSPARENT FULL-PAGE CARD)
            ======================================================= -->
       <section
         id="section-gift"

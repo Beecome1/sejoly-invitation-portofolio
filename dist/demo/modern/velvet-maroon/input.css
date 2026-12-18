@@ -117,18 +117,24 @@
 }
 
 /* =========================================================
-   BASE LAYOUT & SKALA KOMPAK (1 SHAPE KARTU UTUH 1 LAYAR)
+   BASE LAYOUT & PENGAMAN SCROLL
    ========================================================= */
 @layer base {
   html {
     font-size: clamp(13px, 1.25svh + 0.25vw, 14.5px);
     scroll-behavior: smooth;
-    scroll-snap-type: y proximity;
+    /* Opsional: aktifkan kembali jika ingin efek snap per kartu */
+    /* scroll-snap-type: y proximity; */
+  }
+
+  main {
+    overflow-x: clip;
   }
 
   main > section {
-    scroll-snap-align: start;
     scroll-margin-top: 0.75rem; /* selaras dengan py-3 di <main> */
+    /* Opsional: pasangan scroll-snap-type di atas */
+    /* scroll-snap-align: start; */
   }
 
   @media (min-width: 640px) {
@@ -252,6 +258,7 @@
 
   #section-sampul.pointer-events-none .falling-leaf {
     animation-play-state: paused;
+    will-change: auto;
   }
 
   .falling-leaf {
@@ -441,6 +448,7 @@
   }
 
   .rsvp-card-scroll {
+    overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: rgba(122, 35, 55, 0.38) transparent;
   }
@@ -464,8 +472,49 @@
 }
 
 /* =========================================================
-   OVERRIDE KHUSUS (DI LUAR @layer AGAR MENGALAHKAN UTILITY)
+   OVERRIDE KHUSUS (DI LUAR @layer AGAR MENGALAHKAN UTILITY
+   DAN ATURAN UNLAYERED DARI modern-base.css)
    ========================================================= */
+/* Kunci root warna, cegah rubber-band, & gunakan clip agar fixed tidak rusak */
+html,
+body {
+  background-color: var(--color-maroon-950, #2e0912);
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+
+/* Kunci background ke tinggi maksimum layar HP (stabil saat address bar berubah) */
+#page-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--color-maroon-950, #2e0912);
+  contain: layout paint style;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+#page-background > img,
+#bg-mempelai-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none !important;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
 /* Kunci proporsi foto profil mempelai bila section mempelai dipakai */
 #foto-wanita,
 #foto-pria {
