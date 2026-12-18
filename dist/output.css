@@ -692,6 +692,9 @@
   .h-110 {
     height: calc(var(--spacing) * 110);
   }
+  .h-\[100lvh\] {
+    height: 100lvh;
+  }
   .h-\[calc\(100svh-1\.5rem\)\] {
     height: calc(100svh - 1.5rem);
   }

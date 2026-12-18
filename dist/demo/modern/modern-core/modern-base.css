@@ -6,7 +6,7 @@
   body {
     max-width: 100%;
     overflow-x: clip;
-    overscroll-behavior: none;
+    overscroll-behavior-y: auto;
   }
 
   /* Kunci skala dasar rem default agar pengaturan font besar di HP tidak merusak proporsi kartu */

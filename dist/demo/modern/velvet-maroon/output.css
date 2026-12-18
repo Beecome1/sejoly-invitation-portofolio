@@ -657,6 +657,9 @@
   .h-110 {
     height: calc(var(--spacing) * 110);
   }
+  .h-\[100lvh\] {
+    height: 100lvh;
+  }
   .h-auto {
     height: auto;
   }
@@ -1036,9 +1039,6 @@
   }
   .overscroll-none {
     overscroll-behavior: none;
-  }
-  .overscroll-y-none {
-    overscroll-behavior-y: none;
   }
   .scroll-smooth {
     scroll-behavior: smooth;
@@ -2871,7 +2871,7 @@
   html, body {
     max-width: 100%;
     overflow-x: clip;
-    overscroll-behavior: none;
+    overscroll-behavior-y: auto;
   }
   html {
     font-size: 16px;
@@ -3451,11 +3451,16 @@
 html, body {
   background-color: var(--color-maroon-950, #2e0912);
   overflow-x: clip;
-  overscroll-behavior-y: none;
+  overscroll-behavior-y: auto;
 }
 #page-background {
   position: fixed;
-  inset: 0;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 100vh;
+  height: 100lvh;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth overscroll-y-none">
+<html lang="id" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -14,11 +14,11 @@
       href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400..700;1,400..600&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./output.css?v=3" />
+    <link rel="stylesheet" href="./output.css?v=4" />
   </head>
   <body
     data-layout="scroll"
-    class="min-h-screen w-full overflow-x-clip overscroll-y-none bg-maroon-950 text-maroon-950 font-sans antialiased selection:bg-maroon-300 selection:text-maroon-950"
+    class="min-h-screen w-full overflow-x-clip bg-maroon-950 text-maroon-950 font-sans antialiased selection:bg-maroon-300 selection:text-maroon-950"
   >
     <!-- =========================================================
        SAMPUL BUKA UNDANGAN (FLORAL BOTANI LEBAT + DAUN JATUH)
@@ -1386,12 +1386,12 @@
     </section>
 
     <!-- =========================================================
-       BACKGROUND FOTO MEMPELAI FULL-PAGE (dikunci lewat input.css)
+       BACKGROUND FOTO MEMPELAI FULL-PAGE (dikunci ke bottom di input.css)
        ========================================================= -->
     <div
       id="page-background"
       aria-hidden="true"
-      class="fixed top-0 left-0 right-0 z-0 overflow-hidden pointer-events-none select-none bg-maroon-950"
+      class="fixed bottom-0 left-0 right-0 h-[100lvh] z-0 overflow-hidden pointer-events-none select-none bg-maroon-950"
     >
       <img
         id="bg-mempelai-img"
@@ -1416,7 +1416,7 @@
       class="relative z-10 w-full px-3 sm:px-6 py-3 sm:py-4 flex flex-col items-center gap-20 sm:gap-24 overflow-x-clip"
     >
       <!-- =======================================================
-      1. HERO CARD (AYAT + TANGGAL + COUNTDOWN)
+1. HERO CARD (AYAT + TANGGAL + COUNTDOWN)
            ======================================================= -->
       <section
         id="section-home"
@@ -1780,7 +1780,7 @@
       </section>
 
       <!-- =======================================================
-      2. RANGKAIAN ACARA (TRANSPARENT FULL-PAGE VELVET GLASS)
+2. RANGKAIAN ACARA (TRANSPARENT FULL-PAGE VELVET GLASS)
            ======================================================= -->
       <section
         id="section-event"
@@ -1967,7 +1967,7 @@
       </section>
 
       <!-- =======================================================
-      3. PREWEDDING TEASER & LIVE STREAMING (TRANSPARENT CARD)
+3. PREWEDDING TEASER & LIVE STREAMING (TRANSPARENT CARD)
            ======================================================= -->
       <section
         id="section-media"
@@ -2076,7 +2076,7 @@
       </section>
 
       <!-- =======================================================
-      4. GALERI FOTO (TRANSPARENT FULL-PAGE — 12 FOTO)
+4. GALERI FOTO (TRANSPARENT FULL-PAGE — 12 FOTO)
            ======================================================= -->
       <section
         id="section-gallery"
@@ -2253,7 +2253,7 @@
       </section>
 
       <!-- =======================================================
-      5. RSVP & UCAPAN DOA (TANPA NESTED SCROLL TRAP)
+5. RSVP & UCAPAN DOA (TANPA NESTED SCROLL TRAP)
            ======================================================= -->
       <section
         id="section-rsvp"
@@ -2293,7 +2293,7 @@
       </section>
 
       <!-- =======================================================
-      6. WEDDING GIFT & PENUTUP (TRANSPARENT FULL-PAGE CARD)
+6. WEDDING GIFT & PENUTUP (TRANSPARENT FULL-PAGE CARD)
            ======================================================= -->
       <section
         id="section-gift"
@@ -2521,7 +2521,7 @@
     ></sejoly-audio>
 
     <script type="module" src="./data-undangan.js"></script>
-    <script type="module" src="../modern-core/modern-utilitas.js"></script>
+    <script type="module" src="../modern-core/modern-utilitas.js?v=2"></script>
     <script type="module" src="../modern-core/modern-countdown.js"></script>
     <script type="module" src="../modern-core/modern-audio.js"></script>
     <script type="module" src="../modern-core/modern-rsvp.js?v=2"></script>
