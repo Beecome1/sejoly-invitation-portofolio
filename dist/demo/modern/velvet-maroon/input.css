@@ -128,6 +128,7 @@
   }
 
   main {
+    position: relative;
     overflow-x: clip;
   }
 
@@ -256,7 +257,9 @@
     opacity: 0;
   }
 
-  #section-sampul.pointer-events-none .falling-leaf {
+  #section-sampul.pointer-events-none .falling-leaf,
+  #section-sampul.pointer-events-none .sampul-floral-corner,
+  #section-sampul.pointer-events-none .animate-floral-breathe {
     animation-play-state: paused;
     will-change: auto;
   }
@@ -442,13 +445,17 @@
     border-radius: 1.75rem 4rem 1.75rem 4rem;
   }
 
-  /* 5. RSVP Transparan & Scrollbar Tipis */
+  /* 5. RSVP Transparan, Scroll Chaining Normal, & Scrollbar Tipis */
   sejoly-rsvp {
     --rsvp-card: transparent;
+    display: block;
+    touch-action: pan-y;
   }
 
   .rsvp-card-scroll {
-    overscroll-behavior: contain;
+    overscroll-behavior: auto;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: rgba(122, 35, 55, 0.38) transparent;
   }
@@ -475,15 +482,15 @@
    OVERRIDE KHUSUS (DI LUAR @layer AGAR MENGALAHKAN UTILITY
    DAN ATURAN UNLAYERED DARI modern-base.css)
    ========================================================= */
-/* Kunci root warna, cegah rubber-band, & gunakan clip agar fixed tidak rusak */
+/* Kunci root warna, cegah rubber-band vertikal, & gunakan clip agar fixed stabil */
 html,
 body {
   background-color: var(--color-maroon-950, #2e0912);
   overflow-x: clip;
-  overscroll-behavior: none;
+  overscroll-behavior-y: none;
 }
 
-/* Kunci background ke tinggi maksimum layar HP (stabil saat address bar berubah) */
+/* Kunci background ke tinggi maksimum layar HP tanpa contain (cegah bug compositor) */
 #page-background {
   position: fixed;
   top: 0;
@@ -494,12 +501,13 @@ body {
   width: 100%;
   height: 100vh;
   height: 100lvh;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
   pointer-events: none;
   background-color: var(--color-maroon-950, #2e0912);
-  contain: layout paint style;
-  -webkit-transform: translate3d(0, 0, 0);
-  transform: translate3d(0, 0, 0);
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }

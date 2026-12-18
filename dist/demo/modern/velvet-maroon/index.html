@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400..700;1,400..600&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./output.css" />
+    <link rel="stylesheet" href="./output.css?v=3" />
   </head>
   <body
     data-layout="scroll"
@@ -26,7 +26,7 @@
     <section
       id="section-sampul"
       aria-label="Sampul Undangan Pernikahan"
-      class="fixed inset-0 z-60 h-dvh w-screen overflow-hidden select-none"
+      class="fixed inset-0 z-60 overflow-hidden select-none"
     >
       <!-- Tirai Kiri + Rangkaian Floral Botani Lebat -->
       <div
@@ -1386,19 +1386,12 @@
     </section>
 
     <!-- =========================================================
-       BACKGROUND FOTO MEMPELAI FULL-PAGE (dari data-undangan.js)
+       BACKGROUND FOTO MEMPELAI FULL-PAGE (dikunci lewat input.css)
        ========================================================= -->
     <div
       id="page-background"
       aria-hidden="true"
       class="fixed top-0 left-0 right-0 z-0 overflow-hidden pointer-events-none select-none bg-maroon-950"
-      style="
-        height: 100vh;
-        height: 100lvh;
-        transform: translate3d(0, 0, 0);
-        -webkit-backface-visibility: hidden;
-        backface-visibility: hidden;
-      "
     >
       <img
         id="bg-mempelai-img"
@@ -1423,7 +1416,7 @@
       class="relative z-10 w-full px-3 sm:px-6 py-3 sm:py-4 flex flex-col items-center gap-20 sm:gap-24 overflow-x-clip"
     >
       <!-- =======================================================
-1. HERO CARD (AYAT + TANGGAL + COUNTDOWN)
+      1. HERO CARD (AYAT + TANGGAL + COUNTDOWN)
            ======================================================= -->
       <section
         id="section-home"
@@ -1724,7 +1717,7 @@
           <!-- Ayat Al-Quran -->
           <blockquote
             data-anim="fade-up"
-            class="mt-2.5 sm:mt-3 w-full max-w-xl rounded-[1.75rem] sm:rounded-[2.25rem] bg-maroon-950/45 border border-maroon-200/30 backdrop-blur-[2px] px-4 py-3 sm:px-7 sm:py-3.5 text-center"
+            class="mt-2.5 sm:mt-3 w-full max-w-xl rounded-[1.75rem] sm:rounded-[2.25rem] bg-maroon-950/50 border border-maroon-200/30 px-4 py-3 sm:px-7 sm:py-3.5 text-center"
           >
             <p
               data-bind="kutipan.ayat"
@@ -1787,7 +1780,7 @@
       </section>
 
       <!-- =======================================================
-2. RANGKAIAN ACARA (TRANSPARENT FULL-PAGE VELVET GLASS)
+      2. RANGKAIAN ACARA (TRANSPARENT FULL-PAGE VELVET GLASS)
            ======================================================= -->
       <section
         id="section-event"
@@ -1864,8 +1857,8 @@
           <!-- Dua Kubah Jadwal Acara (Tetap Berdampingan di HP & Desktop) -->
           <div class="w-full grid grid-cols-2 gap-2.5 sm:gap-5">
             <article
-              data-anim="blur-right"
-              class="shape-arch bg-maroon-900/45 border border-maroon-200/35 backdrop-blur-[2px] px-2.5 pt-6 pb-4 sm:px-6 sm:pt-8 sm:pb-6 flex flex-col items-center"
+              data-anim="fade-right"
+              class="shape-arch bg-maroon-900/50 border border-maroon-200/35 px-2.5 pt-6 pb-4 sm:px-6 sm:pt-8 sm:pb-6 flex flex-col items-center"
             >
               <span
                 class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-maroon-800/75 border border-maroon-200/40 flex items-center justify-center text-maroon-100 mb-2"
@@ -1899,8 +1892,8 @@
             </article>
 
             <article
-              data-anim="blur-left"
-              class="shape-arch bg-maroon-900/45 border border-maroon-200/35 backdrop-blur-[2px] px-2.5 pt-6 pb-4 sm:px-6 sm:pt-8 sm:pb-6 flex flex-col items-center"
+              data-anim="fade-left"
+              class="shape-arch bg-maroon-900/50 border border-maroon-200/35 px-2.5 pt-6 pb-4 sm:px-6 sm:pt-8 sm:pb-6 flex flex-col items-center"
             >
               <span
                 class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-maroon-800/75 border border-maroon-200/40 flex items-center justify-center text-maroon-100 mb-2"
@@ -1936,7 +1929,7 @@
 
           <!-- Lokasi & Peta Kapsul -->
           <div
-            data-anim="blur-up"
+            data-anim="fade-up"
             class="w-full max-w-xl flex flex-col items-center gap-2.5 sm:gap-3"
           >
             <address class="not-italic">
@@ -1974,7 +1967,7 @@
       </section>
 
       <!-- =======================================================
-3. PREWEDDING TEASER & LIVE STREAMING (TRANSPARENT CARD)
+      3. PREWEDDING TEASER & LIVE STREAMING (TRANSPARENT CARD)
            ======================================================= -->
       <section
         id="section-media"
@@ -2001,7 +1994,7 @@
           </header>
 
           <!-- Bingkai Video Bentuk Kelopak Daun -->
-          <article data-anim="blur-up" class="w-full max-w-lg">
+          <article data-anim="fade-up" class="w-full max-w-lg">
             <div
               class="shape-petal w-full aspect-video overflow-hidden border-2 border-white/75 bg-maroon-100/50 shadow-sm"
             >
@@ -2010,6 +2003,7 @@
                 data-bind-src="media.videoUrl"
                 width="100%"
                 height="100%"
+                class="w-full h-full border-0"
                 title="Video Prewedding Teaser"
                 loading="lazy"
                 allow="
@@ -2042,7 +2036,7 @@
           <!-- Kapsul Live Streaming -->
           <article
             data-anim="zoom-in"
-            class="w-full max-w-xl rounded-3xl sm:rounded-[3.5rem] bg-maroon-900/65 border border-maroon-200/35 backdrop-blur-[2px] text-maroon-50 px-5 py-4 sm:px-8 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-sm"
+            class="w-full max-w-xl rounded-3xl sm:rounded-[3.5rem] bg-maroon-900/70 border border-maroon-200/35 text-maroon-50 px-5 py-4 sm:px-8 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-sm"
           >
             <div>
               <span
@@ -2082,7 +2076,7 @@
       </section>
 
       <!-- =======================================================
-4. GALERI FOTO (TRANSPARENT FULL-PAGE — 12 FOTO)
+      4. GALERI FOTO (TRANSPARENT FULL-PAGE — 12 FOTO)
            ======================================================= -->
       <section
         id="section-gallery"
@@ -2259,16 +2253,14 @@
       </section>
 
       <!-- =======================================================
-5. RSVP & UCAPAN DOA (TRANSPARENT FULL-PAGE CARD)
+      5. RSVP & UCAPAN DOA (TANPA NESTED SCROLL TRAP)
            ======================================================= -->
       <section
         id="section-rsvp"
         aria-labelledby="heading-rsvp"
-        class="relative w-full max-w-3xl h-[calc(100svh-1.5rem)] sm:h-[calc(100svh-2rem)] rounded-[2rem] sm:rounded-[2.75rem] border border-white/55 bg-maroon-50/45 backdrop-blur-[3px] px-4 py-5 sm:px-8 sm:py-6 flex flex-col overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.34)]"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-[2rem] sm:rounded-[2.75rem] border border-white/55 bg-maroon-50/45 backdrop-blur-[3px] px-4 py-6 sm:px-8 sm:py-8 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.34)]"
       >
-        <div
-          class="w-full flex-1 min-h-0 flex flex-col items-center justify-center"
-        >
+        <div class="w-full flex flex-col items-center justify-center">
           <header class="text-center mb-3 sm:mb-4 shrink-0">
             <span
               data-anim="blur-down"
@@ -2286,8 +2278,8 @@
           </header>
 
           <div
-            data-anim="blur-up"
-            class="rsvp-card-scroll w-full max-w-xl min-h-0 overflow-y-auto rounded-3xl bg-white/50 border border-white/60 backdrop-blur-[2px] px-4 py-5 sm:px-7 sm:py-6 shadow-xs"
+            data-anim="fade-up"
+            class="rsvp-card-scroll w-full max-w-xl rounded-3xl bg-white/55 border border-white/60 px-4 py-5 sm:px-7 sm:py-6 shadow-xs"
           >
             <sejoly-rsvp
               demo="true"
@@ -2301,12 +2293,12 @@
       </section>
 
       <!-- =======================================================
-6. WEDDING GIFT & PENUTUP (TRANSPARENT FULL-PAGE CARD)
+      6. WEDDING GIFT & PENUTUP (TRANSPARENT FULL-PAGE CARD)
            ======================================================= -->
       <section
         id="section-gift"
         aria-labelledby="heading-gift"
-        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-[2rem] sm:rounded-[2.75rem] border border-maroon-200/35 bg-maroon-950/40 backdrop-blur-[3px] text-maroon-50 px-4 pt-5 pb-14 sm:px-8 sm:py-6 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.42)]"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-[2rem] sm:rounded-[2.75rem] border border-maroon-200/35 bg-maroon-950/40 backdrop-blur-[3px] text-maroon-50 px-4 pt-5 pb-16 sm:px-8 sm:py-8 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.42)]"
       >
         <!-- Dedaunan Bergoyang Bawah -->
         <div
@@ -2378,8 +2370,8 @@
           <div class="w-full flex flex-col gap-2.5 sm:gap-3">
             <!-- Rekening 1 -->
             <article
-              data-anim="blur-up"
-              class="rounded-2xl sm:rounded-full bg-maroon-900/45 border border-maroon-200/35 backdrop-blur-[2px] px-4 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between gap-2.5 text-left"
+              data-anim="fade-up"
+              class="rounded-2xl sm:rounded-full bg-maroon-900/50 border border-maroon-200/35 px-4 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between gap-2.5 text-left"
             >
               <div class="min-w-0">
                 <span
@@ -2412,8 +2404,8 @@
 
             <!-- Rekening 2 -->
             <article
-              data-anim="blur-up"
-              class="rounded-2xl sm:rounded-full bg-maroon-900/45 border border-maroon-200/35 backdrop-blur-[2px] px-4 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between gap-2.5 text-left"
+              data-anim="fade-up"
+              class="rounded-2xl sm:rounded-full bg-maroon-900/50 border border-maroon-200/35 px-4 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between gap-2.5 text-left"
             >
               <div class="min-w-0">
                 <span
@@ -2446,8 +2438,8 @@
 
             <!-- Kado Fisik -->
             <article
-              data-anim="blur-up"
-              class="shape-petal bg-maroon-900/45 border border-maroon-200/30 backdrop-blur-[2px] px-5 py-3.5 sm:px-7 sm:py-4 text-center mt-0.5"
+              data-anim="fade-up"
+              class="shape-petal bg-maroon-900/50 border border-maroon-200/30 px-5 py-3.5 sm:px-7 sm:py-4 text-center mt-0.5"
             >
               <span
                 class="inline-block rounded-full bg-maroon-950/55 border border-maroon-200/25 px-3 py-0.5 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-widest text-maroon-100"
@@ -2499,12 +2491,12 @@
       </section>
     </main>
 
-    <!-- Tombol Kontrol Audio Melayang (Tanpa Bilah Navigasi) -->
+    <!-- Tombol Kontrol Audio Melayang (Aman terhadap Home Indicator iPhone) -->
     <button
       type="button"
       id="btn-audio"
       aria-label="Putar atau Jeda Musik Latar"
-      class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-maroon-900/75 hover:bg-maroon-800/90 text-maroon-100 border border-maroon-200/45 shadow-lg backdrop-blur-md flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+      class="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-50 w-12 h-12 rounded-full bg-maroon-900/75 hover:bg-maroon-800/90 text-maroon-100 border border-maroon-200/45 shadow-lg backdrop-blur-md flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer"
     >
       <svg
         class="w-5 h-5"
@@ -2528,22 +2520,10 @@
       data-bind-src="meta.audioUrl"
     ></sejoly-audio>
 
-    <script type="module" src="./data-undangan.js" defer></script>
-    <script
-      type="module"
-      src="../modern-core/modern-utilitas.js"
-      defer
-    ></script>
-    <script
-      type="module"
-      src="../modern-core/modern-countdown.js"
-      defer
-    ></script>
-    <script type="module" src="../modern-core/modern-audio.js" defer></script>
-    <script
-      type="module"
-      src="../modern-core/modern-rsvp.js?v=2"
-      defer
-    ></script>
+    <script type="module" src="./data-undangan.js"></script>
+    <script type="module" src="../modern-core/modern-utilitas.js"></script>
+    <script type="module" src="../modern-core/modern-countdown.js"></script>
+    <script type="module" src="../modern-core/modern-audio.js"></script>
+    <script type="module" src="../modern-core/modern-rsvp.js?v=2"></script>
   </body>
 </html>
