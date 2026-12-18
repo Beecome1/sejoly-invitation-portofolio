@@ -1,6 +1,6 @@
 class SejolyRsvp extends HTMLElement {
   static get observedAttributes() {
-    return ["guest-name", "demo"];
+    return ["guest-name", "demo", "theme"];
   }
 
   constructor() {
@@ -33,6 +33,10 @@ class SejolyRsvp extends HTMLElement {
     this.submittedEntry = this.getSavedSubmission();
   }
 
+  get isVelvetMaroon() {
+    return this.getAttribute("theme") === "velvet-maroon";
+  }
+
   attributeChangedCallback(name, oldValue, newValue) {
     if (oldValue === newValue || !this.shadowRoot) return;
 
@@ -47,6 +51,11 @@ class SejolyRsvp extends HTMLElement {
       if (banner) {
         banner.style.display = this.isDemo ? "block" : "none";
       }
+    }
+
+    if (name === "theme") {
+      this.setupAutoFitPagination();
+      this.updateUI();
     }
   }
 
@@ -63,12 +72,21 @@ class SejolyRsvp extends HTMLElement {
     }
   }
 
-  // Hitung otomatis jumlah komentar yang muat di kontainer agar tidak terjadi scroll
+  // Hitung otomatis jumlah komentar yang muat di kontainer agar tidak terjadi scroll (Khusus Modern Sage)
   setupAutoFitPagination() {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
+
+    // Pada tema Velvet Maroon, gunakan mode scroll tanpa auto-fit paginasi
+    if (this.isVelvetMaroon) return;
+
     const listContainer = this.shadowRoot.getElementById("comment-list");
     if (!listContainer) return;
 
     const recalculateFit = () => {
+      if (this.isVelvetMaroon) return;
       const availableHeight = listContainer.clientHeight;
       if (availableHeight <= 0) return;
 
@@ -415,6 +433,8 @@ class SejolyRsvp extends HTMLElement {
   }
 
   updateUI() {
+    const isMaroonMode = this.isVelvetMaroon;
+
     // 1. Update Statistik Kehadiran
     const totalHadir = this.comments.filter((c) => c.status === "hadir").length;
     const totalTidakHadir = this.comments.filter(
@@ -447,7 +467,7 @@ class SejolyRsvp extends HTMLElement {
       btnCancelEdit.style.display = this.isEditing ? "block" : "none";
     }
 
-    // 3. Logika Paginasi
+    // 3. Logika Paginasi (Khusus Modern Sage) vs Mode Scroll Penuh (Velvet Maroon)
     const totalPages = Math.max(
       1,
       Math.ceil(this.comments.length / this.itemsPerPage),
@@ -457,10 +477,9 @@ class SejolyRsvp extends HTMLElement {
     }
 
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
-    const currentItems = this.comments.slice(
-      startIndex,
-      startIndex + this.itemsPerPage,
-    );
+    const currentItems = isMaroonMode
+      ? this.comments
+      : this.comments.slice(startIndex, startIndex + this.itemsPerPage);
 
     // 4. Render Daftar Ucapan
     const listContainer = this.shadowRoot.getElementById("comment-list");
@@ -493,8 +512,9 @@ class SejolyRsvp extends HTMLElement {
         .join("");
     }
 
-    // 5. Proteksi Anti-Overflow: Jika kartu komentar masih melebihi tinggi kontainer, kurangi 1 kartu & render ulang
+    // 5. Proteksi Anti-Overflow (Hanya dijalankan pada tema Modern Sage)
     if (
+      !isMaroonMode &&
       listContainer.clientHeight > 0 &&
       listContainer.scrollHeight > listContainer.clientHeight + 1 &&
       this.itemsPerPage > 1
@@ -504,11 +524,11 @@ class SejolyRsvp extends HTMLElement {
       return;
     }
 
-    // 6. Tampilkan Navigasi Sebelumnya & Selanjutnya jika komentar melebihi kapasitas kontainer
+    // 6. Tampilkan Navigasi Sebelumnya & Selanjutnya (Hanya pada tema Modern Sage)
     const paginationContainer = this.shadowRoot.getElementById(
       "pagination-controls",
     );
-    if (this.comments.length > this.itemsPerPage) {
+    if (!isMaroonMode && this.comments.length > this.itemsPerPage) {
       paginationContainer.style.display = "flex";
       this.shadowRoot.getElementById("page-info").textContent =
         `Hal ${this.currentPage} dari ${totalPages}`;
@@ -530,6 +550,9 @@ class SejolyRsvp extends HTMLElement {
   render() {
     this.shadowRoot.innerHTML = `
       <style>
+        /* =========================================================
+           1. GAYA BAWAAN MODERN SAGE (TIDAK DIUBAH SEDIKITPUN)
+           ========================================================= */
         :host {
           display: flex;
           flex-direction: column;
@@ -898,6 +921,237 @@ class SejolyRsvp extends HTMLElement {
           font-size: 11px;
           color: #556658;
           font-weight: 500;
+        }
+
+        /* =========================================================
+           2. ADAPTASI KHUSUS TEMA VELVET MAROON (MODE SCROLL & ORGANIK)
+           ========================================================= */
+        :host([theme="velvet-maroon"]) {
+          height: auto;
+          overflow: visible;
+          font-family: "Manrope", system-ui, sans-serif;
+          color: #2e0912;
+        }
+
+        :host([theme="velvet-maroon"]) .rsvp-wrapper,
+        :host([theme="velvet-maroon"]) .comments-section {
+          height: auto;
+          overflow: visible;
+        }
+
+        :host([theme="velvet-maroon"]) .demo-banner {
+          background: #faeaed;
+          border-color: #f3d2d8;
+          color: #96344a;
+        }
+
+        :host([theme="velvet-maroon"]) .stats-grid {
+          gap: 12px;
+          margin-bottom: 14px;
+        }
+
+        :host([theme="velvet-maroon"]) .stat-box {
+          padding: 10px 14px;
+          border-radius: 2rem 0.85rem 2rem 0.85rem;
+        }
+
+        :host([theme="velvet-maroon"]) .stat-hadir {
+          background-color: #faeaed;
+          color: #4d1321;
+          border-color: #e6aeb9;
+        }
+
+        :host([theme="velvet-maroon"]) .stat-tidak-hadir {
+          background-color: #fdf6f7;
+          color: #7a2337;
+          border-color: #f3d2d8;
+        }
+
+        :host([theme="velvet-maroon"]) .stat-number {
+          font-family: "Lora", Georgia, serif;
+          font-size: 20px;
+        }
+
+        :host([theme="velvet-maroon"]) .stat-label {
+          font-size: 12px;
+        }
+
+        :host([theme="velvet-maroon"]) .submitted-box {
+          background: #fdf6f7;
+          border-color: #e6aeb9;
+          border-radius: 2rem 0.85rem 2rem 0.85rem;
+          padding: 14px 18px;
+          margin-bottom: 14px;
+        }
+
+        :host([theme="velvet-maroon"]) .submitted-title {
+          font-family: "Lora", Georgia, serif;
+          font-size: 14px;
+          color: #2e0912;
+        }
+
+        :host([theme="velvet-maroon"]) .submitted-desc {
+          font-size: 12px;
+          color: #631b2c;
+        }
+
+        :host([theme="velvet-maroon"]) .btn-edit {
+          border-radius: 9999px;
+          border-color: #e6aeb9;
+          color: #631b2c;
+          padding: 6px 16px;
+        }
+
+        :host([theme="velvet-maroon"]) .btn-edit:hover {
+          background: #faeaed;
+        }
+
+        :host([theme="velvet-maroon"]) .rsvp-form {
+          gap: 11px;
+          margin-bottom: 14px;
+        }
+
+        :host([theme="velvet-maroon"]) .form-row-2 {
+          gap: 10px;
+        }
+
+        :host([theme="velvet-maroon"]) .form-control {
+          padding: 11px 16px;
+          border-radius: 9999px;
+          border-color: #e6aeb9;
+          background-color: #fdf6f7;
+          color: #2e0912;
+          font-size: 13px;
+        }
+
+        :host([theme="velvet-maroon"]) .form-control::placeholder {
+          color: #96344a;
+          opacity: 0.7;
+        }
+
+        :host([theme="velvet-maroon"]) .form-control:focus {
+          background-color: #ffffff;
+          border-color: #96344a;
+          box-shadow: 0 0 0 3px rgba(150, 52, 74, 0.14);
+        }
+
+        :host([theme="velvet-maroon"]) textarea.form-control {
+          border-radius: 1.75rem 0.85rem 1.75rem 0.85rem;
+          height: 82px;
+          padding: 12px 16px;
+          line-height: 1.5;
+        }
+
+        :host([theme="velvet-maroon"]) .btn-submit {
+          padding: 12px 18px;
+          border-radius: 9999px;
+          background-color: #631b2c;
+          font-size: 13px;
+        }
+
+        :host([theme="velvet-maroon"]) .btn-submit:hover {
+          background-color: #4d1321;
+        }
+
+        :host([theme="velvet-maroon"]) .btn-cancel {
+          padding: 12px 18px;
+          border-radius: 9999px;
+          border-color: #e6aeb9;
+          color: #631b2c;
+          font-size: 13px;
+        }
+
+        :host([theme="velvet-maroon"]) .divider {
+          background: #f3d2d8;
+          margin: 4px 0 14px 0;
+        }
+
+        /* Daftar komentar menjadi mode scroll yang luas di Velvet Maroon */
+        :host([theme="velvet-maroon"]) .comment-list {
+          flex: none;
+          max-height: 26rem;
+          overflow-y: auto;
+          padding-right: 4px;
+          gap: 10px;
+          scrollbar-width: thin;
+          scrollbar-color: #d17d8e #fdf6f7;
+        }
+
+        :host([theme="velvet-maroon"]) .comment-list::-webkit-scrollbar {
+          width: 5px;
+        }
+
+        :host([theme="velvet-maroon"]) .comment-list::-webkit-scrollbar-track {
+          background: #fdf6f7;
+          border-radius: 9999px;
+        }
+
+        :host([theme="velvet-maroon"]) .comment-list::-webkit-scrollbar-thumb {
+          background: #d17d8e;
+          border-radius: 9999px;
+        }
+
+        :host([theme="velvet-maroon"]) .comment-card {
+          background: #fdf6f7;
+          border-color: #f3d2d8;
+          border-radius: 2rem 0.85rem 2rem 0.85rem;
+          padding: 13px 18px;
+        }
+
+        :host([theme="velvet-maroon"]) .comment-card.is-own-card {
+          background: #ffffff;
+          border-color: #96344a;
+        }
+
+        :host([theme="velvet-maroon"]) .comment-name {
+          font-family: "Lora", Georgia, serif;
+          font-size: 13.5px;
+          color: #2e0912;
+        }
+
+        :host([theme="velvet-maroon"]) .own-tag {
+          color: #96344a;
+        }
+
+        :host([theme="velvet-maroon"]) .badge {
+          font-size: 10.5px;
+          padding: 2.5px 10px;
+        }
+
+      :host([theme="velvet-maroon"]) .badge-hadir {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+:host([theme="velvet-maroon"]) .badge-tidak-hadir {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+        :host([theme="velvet-maroon"]) .comment-body {
+          margin: 5px 0 4px 0;
+          font-size: 12.5px;
+          line-height: 1.55;
+          color: #4d1321;
+          display: block;
+          -webkit-line-clamp: unset;
+          overflow: visible;
+        }
+
+        :host([theme="velvet-maroon"]) .comment-time {
+          font-size: 10.5px;
+          color: #96344a;
+        }
+
+        :host([theme="velvet-maroon"]) .empty-state {
+          color: #7a2337;
+          padding: 20px 0;
+        }
+
+        :host([theme="velvet-maroon"]) .pagination {
+          display: none !important;
         }
       </style>
 

@@ -5,13 +5,11 @@ export function ambilNamaTamu() {
 
   const namaBersih = tamu.trim();
 
-  // 1. Tampilkan di teks sampul (cover)
   const elTamu =
     document.getElementById("guest-name") ||
     document.getElementById("nama-tamu");
   if (elTamu) elTamu.textContent = namaBersih;
 
-  // 2. Otomatis isi kolom input nama pada Form RSVP (mendukung berbagai variasi ID/name)
   const inputRsvp =
     document.getElementById("rsvp-nama") ||
     document.getElementById("input-nama") ||
@@ -26,7 +24,6 @@ export function ambilNamaTamu() {
 export function getFormattedGuestName(defaultText = "") {
   try {
     const params = new URLSearchParams(window.location.search);
-    // Mendukung berbagai variasi parameter umum (?to=, ?tamu=, ?kepada=, ?guest=)
     const rawName =
       params.get("to") ||
       params.get("tamu") ||
@@ -35,7 +32,6 @@ export function getFormattedGuestName(defaultText = "") {
 
     if (!rawName) return defaultText;
 
-    // Ubah tanda '+' menjadi spasi, rapikan spasi ganda, dan decode karakter khusus
     const cleanedName = decodeURIComponent(rawName.replace(/\+/g, " "))
       .replace(/\s+/g, " ")
       .trim();
@@ -56,22 +52,18 @@ export function initGuestSync(options = {}) {
 
   const guestName = getFormattedGuestName("");
 
-  // 1. Update tampilan "Kepada Yth" di halaman HTML
   const guestElements = document.querySelectorAll(guestSelector);
   guestElements.forEach((el) => {
     el.textContent = guestName || fallbackDisplay;
   });
 
-  // 2. Sinkronkan ke komponen <sejoly-rsvp> (hanya jika ada nama tamu di URL)
   if (guestName) {
     const rsvpElement = document.querySelector(rsvpSelector);
     if (rsvpElement) {
       rsvpElement.setAttribute("guest-name", guestName);
 
-      // Jika Shadow DOM <sejoly-rsvp> sudah dirender lebih dulu, langsung isi inputnya
       if (rsvpElement.shadowRoot) {
         const inputNama = rsvpElement.shadowRoot.getElementById("input-nama");
-        // Pastikan tidak menimpa jika tamu sedang mengedit ucapan lama
         if (inputNama && !rsvpElement.submittedEntry) {
           inputNama.value = guestName;
         }
@@ -82,6 +74,9 @@ export function initGuestSync(options = {}) {
   return guestName;
 }
 
+/* =========================================================
+   MODE 1: NAVIGASI TAB TERKUNCI (TEMA MODERN SAGE)
+   ========================================================= */
 export function initNavigasiUndangan() {
   const mainViewport = document.querySelector("main");
   const sampul = document.getElementById("section-sampul");
@@ -93,10 +88,9 @@ export function initNavigasiUndangan() {
 
   const DELAY_KONTEN_MS = 1100;
   let timerKonten = null;
-  let tabAktif = null; // Menyimpan nama tab yang sedang terbuka
+  let tabAktif = null;
   let bolehAnimasi = !(sampul && !sampul.classList.contains("hidden"));
 
-  // Pastikan <main> dan elemen di dalam tab terkunci di posisi awal selama sampul tertutup
   const kunciPosisiAwal = () => {
     if (mainViewport && mainViewport.hasAttribute("data-anim")) {
       mainViewport.style.transition = "none";
@@ -125,7 +119,6 @@ export function initNavigasiUndangan() {
 
     const elemenKonten = panel.querySelectorAll("[data-anim]");
 
-    // 1. Reset posisi awal <main> dan elemen di dalam tab tanpa transisi
     if (mainViewport && mainViewport.hasAttribute("data-anim")) {
       mainViewport.style.transition = "none";
       mainViewport.classList.remove("is-visible");
@@ -136,10 +129,8 @@ export function initNavigasiUndangan() {
       el.classList.remove("is-visible");
     });
 
-    // 2. Paksa browser menerapkan posisi awal (reflow)
     void (mainViewport || panel).offsetWidth;
 
-    // 3. Tahap 1: Jalankan zoom-in pada <main> satu kali
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         if (mainViewport && mainViewport.hasAttribute("data-anim")) {
@@ -147,7 +138,6 @@ export function initNavigasiUndangan() {
           mainViewport.classList.add("is-visible");
         }
 
-        // 4. Tahap 2: Munculkan tulisan & elemen di dalam tab secara berurutan
         timerKonten = setTimeout(() => {
           elemenKonten.forEach((el) => {
             el.style.transition = "";
@@ -164,7 +154,6 @@ export function initNavigasiUndangan() {
     );
     if (!targetPanel) return;
 
-    // Abaikan jika user menekan tombol navigasi yang sedang aktif
     if (tabAktif === targetName && !targetPanel.classList.contains("hidden")) {
       return;
     }
@@ -258,6 +247,148 @@ export function initNavigasiUndangan() {
   return { bukaTab };
 }
 
+/* =========================================================
+   MODE 2: SCROLL BEHAVIOUR & REVEAL (TEMA MAROON / SCROLL)
+   ========================================================= */
+export function initScrollBehaviour() {
+  const sampul = document.getElementById("section-sampul");
+  const navButtons = document.querySelectorAll(
+    "[data-scroll-target], [data-tab-target]",
+  );
+  const scrollTriggers = document.querySelectorAll(
+    "[data-scroll-trigger], [data-tab-trigger]",
+  );
+  const animElements = document.querySelectorAll("[data-anim]");
+
+  let revealAktif = !(sampul && !sampul.classList.contains("hidden"));
+
+  if (!revealAktif) {
+    document.documentElement.classList.add("overflow-hidden");
+    document.body.classList.add("overflow-hidden");
+  }
+
+  const tampilkanSemuaDalamLayar = () => {
+    if (!revealAktif) return;
+    const tinggiLayar =
+      window.innerHeight || document.documentElement.clientHeight;
+
+    animElements.forEach((el) => {
+      if (el.classList.contains("is-visible")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= tinggiLayar + 40 && rect.bottom >= -40) {
+        el.classList.add("is-visible");
+      }
+    });
+  };
+
+  window.addEventListener("scroll", tampilkanSemuaDalamLayar, {
+    passive: true,
+  });
+  document.addEventListener("scroll", tampilkanSemuaDalamLayar, {
+    passive: true,
+    capture: true,
+  });
+  window.addEventListener("resize", tampilkanSemuaDalamLayar, {
+    passive: true,
+  });
+
+  const mulaiScrollReveal = () => {
+    revealAktif = true;
+    document.documentElement.classList.remove("overflow-hidden");
+    document.body.classList.remove("overflow-hidden");
+
+    requestAnimationFrame(() => {
+      tampilkanSemuaDalamLayar();
+    });
+    setTimeout(tampilkanSemuaDalamLayar, 200);
+    setTimeout(tampilkanSemuaDalamLayar, 600);
+  };
+
+  if (revealAktif) {
+    mulaiScrollReveal();
+  }
+
+  const scrollKeSection = (targetName) => {
+    if (!targetName) return;
+    const targetEl =
+      document.querySelector(`[data-scroll-section="${targetName}"]`) ||
+      document.getElementById(`section-${targetName}`) ||
+      document.getElementById(targetName);
+
+    if (!targetEl) return;
+    targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(tampilkanSemuaDalamLayar, 450);
+  };
+
+  navButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      scrollKeSection(btn.dataset.scrollTarget || btn.dataset.tabTarget);
+    });
+  });
+
+  scrollTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      scrollKeSection(
+        trigger.dataset.scrollTrigger || trigger.dataset.tabTrigger,
+      );
+    });
+  });
+
+  // Scroll-Spy Navigasi Aktif
+  const sectionMap = new Map();
+  navButtons.forEach((btn) => {
+    const key = btn.dataset.scrollTarget || btn.dataset.tabTarget;
+    if (!key) return;
+    const sectionEl =
+      document.querySelector(`[data-scroll-section="${key}"]`) ||
+      document.getElementById(`section-${key}`);
+    if (sectionEl) sectionMap.set(sectionEl, key);
+  });
+
+  if (sectionMap.size > 0) {
+    const setNavAktif = (activeKey) => {
+      navButtons.forEach((btn) => {
+        const key = btn.dataset.scrollTarget || btn.dataset.tabTarget;
+        const isAktif = key === activeKey;
+        const label = btn.querySelector("span");
+
+        btn.setAttribute("aria-selected", isAktif ? "true" : "false");
+        if (isAktif) {
+          btn.setAttribute("aria-current", "page");
+          btn.classList.add("is-active");
+          if (label) {
+            label.classList.add("font-semibold");
+            label.classList.remove("font-medium");
+          }
+        } else {
+          btn.removeAttribute("aria-current");
+          btn.classList.remove("is-active");
+          if (label) {
+            label.classList.remove("font-semibold");
+            label.classList.add("font-medium");
+          }
+        }
+      });
+    };
+
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const key = sectionMap.get(entry.target);
+            if (key) setNavAktif(key);
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: 0 },
+    );
+
+    sectionMap.forEach((_, sectionEl) => spyObserver.observe(sectionEl));
+  }
+
+  return { scrollKeSection, mulaiScrollReveal };
+}
+
 export function initBukaUndangan(onSampulTerbuka) {
   const sampul = document.getElementById("section-sampul");
   const doorLeft = document.getElementById("sampul-door-left");
@@ -278,25 +409,21 @@ export function initBukaUndangan(onSampulTerbuka) {
 
     sampul.classList.add("pointer-events-none");
 
-    // 1. Segel lilin & teks tengah memudar cepat
     if (centerContent) {
       centerContent.classList.add("scale-105", "opacity-0");
     }
 
-    // 2. Belah pintu kiri & kanan setelah jeda singkat 100ms
     setTimeout(() => {
       doorLeft?.classList.add("-translate-x-full");
       doorRight?.classList.add("translate-x-full");
     }, 100);
 
-    // 3. Langsung jalankan zoom-in viewport saat celah pintu terbuka (450ms)
     setTimeout(() => {
       if (typeof onSampulTerbuka === "function") {
         onSampulTerbuka();
       }
     }, 450);
 
-    // 4. Sembunyikan elemen sampul setelah pintu keluar layar
     setTimeout(() => {
       sampul.classList.add("hidden");
     }, 950);
@@ -309,7 +436,6 @@ async function salinTeksKeClipboard(teks) {
     return;
   }
 
-  // Fallback aman untuk WebView WhatsApp / Instagram atau pengujian IP lokal HTTP
   const textarea = document.createElement("textarea");
   textarea.value = teks;
   textarea.setAttribute("readonly", "");
@@ -340,7 +466,6 @@ export function initAmplopDigital() {
     });
   }
 
-  // Event delegation agar mendukung [data-copy-text], [data-bind-copy], dan .btn-copy
   document.addEventListener("click", async (event) => {
     const btn = event.target.closest(
       "[data-copy-text], [data-bind-copy], .btn-copy",
@@ -383,12 +508,23 @@ export function initAmplopDigital() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const navigasi = initNavigasiUndangan();
   initGuestSync();
   ambilNamaTamu();
   initAmplopDigital();
 
-  initBukaUndangan(() => {
-    navigasi?.bukaTab("home");
-  });
+  const isScrollMode =
+    document.body.dataset.layout === "scroll" ||
+    !document.querySelector("[data-tab-panel]");
+
+  if (isScrollMode) {
+    const scrollCtrl = initScrollBehaviour();
+    initBukaUndangan(() => {
+      scrollCtrl.mulaiScrollReveal();
+    });
+  } else {
+    const navigasi = initNavigasiUndangan();
+    initBukaUndangan(() => {
+      navigasi?.bukaTab("home");
+    });
+  }
 });

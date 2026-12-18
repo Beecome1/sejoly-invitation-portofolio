@@ -1,0 +1,486 @@
+@import "tailwindcss";
+@import "../modern-core/modern-base.css";
+@source "../index.html";
+
+@theme {
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  /* Palet Merah Maroon & Rose-Petal Blush */
+  --color-maroon-50: #fdf6f7;
+  --color-maroon-100: #faeaed;
+  --color-maroon-200: #f3d2d8;
+  --color-maroon-300: #e6aeb9;
+  --color-maroon-400: #d17d8e;
+  --color-maroon-500: #b54f65;
+  --color-maroon-600: #96344a;
+  --color-maroon-700: #7a2337;
+  --color-maroon-800: #631b2c;
+  --color-maroon-900: #4d1321;
+  --color-maroon-950: #2e0912;
+}
+
+/* =========================================================
+   KEYFRAMES GLOBAL
+   ========================================================= */
+@keyframes falling-leaf-a {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotateZ(0deg) rotateX(0deg)
+      rotateY(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.92;
+  }
+  28% {
+    transform: translate3d(38px, 24vh, 22px) rotateZ(78deg) rotateX(120deg)
+      rotateY(55deg);
+  }
+  52% {
+    transform: translate3d(-26px, 52vh, -14px) rotateZ(168deg) rotateX(225deg)
+      rotateY(165deg);
+  }
+  76% {
+    transform: translate3d(44px, 80vh, 18px) rotateZ(258deg) rotateX(320deg)
+      rotateY(260deg);
+  }
+  92% {
+    opacity: 0.84;
+  }
+  100% {
+    transform: translate3d(-14px, 114vh, 0) rotateZ(360deg) rotateX(400deg)
+      rotateY(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes falling-leaf-b {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotateZ(20deg) rotateX(0deg)
+      rotateY(15deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.88;
+  }
+  30% {
+    transform: translate3d(-40px, 26vh, 16px) rotateZ(-68deg) rotateX(130deg)
+      rotateY(-60deg);
+  }
+  56% {
+    transform: translate3d(28px, 56vh, -12px) rotateZ(-160deg) rotateX(240deg)
+      rotateY(-170deg);
+  }
+  80% {
+    transform: translate3d(-42px, 84vh, 20px) rotateZ(-260deg) rotateX(335deg)
+      rotateY(-270deg);
+  }
+  94% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(18px, 114vh, 0) rotateZ(-360deg) rotateX(410deg)
+      rotateY(-360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes leaf-sway {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(4deg) translateY(4px);
+  }
+}
+
+@keyframes leaf-sway-delayed {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(5px);
+  }
+}
+
+@keyframes floral-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+/* =========================================================
+   BASE LAYOUT & SKALA KOMPAK (1 SHAPE KARTU UTUH 1 LAYAR)
+   ========================================================= */
+@layer base {
+  html {
+    font-size: clamp(13px, 1.25svh + 0.25vw, 14.5px);
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+  }
+
+  main > section {
+    scroll-snap-align: start;
+    scroll-margin-top: 0.75rem; /* selaras dengan py-3 di <main> */
+  }
+
+  @media (min-width: 640px) {
+    main > section {
+      scroll-margin-top: 1rem; /* selaras dengan sm:py-4 di <main> */
+    }
+  }
+
+  /* Cegah foto besar mendorong konten keluar layar tanpa mengganggu galeri */
+  main
+    > section
+    img:not(.keep-full-size):not(#foto-wanita):not(#foto-pria):not(
+      #gallery-grid img
+    ) {
+    max-height: 34svh;
+  }
+}
+
+/* =========================================================
+   COMPONENTS: SAMPUL, FLORAL, SHAPE, & RSVP
+   ========================================================= */
+@layer components {
+  /* 1. Sampul: Tirai & Floral Botani */
+  .sampul-door-left-bg {
+    background:
+      radial-gradient(
+        circle at 100% 42%,
+        rgba(150, 52, 74, 0.34) 0%,
+        rgba(46, 9, 18, 0) 68%
+      ),
+      radial-gradient(
+        circle at 10% 10%,
+        rgba(181, 79, 101, 0.24) 0%,
+        rgba(46, 9, 18, 0) 48%
+      ),
+      radial-gradient(
+        circle at 12% 88%,
+        rgba(181, 79, 101, 0.22) 0%,
+        rgba(46, 9, 18, 0) 48%
+      ),
+      #2e0912;
+  }
+
+  .sampul-door-right-bg {
+    background:
+      radial-gradient(
+        circle at 0% 42%,
+        rgba(150, 52, 74, 0.34) 0%,
+        rgba(46, 9, 18, 0) 68%
+      ),
+      radial-gradient(
+        circle at 90% 10%,
+        rgba(181, 79, 101, 0.24) 0%,
+        rgba(46, 9, 18, 0) 48%
+      ),
+      radial-gradient(
+        circle at 88% 88%,
+        rgba(181, 79, 101, 0.22) 0%,
+        rgba(46, 9, 18, 0) 48%
+      ),
+      #2e0912;
+  }
+
+  .sampul-floral-corner {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    height: auto;
+    max-width: none;
+    filter: drop-shadow(0 10px 18px rgba(15, 2, 6, 0.42));
+  }
+
+  .sampul-floral-corner.sampul-floral-tl {
+    top: -0.5rem;
+    left: -0.5rem;
+    width: clamp(8.5rem, min(39vw, 24svh), 17rem);
+    transform-origin: top left;
+  }
+
+  .sampul-floral-corner.sampul-floral-tr {
+    top: -0.5rem;
+    right: -0.5rem;
+    width: clamp(8.5rem, min(39vw, 24svh), 17rem);
+    transform-origin: top right;
+  }
+
+  .sampul-floral-corner.sampul-floral-bl {
+    bottom: -0.5rem;
+    left: -0.5rem;
+    width: clamp(9rem, min(44vw, 25svh), 17rem);
+    transform-origin: bottom left;
+  }
+
+  .sampul-floral-corner.sampul-floral-br {
+    bottom: -0.5rem;
+    right: -0.5rem;
+    width: clamp(9rem, min(44vw, 25svh), 17rem);
+    transform-origin: bottom right;
+  }
+
+  .sampul-text-shadow {
+    text-shadow: 0 2px 14px rgba(18, 2, 6, 0.72);
+  }
+
+  /* 2. Sampul: Animasi Daun Jatuh 3D */
+  .falling-leaves-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+    pointer-events: none;
+    perspective: 900px;
+    transition: opacity 0.6s ease;
+  }
+
+  #section-sampul.pointer-events-none .falling-leaves-layer {
+    opacity: 0;
+  }
+
+  #section-sampul.pointer-events-none .falling-leaf {
+    animation-play-state: paused;
+  }
+
+  .falling-leaf {
+    position: absolute;
+    top: -8vh;
+    display: block;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 6px 8px rgba(18, 2, 6, 0.45));
+    will-change: transform, opacity;
+  }
+
+  .falling-leaf svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .leaf-1 {
+    left: 6%;
+    width: 24px;
+    color: #e6aeb9;
+    animation: falling-leaf-a 9.5s linear -1.5s infinite;
+  }
+  .leaf-2 {
+    left: 14%;
+    width: 18px;
+    color: #b54f65;
+    animation: falling-leaf-b 11.2s linear -6.2s infinite;
+  }
+  .leaf-3 {
+    left: 22%;
+    width: 22px;
+    color: #d17d8e;
+    animation: falling-leaf-a 8.8s linear -4.1s infinite;
+  }
+  .leaf-4 {
+    left: 31%;
+    width: 16px;
+    color: #f3d2d8;
+    animation: falling-leaf-b 12.6s linear -9.3s infinite;
+  }
+  .leaf-5 {
+    left: 41%;
+    width: 20px;
+    color: #96344a;
+    animation: falling-leaf-a 10.4s linear -2.8s infinite;
+  }
+  .leaf-6 {
+    left: 52%;
+    width: 17px;
+    color: #e6aeb9;
+    animation: falling-leaf-b 9.8s linear -7.4s infinite;
+  }
+  .leaf-7 {
+    left: 62%;
+    width: 23px;
+    color: #c96f82;
+    animation: falling-leaf-a 12.1s linear -10.2s infinite;
+  }
+  .leaf-8 {
+    left: 71%;
+    width: 19px;
+    color: #f3d2d8;
+    animation: falling-leaf-b 8.6s linear -3.6s infinite;
+  }
+  .leaf-9 {
+    left: 79%;
+    width: 25px;
+    color: #b54f65;
+    animation: falling-leaf-a 10.9s linear -5.7s infinite;
+  }
+  .leaf-10 {
+    left: 88%;
+    width: 18px;
+    color: #d17d8e;
+    animation: falling-leaf-b 9.4s linear -0.8s infinite;
+  }
+  .leaf-11 {
+    left: 11%;
+    width: 15px;
+    color: #faeaed;
+    animation: falling-leaf-a 13.4s linear -8.5s infinite;
+  }
+  .leaf-12 {
+    left: 27%;
+    width: 21px;
+    color: #96344a;
+    animation: falling-leaf-b 11.6s linear -4.9s infinite;
+  }
+  .leaf-13 {
+    left: 67%;
+    width: 16px;
+    color: #e6aeb9;
+    animation: falling-leaf-a 13.1s linear -6.8s infinite;
+  }
+  .leaf-14 {
+    left: 84%;
+    width: 21px;
+    color: #f3d2d8;
+    animation: falling-leaf-b 10.2s linear -11.1s infinite;
+  }
+
+  /* 3. Hero Floral & Animasi Leaf Sway */
+  .animate-leaf-sway {
+    animation: leaf-sway 6s ease-in-out infinite;
+    transform-origin: top left;
+  }
+
+  .animate-leaf-sway-delayed {
+    animation: leaf-sway-delayed 6.8s ease-in-out 0.8s infinite;
+    transform-origin: top right;
+  }
+
+  /* Pivot daun bawah pada section Wedding Gift */
+  #section-gift svg.animate-leaf-sway {
+    transform-origin: bottom left;
+  }
+
+  #section-gift svg.animate-leaf-sway-delayed {
+    transform-origin: bottom right;
+  }
+
+  .animate-floral-breathe {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: floral-breathe 5.4s ease-in-out infinite;
+  }
+
+  .hero-floral-corner {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    height: auto;
+    max-width: none;
+  }
+
+  .hero-floral-tl {
+    top: -0.5rem;
+    left: -0.5rem;
+    width: clamp(8.5rem, min(30vw, 22svh), 15.5rem);
+    transform-origin: top left;
+  }
+
+  .hero-floral-tr {
+    top: -0.5rem;
+    right: -0.5rem;
+    width: clamp(8.5rem, min(30vw, 22svh), 15.5rem);
+    transform-origin: top right;
+  }
+
+  .hero-floral-bl {
+    bottom: -0.5rem;
+    left: -0.5rem;
+    width: clamp(7rem, min(24vw, 18svh), 12.5rem);
+    transform-origin: bottom left;
+  }
+
+  .hero-floral-br {
+    bottom: -0.5rem;
+    right: -0.5rem;
+    width: clamp(7rem, min(24vw, 18svh), 12.5rem);
+    transform-origin: bottom right;
+  }
+
+  #section-home {
+    isolation: isolate;
+  }
+
+  /* 4. Bentuk Organik Non-Kotak (Arch & Petal) */
+  .shape-arch {
+    border-radius: 9999px 9999px 3rem 3rem;
+  }
+
+  .shape-petal {
+    border-radius: 4rem 1.75rem 4rem 1.75rem;
+  }
+
+  .shape-petal-reverse {
+    border-radius: 1.75rem 4rem 1.75rem 4rem;
+  }
+
+  /* 5. RSVP Transparan & Scrollbar Tipis */
+  sejoly-rsvp {
+    --rsvp-card: transparent;
+  }
+
+  .rsvp-card-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(122, 35, 55, 0.38) transparent;
+  }
+
+  .rsvp-card-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .rsvp-card-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .rsvp-card-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(122, 35, 55, 0.35);
+    border-radius: 9999px;
+  }
+
+  .rsvp-card-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(150, 52, 74, 0.55);
+  }
+}
+
+/* =========================================================
+   OVERRIDE KHUSUS (DI LUAR @layer AGAR MENGALAHKAN UTILITY)
+   ========================================================= */
+/* Kunci proporsi foto profil mempelai bila section mempelai dipakai */
+#foto-wanita,
+#foto-pria {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center 18% !important;
+}
+
+/* Penyesuaian tombol sampul untuk layar pendek */
+@media (max-height: 740px) {
+  #btn-buka-undangan {
+    width: 5.5rem;
+    height: 5.5rem;
+    margin-top: 1.25rem;
+  }
+}
