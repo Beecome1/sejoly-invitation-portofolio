@@ -375,6 +375,9 @@
   .bottom-3 {
     bottom: calc(var(--spacing) * 3);
   }
+  .bottom-\[max\(0\.75rem\,env\(safe-area-inset-bottom\)\)\] {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
   .bottom-\[max\(1\.25rem\,env\(safe-area-inset-bottom\)\)\] {
     bottom: max(1.25rem, env(safe-area-inset-bottom));
   }
@@ -1117,6 +1120,9 @@
   .overflow-hidden {
     overflow: hidden;
   }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
   .overflow-x-clip {
     overflow-x: clip;
   }
@@ -1556,6 +1562,9 @@
   }
   .px-1 {
     padding-inline: var(--spacing);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
   }
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);
@@ -2072,6 +2081,10 @@
     --tw-shadow: 0 14px 32px var(--tw-shadow-color, rgba(15,2,6,0.45));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .shadow-\[0_14px_34px_rgba\(10\,1\,4\,0\.65\)\] {
+    --tw-shadow: 0 14px 34px var(--tw-shadow-color, rgba(10,1,4,0.65));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-\[0_22px_52px_rgba\(10\,1\,4\,0\.4\)\] {
     --tw-shadow: 0 22px 52px var(--tw-shadow-color, rgba(10,1,4,0.4));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2362,6 +2375,9 @@
     .sm\:left-2\.25 {
       left: calc(var(--spacing) * 2.25);
     }
+    .sm\:mx-1 {
+      margin-inline: var(--spacing);
+    }
     .sm\:my-4 {
       margin-block: calc(var(--spacing) * 4);
     }
@@ -2425,6 +2441,9 @@
     .sm\:h-4 {
       height: calc(var(--spacing) * 4);
     }
+    .sm\:h-4\.5 {
+      height: calc(var(--spacing) * 4.5);
+    }
     .sm\:h-5 {
       height: calc(var(--spacing) * 5);
     }
@@ -2478,6 +2497,9 @@
     }
     .sm\:w-4 {
       width: calc(var(--spacing) * 4);
+    }
+    .sm\:w-4\.5 {
+      width: calc(var(--spacing) * 4.5);
     }
     .sm\:w-5 {
       width: calc(var(--spacing) * 5);
@@ -2538,6 +2560,9 @@
     }
     .sm\:flex-row {
       flex-direction: row;
+    }
+    .sm\:gap-1 {
+      gap: var(--spacing);
     }
     .sm\:gap-1\.5 {
       gap: calc(var(--spacing) * 1.5);
@@ -2613,6 +2638,9 @@
     .sm\:px-2 {
       padding-inline: calc(var(--spacing) * 2);
     }
+    .sm\:px-3\.5 {
+      padding-inline: calc(var(--spacing) * 3.5);
+    }
     .sm\:px-4 {
       padding-inline: calc(var(--spacing) * 4);
     }
@@ -2664,6 +2692,9 @@
     .sm\:pt-3 {
       padding-top: calc(var(--spacing) * 3);
     }
+    .sm\:pt-4 {
+      padding-top: calc(var(--spacing) * 4);
+    }
     .sm\:pt-6 {
       padding-top: calc(var(--spacing) * 6);
     }
@@ -2696,6 +2727,9 @@
     }
     .sm\:pb-16 {
       padding-bottom: calc(var(--spacing) * 16);
+    }
+    .sm\:pb-28 {
+      padding-bottom: calc(var(--spacing) * 28);
     }
     .sm\:pl-8 {
       padding-left: calc(var(--spacing) * 8);

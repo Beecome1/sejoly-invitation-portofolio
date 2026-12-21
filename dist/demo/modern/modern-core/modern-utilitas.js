@@ -254,9 +254,23 @@ export function initScrollBehaviour() {
   if ("scrollRestoration" in window.history) {
     window.history.scrollRestoration = "manual";
   }
-  window.scrollTo(0, 0);
+
+  const paksaScrollAtasInstan = () => {
+    const htmlEl = document.documentElement;
+    const prevBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = "auto";
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    htmlEl.style.scrollBehavior = prevBehavior;
+  };
+
+  paksaScrollAtasInstan();
 
   const sampul = document.getElementById("section-sampul");
+  const sectionsZoom = Array.from(
+    document.querySelectorAll('main > section[data-anim="zoom-in"]'),
+  );
   const navButtons = document.querySelectorAll(
     "[data-scroll-target], [data-tab-target]",
   );
@@ -265,20 +279,116 @@ export function initScrollBehaviour() {
   );
   const animElements = document.querySelectorAll("[data-anim]");
 
+  // Disamakan dengan ritme DELAY_KONTEN_MS pada tema Modern Sage
+  const SECTION_ZOOM_DELAY_MS = 1000;
+  const sectionTimers = new WeakMap();
+  const childStaggerTimers = new WeakMap();
   let revealAktif = !(sampul && !sampul.classList.contains("hidden"));
+
+  const clearChildTimers = (sec) => {
+    const timers = childStaggerTimers.get(sec);
+    if (timers) {
+      timers.forEach((id) => clearTimeout(id));
+      childStaggerTimers.delete(sec);
+    }
+  };
+
+  const resetSectionState = (sec) => {
+    const prevTimer = sectionTimers.get(sec);
+    if (prevTimer) {
+      clearTimeout(prevTimer);
+      sectionTimers.delete(sec);
+    }
+    clearChildTimers(sec);
+    delete sec.dataset.sectionReady;
+    sec.removeAttribute("data-section-ready");
+    sec.classList.remove("is-visible");
+    sec.querySelectorAll("[data-anim]").forEach((el) => {
+      el.classList.remove("is-visible");
+    });
+  };
 
   if (!revealAktif) {
     document.documentElement.classList.add("overflow-hidden");
     document.body.classList.add("overflow-hidden");
+    sectionsZoom.forEach(resetSectionState);
   }
+
+  const revealAnakDalamSection = (sec) => {
+    const tinggiLayar =
+      window.innerHeight || document.documentElement.clientHeight;
+    const timers = childStaggerTimers.get(sec) || [];
+
+    sec.querySelectorAll("[data-anim]").forEach((child, idx) => {
+      if (child.classList.contains("is-visible")) return;
+      const rect = child.getBoundingClientRect();
+      if (rect.top <= tinggiLayar + 140 && rect.bottom >= -140) {
+        const delayAttr = Number(child.getAttribute("data-anim-delay"));
+        const staggerMs =
+          Number.isFinite(delayAttr) && delayAttr > 0
+            ? delayAttr * 60
+            : Math.min(idx, 8) * 70;
+
+        if (staggerMs === 0) {
+          child.classList.add("is-visible");
+        } else {
+          const id = setTimeout(() => {
+            child.classList.add("is-visible");
+          }, staggerMs);
+          timers.push(id);
+        }
+      }
+    });
+
+    if (timers.length > 0) {
+      childStaggerTimers.set(sec, timers);
+    }
+  };
+
+  const aktifkanSectionLaluIsi = (sec, delayMs = SECTION_ZOOM_DELAY_MS) => {
+    if (!sec || !revealAktif) return;
+
+    sec.classList.add("is-visible");
+
+    if (sec.dataset.sectionReady === "true") {
+      revealAnakDalamSection(sec);
+      return;
+    }
+
+    if (sectionTimers.has(sec)) return;
+
+    const timer = setTimeout(() => {
+      sec.dataset.sectionReady = "true";
+      sec.setAttribute("data-section-ready", "true");
+      requestAnimationFrame(() => {
+        revealAnakDalamSection(sec);
+      });
+      sectionTimers.delete(sec);
+    }, delayMs);
+
+    sectionTimers.set(sec, timer);
+  };
 
   const tampilkanSemuaDalamLayar = () => {
     if (!revealAktif) return;
     const tinggiLayar =
       window.innerHeight || document.documentElement.clientHeight;
 
+    sectionsZoom.forEach((sec) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= tinggiLayar * 0.88 && rect.bottom >= 40) {
+        aktifkanSectionLaluIsi(sec);
+      } else if (sec.dataset.sectionReady === "true") {
+        revealAnakDalamSection(sec);
+      }
+    });
+
     animElements.forEach((el) => {
+      if (el.matches('main > section[data-anim="zoom-in"]')) return;
+      const parentSec = el.closest('main > section[data-anim="zoom-in"]');
+      if (parentSec && parentSec.dataset.sectionReady !== "true") return;
       if (el.classList.contains("is-visible")) return;
+
       const rect = el.getBoundingClientRect();
       if (rect.top <= tinggiLayar + 40 && rect.bottom >= -40) {
         el.classList.add("is-visible");
@@ -301,29 +411,37 @@ export function initScrollBehaviour() {
     revealAktif = true;
     document.documentElement.classList.remove("overflow-hidden");
     document.body.classList.remove("overflow-hidden");
+    paksaScrollAtasInstan();
 
-    // Kunci posisi awal tepat di atas #section-home (hindari efek smooth scroll dari <html>)
-    const htmlEl = document.documentElement;
-    const prevScrollBehavior = htmlEl.style.scrollBehavior;
-    htmlEl.style.scrollBehavior = "auto";
-    window.scrollTo(0, 0);
-    document.getElementById("section-home")?.scrollIntoView({
-      behavior: "instant",
-      block: "start",
+    sectionsZoom.forEach((sec) => {
+      if (sec.id !== "section-home") {
+        resetSectionState(sec);
+      }
     });
-    htmlEl.style.scrollBehavior = prevScrollBehavior;
 
-    requestAnimationFrame(() => {
-      tampilkanSemuaDalamLayar();
-    });
-    setTimeout(tampilkanSemuaDalamLayar, 200);
-    setTimeout(tampilkanSemuaDalamLayar, 600);
+    const firstSection =
+      document.getElementById("section-home") || sectionsZoom[0];
+
+    if (firstSection) {
+      resetSectionState(firstSection);
+      void firstSection.offsetWidth;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          paksaScrollAtasInstan();
+          aktifkanSectionLaluIsi(firstSection, SECTION_ZOOM_DELAY_MS);
+        });
+      });
+    } else {
+      requestAnimationFrame(tampilkanSemuaDalamLayar);
+    }
+
+    setTimeout(tampilkanSemuaDalamLayar, SECTION_ZOOM_DELAY_MS + 350);
   };
 
   if (revealAktif) {
     mulaiScrollReveal();
   }
-  // ... sisa kode initScrollBehaviour tetap sama
 
   const scrollKeSection = (targetName) => {
     if (!targetName) return;
@@ -333,6 +451,12 @@ export function initScrollBehaviour() {
       document.getElementById(targetName);
 
     if (!targetEl) return;
+    const sectionTarget = targetEl.closest(
+      'main > section[data-anim="zoom-in"]',
+    );
+    if (sectionTarget && !sectionTarget.classList.contains("is-visible")) {
+      aktifkanSectionLaluIsi(sectionTarget, SECTION_ZOOM_DELAY_MS);
+    }
     targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(tampilkanSemuaDalamLayar, 450);
   };
@@ -403,7 +527,7 @@ export function initScrollBehaviour() {
     sectionMap.forEach((_, sectionEl) => spyObserver.observe(sectionEl));
   }
 
-  return { scrollKeSection, mulaiScrollReveal };
+  return { scrollKeSection, mulaiScrollReveal, paksaScrollAtasInstan };
 }
 
 export function initBukaUndangan(onSampulTerbuka) {
@@ -420,10 +544,21 @@ export function initBukaUndangan(onSampulTerbuka) {
 
   let sudahDibuka = false;
 
+  const resetAtas = () => {
+    const htmlEl = document.documentElement;
+    const prevBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = "auto";
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    htmlEl.style.scrollBehavior = prevBehavior;
+  };
+
   btnBuka.addEventListener("click", () => {
     if (sudahDibuka) return;
     sudahDibuka = true;
 
+    resetAtas();
     sampul.classList.add("pointer-events-none");
 
     if (centerContent) {
@@ -436,6 +571,7 @@ export function initBukaUndangan(onSampulTerbuka) {
     }, 100);
 
     setTimeout(() => {
+      resetAtas();
       if (typeof onSampulTerbuka === "function") {
         onSampulTerbuka();
       }
