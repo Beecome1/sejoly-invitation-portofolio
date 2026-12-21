@@ -565,9 +565,6 @@
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
   }
-  .mb-5 {
-    margin-bottom: calc(var(--spacing) * 5);
-  }
   .mb-6 {
     margin-bottom: calc(var(--spacing) * 6);
   }
@@ -685,9 +682,6 @@
   .h-40 {
     height: calc(var(--spacing) * 40);
   }
-  .h-42 {
-    height: calc(var(--spacing) * 42);
-  }
   .h-44 {
     height: calc(var(--spacing) * 44);
   }
@@ -708,9 +702,6 @@
   }
   .h-110 {
     height: calc(var(--spacing) * 110);
-  }
-  .h-\[100lvh\] {
-    height: 100lvh;
   }
   .h-auto {
     height: auto;
@@ -802,9 +793,6 @@
   .w-40 {
     width: calc(var(--spacing) * 40);
   }
-  .w-42 {
-    width: calc(var(--spacing) * 42);
-  }
   .w-44 {
     width: calc(var(--spacing) * 44);
   }
@@ -855,15 +843,6 @@
   }
   .max-w-74 {
     max-width: calc(var(--spacing) * 74);
-  }
-  .max-w-\[9\.5rem\] {
-    max-width: 9.5rem;
-  }
-  .max-w-\[14rem\] {
-    max-width: 14rem;
-  }
-  .max-w-\[18\.5rem\] {
-    max-width: 18.5rem;
   }
   .max-w-\[82vw\] {
     max-width: 82vw;
@@ -1163,9 +1142,6 @@
   .rounded-\[1\.75rem\] {
     border-radius: 1.75rem;
   }
-  .rounded-\[2rem\] {
-    border-radius: 2rem;
-  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
@@ -1256,12 +1232,6 @@
     border-color: color-mix(in srgb, #f3d2d8 45%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-maroon-200) 45%, transparent);
-    }
-  }
-  .border-maroon-200\/60 {
-    border-color: color-mix(in srgb, #f3d2d8 60%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-maroon-200) 60%, transparent);
     }
   }
   .border-maroon-200\/80 {
@@ -1833,9 +1803,6 @@
   .px-8 {
     padding-inline: calc(var(--spacing) * 8);
   }
-  .px-10 {
-    padding-inline: calc(var(--spacing) * 10);
-  }
   .py-0 {
     padding-block: 0px;
   }
@@ -2153,9 +2120,6 @@
   }
   .text-wrap {
     text-wrap: wrap;
-  }
-  .break-words {
-    overflow-wrap: break-word;
   }
   .wrap-break-word {
     overflow-wrap: break-word;
@@ -2813,9 +2777,6 @@
     .sm\:max-w-84 {
       max-width: calc(var(--spacing) * 84);
     }
-    .sm\:max-w-\[21rem\] {
-      max-width: 21rem;
-    }
     .sm\:max-w-lg {
       max-width: var(--container-lg);
     }
@@ -2889,10 +2850,6 @@
     .sm\:rounded-b-4xl {
       border-bottom-right-radius: var(--radius-4xl);
       border-bottom-left-radius: var(--radius-4xl);
-    }
-    .sm\:rounded-b-\[2rem\] {
-      border-bottom-right-radius: 2rem;
-      border-bottom-left-radius: 2rem;
     }
     .sm\:p-4 {
       padding: calc(var(--spacing) * 4);
