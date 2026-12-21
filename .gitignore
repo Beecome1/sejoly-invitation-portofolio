@@ -1,0 +1,12 @@
+node_modules/
+.pnp/
+.pnp.*
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
