@@ -1305,7 +1305,7 @@
         <!-- Atas: Wedding Invitation di antara floral kiri & kanan -->
         <header class="w-full flex flex-col items-center shrink-0">
           <p
-            class="sampul-text-shadow max-w-[9.5rem] sm:max-w-none text-[12px] sm:text-[14px] md:text-[15px] font-semibold uppercase tracking-[0.24em] sm:tracking-[0.34em] leading-relaxed text-maroon-100"
+            class="sampul-text-shadow max-w-38 sm:max-w-none text-[12px] sm:text-[14px] md:text-[15px] font-semibold uppercase tracking-[0.24em] sm:tracking-[0.34em] leading-relaxed text-maroon-100"
           >
             Wedding Invitation
           </p>
@@ -1367,7 +1367,7 @@
 
           <!-- Shape Ujung Tumpul: Kepada Yth. & Nama Tamu -->
           <div
-            class="mt-6 sm:mt-7 w-full max-w-[18.5rem] sm:max-w-[21rem] rounded-2xl bg-maroon-950/65 border border-maroon-300/35 backdrop-blur-sm px-6 py-3.5 sm:py-4 shadow-[0_14px_32px_rgba(15,2,6,0.45)]"
+            class="mt-6 sm:mt-7 w-full max-w-74 sm:max-w-84 rounded-2xl bg-maroon-950/65 border border-maroon-300/35 backdrop-blur-sm px-6 py-3.5 sm:py-4 shadow-[0_14px_32px_rgba(15,2,6,0.45)]"
           >
             <p
               class="sampul-text-shadow text-[11px] sm:text-[12px] uppercase tracking-[0.26em] text-maroon-200 font-medium"
@@ -1376,7 +1376,7 @@
             </p>
             <p
               id="guest-name"
-              class="sampul-text-shadow mt-1 font-serif text-[17px] sm:text-[19px] font-semibold text-white leading-snug break-words"
+              class="sampul-text-shadow mt-1 font-serif text-[17px] sm:text-[19px] font-semibold text-white leading-snug wrap-break-word"
             >
               Tamu Undangan
             </p>
@@ -1391,7 +1391,7 @@
     <div
       id="page-background"
       aria-hidden="true"
-      class="fixed bottom-0 left-0 right-0 h-[100lvh] z-0 overflow-hidden pointer-events-none select-none bg-maroon-950"
+      class="fixed bottom-0 left-0 right-0 h-lvh z-0 overflow-hidden pointer-events-none select-none bg-maroon-950"
     >
       <img
         id="bg-mempelai-img"
@@ -1420,8 +1420,10 @@
            ======================================================= -->
       <section
         id="section-home"
+        data-anim="zoom-in"
+        data-anim-delay="3"
         aria-labelledby="heading-home"
-        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-[2rem] sm:rounded-[2.75rem] border border-maroon-200/40 bg-maroon-950/35 backdrop-blur-[3px] text-maroon-50 px-4 sm:px-8 py-5 sm:py-7 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.4)]"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-4xl sm:rounded-[2.75rem] border border-maroon-200/40 bg-maroon-950/35 backdrop-blur-[3px] text-maroon-50 px-4 sm:px-8 py-5 sm:py-7 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.4)]"
       >
         <!-- Floral Garland Kiri Atas -->
         <svg
@@ -1660,10 +1662,12 @@
         >
           <!-- Ornamen Puncak Floral -->
           <svg
+            data-anim="spin-bloom"
+            data-anim-delay="9"
             aria-hidden="true"
             viewBox="0 0 220 48"
             fill="none"
-            class="hero-floral-crest h-7 sm:h-9 w-auto mb-1.5 sm:mb-2"
+            class="hero-floral-crest h-7 sm:h-9 w-auto mb-2 sm:mb-2"
           >
             <path
               d="M12 24C44 24 72 18 96 24"
@@ -1700,7 +1704,8 @@
           <!-- Label & Nama Mempelai -->
           <span
             data-anim="blur-down"
-            class="sampul-text-shadow inline-block rounded-full bg-maroon-900/55 border border-maroon-200/35 px-3.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-maroon-100"
+            data-anim-delay="11"
+            class="sampul-text-shadow inline-block rounded-full bg-maroon-900/55 border border-maroon-200/35 px-3.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-maroon-100 mb-4"
           >
             The Wedding Celebration
           </span>
@@ -1720,6 +1725,7 @@
             class="mt-2.5 sm:mt-3 w-full max-w-xl rounded-[1.75rem] sm:rounded-[2.25rem] bg-maroon-950/50 border border-maroon-200/30 px-4 py-3 sm:px-7 sm:py-3.5 text-center"
           >
             <p
+              data-anim="zoom-in"
               data-bind="kutipan.ayat"
               class="sampul-text-shadow font-serif italic text-[11.5px] sm:text-[13px] text-maroon-50 leading-snug sm:leading-relaxed"
             >
@@ -1730,7 +1736,7 @@
               itu benar-benar terdapat tanda-tanda bagi kaum yang
               berpikir.&rdquo;
             </p>
-            <footer class="mt-2">
+            <footer data-anim="fade-up" class="mt-2">
               <cite
                 data-bind="kutipan.sumber"
                 class="not-italic inline-block rounded-full bg-maroon-950/55 border border-maroon-200/30 px-3 py-0.5 text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.2em] uppercase text-maroon-200"
@@ -1780,12 +1786,221 @@
       </section>
 
       <!-- =======================================================
-           2. RANGKAIAN ACARA (1 KARTU TERPADU + FLORAL EUCALYPTUS & JASMINE)
+2. PROFIL MEMPELAI & ORANGTUA
            ======================================================= -->
       <section
+        id="section-couple"
+        data-anim="zoom-in"
+        data-anim-delay="3"
+        aria-labelledby="heading-couple"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-4xl sm:rounded-[2.75rem] border border-maroon-200/35 bg-maroon-950/40 backdrop-blur-[3px] text-maroon-50 px-4 py-6 sm:px-8 sm:py-9 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.4)]"
+      >
+        <!-- Aksen Botani Sudut Atas & Bawah -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
+        >
+          <svg
+            viewBox="0 0 220 200"
+            fill="none"
+            class="animate-leaf-sway absolute -top-2 -left-2 w-28 sm:w-40 h-auto opacity-65 origin-top-left"
+          >
+            <path
+              d="M-6 12C46 36 88 82 128 152"
+              stroke="#e6aeb9"
+              stroke-width="1.35"
+              stroke-linecap="round"
+            />
+            <path
+              d="M34 32C48 14 72 14 84 26C66 36 48 38 34 32Z"
+              fill="#7a2337"
+            />
+            <path
+              d="M58 64C42 84 44 112 60 124C74 102 72 78 58 64Z"
+              fill="#96344a"
+            />
+            <path
+              d="M84 96C106 84 132 88 144 104C122 114 100 110 84 96Z"
+              fill="#d17d8e"
+            />
+            <circle cx="44" cy="44" r="18" fill="#631b2c" />
+            <circle cx="44" cy="44" r="10" fill="#d17d8e" />
+            <circle cx="44" cy="44" r="4.5" fill="#faeaed" />
+          </svg>
+
+          <svg
+            viewBox="0 0 220 200"
+            fill="none"
+            class="animate-leaf-sway-delayed absolute -bottom-2 -right-2 w-28 sm:w-40 h-auto opacity-65 origin-bottom-right"
+          >
+            <g transform="translate(220 200) scale(-1 -1)">
+              <path
+                d="M-6 12C46 36 88 82 128 152"
+                stroke="#e6aeb9"
+                stroke-width="1.35"
+                stroke-linecap="round"
+              />
+              <path
+                d="M34 32C48 14 72 14 84 26C66 36 48 38 34 32Z"
+                fill="#7a2337"
+              />
+              <path
+                d="M58 64C42 84 44 112 60 124C74 102 72 78 58 64Z"
+                fill="#96344a"
+              />
+              <path
+                d="M84 96C106 84 132 88 144 104C122 114 100 110 84 96Z"
+                fill="#d17d8e"
+              />
+              <circle cx="44" cy="44" r="18" fill="#631b2c" />
+              <circle cx="44" cy="44" r="10" fill="#d17d8e" />
+              <circle cx="44" cy="44" r="4.5" fill="#faeaed" />
+            </g>
+          </svg>
+        </div>
+
+        <div
+          class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center text-center gap-5 sm:gap-6"
+        >
+          <header>
+            <span
+              data-anim="blur-right"
+              class="sampul-text-shadow inline-block rounded-full bg-maroon-900/55 border border-maroon-200/35 px-3.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-maroon-100"
+            >
+              Bride &amp; Groom
+            </span>
+            <h2
+              id="heading-couple"
+              data-anim="blur-left"
+              class="sampul-text-shadow font-serif text-2xl sm:text-3xl font-semibold text-white mt-2"
+            >
+              Mempelai &amp; Keluarga
+            </h2>
+            <p
+              data-anim="zoom-in"
+              class="sampul-text-shadow mt-2 max-w-lg text-[11.5px] sm:text-xs text-maroon-50/90 leading-relaxed"
+            >
+              Assalamu&rsquo;alaikum Warahmatullahi Wabarakatuh. Dengan memohon
+              rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan
+              pernikahan putra-putri kami:
+            </p>
+          </header>
+
+          <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            <!-- Mempelai Wanita -->
+            <article
+              data-anim="fade-up"
+              class="rounded-t-[4.5rem] rounded-b-3xl bg-maroon-900/50 border border-maroon-200/35 px-5 pt-6 pb-6 sm:px-6 sm:pt-7 sm:pb-7 flex flex-col items-center text-center shadow-sm"
+            >
+              <div
+                class="w-40 h-40 sm:w-32 sm:h-32 rounded-full overflow-hidden"
+              >
+                <img
+                  data-bind-src="mempelai.wanita.foto"
+                  src="./assets/img/galeri-2.webp"
+                  alt="Nadya Putri Maharani"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-[50%_20%]"
+                />
+              </div>
+
+              <span
+                class="mt-4 inline-block rounded-full bg-maroon-950/55 border border-maroon-200/25 px-3 py-0.5 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-maroon-200"
+              >
+                Mempelai Wanita
+              </span>
+              <h3
+                data-bind="mempelai.wanita.nama"
+                class="sampul-text-shadow font-script text-3xl sm:text-[2.15rem] text-white mt-2 leading-tight"
+              >
+                Nadya Putri Maharani
+              </h3>
+              <p
+                data-bind="mempelai.wanita.orangtua"
+                class="sampul-text-shadow mt-2 text-[11.5px] sm:text-xs text-maroon-50 leading-relaxed"
+              >
+                Putri bungsu dari Bpk. Hendra Wijaya &amp; Ibu Ratna Sari
+              </p>
+              <a
+                data-bind-href="mempelai.wanita.instagramUrl"
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-bind="mempelai.wanita.instagram"
+                class="mt-3.5 inline-flex items-center rounded-full bg-maroon-950/60 hover:bg-maroon-800/80 border border-maroon-200/35 px-4 py-1.5 text-[11px] font-semibold text-maroon-100 transition"
+              >
+                @nadyamaharani
+              </a>
+            </article>
+
+            <!-- Konektor & (Mobile) -->
+            <div
+              aria-hidden="true"
+              class="sm:hidden flex items-center justify-center gap-3 -my-1"
+            >
+              <span class="h-px w-12 bg-maroon-200/35"></span>
+              <span class="font-script text-2xl text-maroon-200">&amp;</span>
+              <span class="h-px w-12 bg-maroon-200/35"></span>
+            </div>
+
+            <!-- Mempelai Pria -->
+            <article
+              data-anim="fade-up"
+              class="rounded-t-[4.5rem] rounded-b-3xl bg-maroon-900/50 border border-maroon-200/35 px-5 pt-6 pb-6 sm:px-6 sm:pt-7 sm:pb-7 flex flex-col items-center text-center shadow-sm"
+            >
+              <div
+                class="w-40 h-40 sm:w-32 sm:h-32 rounded-full overflow-hidden"
+              >
+                <img
+                  data-bind-src="mempelai.pria.foto"
+                  src="./assets/img/galeri-3.webp"
+                  alt="Farhan Giovanni Pratama"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-[50%_20%]"
+                />
+              </div>
+
+              <span
+                class="mt-4 inline-block rounded-full bg-maroon-950/55 border border-maroon-200/25 px-3 py-0.5 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-maroon-200"
+              >
+                Mempelai Pria
+              </span>
+              <h3
+                data-bind="mempelai.pria.nama"
+                class="sampul-text-shadow font-script text-3xl sm:text-[2.15rem] text-white mt-2 leading-tight"
+              >
+                Farhan Giovanni Pratama
+              </h3>
+              <p
+                data-bind="mempelai.pria.orangtua"
+                class="sampul-text-shadow mt-2 text-[11.5px] sm:text-xs text-maroon-50 leading-relaxed"
+              >
+                Putra kedua dari Bpk. Agus Pratama &amp; Ibu Dewi Kusuma
+              </p>
+              <a
+                data-bind-href="mempelai.pria.instagramUrl"
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-bind="mempelai.pria.instagram"
+                class="mt-3.5 inline-flex items-center rounded-full bg-maroon-950/60 hover:bg-maroon-800/80 border border-maroon-200/35 px-4 py-1.5 text-[11px] font-semibold text-maroon-100 transition"
+              >
+                @farhangiovanni
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           3. RANGKAIAN ACARA (1 KARTU TERPADU + FLORAL EUCALYPTUS & JASMINE)
+           ======================================================= -->
+      <section
+        data-anim="zoom-in"
+        data-anim-delay="3"
         id="section-event"
         aria-labelledby="heading-event"
-        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-[2rem] sm:rounded-[2.75rem] border border-maroon-200/35 bg-maroon-950/40 backdrop-blur-[3px] text-maroon-50 px-4 py-6 sm:px-8 sm:py-8 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.4)]"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-4xl sm:rounded-[2.75rem] border border-maroon-200/35 bg-maroon-950/40 backdrop-blur-[3px] text-maroon-50 px-4 py-6 sm:px-8 sm:py-8 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.4)]"
       >
         <!-- Floral Eucalyptus & Melati Menjuntai (Berbeda dari Section Home) -->
         <div
@@ -2304,7 +2519,7 @@
           <!-- 1 Kolom Terpadu: Tanggal + Akad Nikah + Resepsi Pernikahan -->
           <article
             data-anim="fade-up"
-            class="w-full max-w-md sm:max-w-lg rounded-t-[3.5rem] rounded-b-[1.75rem] sm:rounded-t-[4.5rem] sm:rounded-b-[2rem] bg-maroon-900/50 border border-maroon-200/35 px-5 pt-7 pb-5 sm:px-8 sm:pt-8 sm:pb-6 flex flex-col items-center text-center shadow-sm"
+            class="w-full max-w-md sm:max-w-lg rounded-t-[3.5rem] rounded-b-[1.75rem] sm:rounded-t-[4.5rem] sm:rounded-b-4xl bg-maroon-900/50 border border-maroon-200/35 px-5 pt-7 pb-5 sm:px-8 sm:pt-8 sm:pb-6 flex flex-col items-center text-center shadow-sm"
           >
             <h2
               id="heading-event"
@@ -2355,7 +2570,7 @@
             <!-- Garis Pemisah Halus -->
             <div
               aria-hidden="true"
-              class="my-3.5 sm:my-4 flex items-center justify-center gap-2.5 w-full max-w-[14rem]"
+              class="my-3.5 sm:my-4 flex items-center justify-center gap-2.5 w-full max-w-56"
             >
               <span class="h-px flex-1 bg-maroon-200/35"></span>
               <span class="w-1.5 h-1.5 rotate-45 bg-maroon-200/75"></span>
@@ -2436,12 +2651,14 @@
       </section>
 
       <!-- =======================================================
-           3. PREWEDDING TEASER & LIVE STREAMING (TRANSPARENT CARD)
+           4. PREWEDDING TEASER & LIVE STREAMING (TRANSPARENT CARD)
            ======================================================= -->
       <section
+        data-anim="zoom-in"
+        data-anim-delay="3"
         id="section-media"
         aria-labelledby="heading-media"
-        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-[2rem] sm:rounded-[2.75rem] border border-white/55 bg-maroon-50/50 backdrop-blur-[3px] px-4 py-5 sm:px-8 sm:py-6 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.34)]"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-4xl sm:rounded-[2.75rem] border border-white/55 bg-maroon-50/50 backdrop-blur-[3px] px-4 py-5 sm:px-8 sm:py-6 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.34)]"
       >
         <div
           class="w-full flex flex-col items-center text-center gap-4 sm:gap-5"
@@ -2545,12 +2762,14 @@
       </section>
 
       <!-- =======================================================
-           4. GALERI FOTO (KOTAK SUDUT TUMPUL + FLORAL PAKIS & ANEMON)
+           5. GALERI FOTO (KOTAK SUDUT TUMPUL + FLORAL PAKIS & ANEMON)
            ======================================================= -->
       <section
+        data-anim="zoom-in"
+        data-anim-delay="3"
         id="section-gallery"
         aria-labelledby="heading-gallery"
-        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-[2rem] sm:rounded-[2.75rem] border border-white/55 bg-maroon-50/45 backdrop-blur-[3px] px-3.5 pt-6 pb-6 sm:px-7 sm:pt-7 sm:pb-7 flex flex-col overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.34)]"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-4xl sm:rounded-[2.75rem] border border-white/55 bg-maroon-50/45 backdrop-blur-[3px] px-3.5 pt-6 pb-6 sm:px-7 sm:pt-7 sm:pb-7 flex flex-col overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.34)]"
       >
         <!-- Floral Pakis & Bunga Anemon Burgundy (Berbeda dari Section Home & Acara) -->
         <div
@@ -3256,12 +3475,14 @@
       </section>
 
       <!-- =======================================================
-           5. RSVP & UCAPAN DOA (TANPA NESTED SCROLL TRAP)
+           6. RSVP & UCAPAN DOA (TANPA NESTED SCROLL TRAP)
            ======================================================= -->
       <section
+        data-anim="zoom-in"
+        data-anim-delay="3"
         id="section-rsvp"
         aria-labelledby="heading-rsvp"
-        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-[2rem] sm:rounded-[2.75rem] border border-white/55 bg-maroon-50/45 backdrop-blur-[3px] px-4 py-6 sm:px-8 sm:py-8 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.34)]"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-4xl sm:rounded-[2.75rem] border border-white/55 bg-maroon-50/45 backdrop-blur-[3px] px-4 py-6 sm:px-8 sm:py-8 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.34)]"
       >
         <div class="w-full flex flex-col items-center justify-center">
           <header class="text-center mb-3 sm:mb-4 shrink-0">
@@ -3296,12 +3517,14 @@
       </section>
 
       <!-- =======================================================
-           6. WEDDING GIFT & PENUTUP (FOOTER DITURUNKAN + FLORAL MAWAR LIAR)
+           7. WEDDING GIFT & PENUTUP (FOOTER DITURUNKAN + FLORAL MAWAR LIAR)
            ======================================================= -->
       <section
+        data-anim="zoom-in"
+        data-anim-delay="3"
         id="section-gift"
         aria-labelledby="heading-gift"
-        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-[2rem] sm:rounded-[2.75rem] border border-maroon-200/35 bg-maroon-950/40 backdrop-blur-[3px] text-maroon-50 px-4 pt-6 pb-5 sm:px-8 sm:pt-10 sm:pb-10 flex flex-col overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.42)]"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-4xl sm:rounded-[2.75rem] border border-maroon-200/35 bg-maroon-950/40 backdrop-blur-[3px] text-maroon-50 px-4 pt-6 pb-5 sm:px-8 sm:pt-10 sm:pb-10 flex flex-col overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.42)]"
       >
         <!-- Floral Mawar Liar Menjalar (Footer & Sudut Bawah) -->
         <div

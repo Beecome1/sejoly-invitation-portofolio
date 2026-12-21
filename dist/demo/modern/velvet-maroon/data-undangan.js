@@ -1,25 +1,27 @@
 export const DATA_UNDANGAN = {
   meta: {
     judulHalaman: "The Wedding of Nadya & Farhan — Velvet Maroon",
-    audioUrl: "../../../../assets/audio/romantic-piano.mp3",
+    audioUrl: "./assets/audio/canon violin-piano.mp",
   },
 
   mempelai: {
     panggilan: "Nadya & Farhan",
     inisial: "N&F",
+    salamPembuka:
+      "Assalamu'alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:",
     wanita: {
-      namaLengkap: "Nadia Putri Maharani",
-      ortu: "Putri Pertama dari Bapak Hendra Wijaya & Ibu Siti Aminah",
+      nama: "Nadia Putri Maharani",
+      orangtua: "Putri Pertama dari Bapak Hendra Wijaya & Ibu Siti Aminah",
       foto: "./assets/img/foto-mempelai-wanita.webp",
-      igUsername: "@nadiaputri",
-      igUrl: "https://instagram.com",
+      instagram: "@nadiaputri",
+      instagramUrl: "https://instagram.com",
     },
     pria: {
-      namaLengkap: "Farhan Giovanni Pratama",
-      ortu: "Putra Kedua dari Bapak H. Abdullah & Ibu Hj. Khadijah",
+      nama: "Farhan Giovanni Pratama",
+      orangtua: "Putra Kedua dari Bapak H. Abdullah & Ibu Hj. Khadijah",
       foto: "./assets/img/foto-mempelai-pria.webp",
-      igUsername: "@farhangio",
-      igUrl: "https://instagram.com",
+      instagram: "@farhangio",
+      instagramUrl: "https://instagram.com",
     },
   },
   kutipan: {
@@ -127,6 +129,13 @@ function renderData() {
     if (val) {
       el.src = val;
       el.setAttribute("src", val);
+    }
+  });
+
+  document.querySelectorAll("[data-bind-alt]").forEach((el) => {
+    const val = getByPath(DATA_UNDANGAN, el.dataset.bindAlt);
+    if (val) {
+      el.alt = val;
     }
   });
 

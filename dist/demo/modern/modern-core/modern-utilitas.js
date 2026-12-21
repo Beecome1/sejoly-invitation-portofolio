@@ -251,6 +251,11 @@ export function initNavigasiUndangan() {
    MODE 2: SCROLL BEHAVIOUR & REVEAL (TEMA MAROON / SCROLL)
    ========================================================= */
 export function initScrollBehaviour() {
+  if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
+
   const sampul = document.getElementById("section-sampul");
   const navButtons = document.querySelectorAll(
     "[data-scroll-target], [data-tab-target]",
@@ -297,6 +302,17 @@ export function initScrollBehaviour() {
     document.documentElement.classList.remove("overflow-hidden");
     document.body.classList.remove("overflow-hidden");
 
+    // Kunci posisi awal tepat di atas #section-home (hindari efek smooth scroll dari <html>)
+    const htmlEl = document.documentElement;
+    const prevScrollBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    document.getElementById("section-home")?.scrollIntoView({
+      behavior: "instant",
+      block: "start",
+    });
+    htmlEl.style.scrollBehavior = prevScrollBehavior;
+
     requestAnimationFrame(() => {
       tampilkanSemuaDalamLayar();
     });
@@ -307,6 +323,7 @@ export function initScrollBehaviour() {
   if (revealAktif) {
     mulaiScrollReveal();
   }
+  // ... sisa kode initScrollBehaviour tetap sama
 
   const scrollKeSection = (targetName) => {
     if (!targetName) return;
