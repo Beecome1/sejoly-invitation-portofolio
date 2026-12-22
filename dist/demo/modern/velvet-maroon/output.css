@@ -3608,12 +3608,12 @@
   }
   .nav-maroon-btn.is-active, .nav-maroon-btn[aria-selected="true"] {
     color: var(--color-maroon-950, #2e0912);
-    background: linear-gradient( 135deg, var(--color-maroon-100, #faeaed) 0%, var(--color-maroon-300, #e6aeb9) 100% );
-    border-color: rgba(255, 255, 255, 0.65);
-    box-shadow: 0 4px 14px rgba(10, 1, 4, 0.35);
+    background: linear-gradient( 135deg, #fff5f7 0%, var(--color-maroon-200, #f3d2d8) 100% );
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 14px rgba(10, 1, 4, 0.4);
   }
-  .nav-maroon-btn.is-active span, .nav-maroon-btn[aria-selected="true"] span {
-    font-weight: 700;
+  .nav-maroon-btn.is-active svg, .nav-maroon-btn.is-active span, .nav-maroon-btn[aria-selected="true"] svg, .nav-maroon-btn[aria-selected="true"] span {
+    color: var(--color-maroon-950, #2e0912) !important;
   }
   .nav-maroon-btn:focus-visible {
     outline: 2px solid var(--color-maroon-300, #e6aeb9);

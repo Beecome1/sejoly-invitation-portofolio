@@ -284,6 +284,20 @@ export function initScrollBehaviour() {
   const sectionTimers = new WeakMap();
   const childStaggerTimers = new WeakMap();
   let revealAktif = !(sampul && !sampul.classList.contains("hidden"));
+  let scrollLockUntil = 0;
+  let activeNavKey = null;
+  let scrollRevealTimer = null;
+  let scrollFallbackTimer = null;
+
+  const getDocTop = (el) => {
+    let top = 0;
+    let curr = el;
+    while (curr) {
+      top += curr.offsetTop || 0;
+      curr = curr.offsetParent;
+    }
+    return top;
+  };
 
   const clearChildTimers = (sec) => {
     const timers = childStaggerTimers.get(sec);
@@ -443,6 +457,46 @@ export function initScrollBehaviour() {
     mulaiScrollReveal();
   }
 
+  // Scroll-Spy Navigasi Aktif
+  const sectionMap = new Map();
+  navButtons.forEach((btn) => {
+    const key = btn.dataset.scrollTarget || btn.dataset.tabTarget;
+    if (!key) return;
+    const sectionEl =
+      document.querySelector(`[data-scroll-section="${key}"]`) ||
+      document.getElementById(`section-${key}`) ||
+      document.getElementById(key);
+    if (sectionEl) sectionMap.set(sectionEl, key);
+  });
+
+  const setNavAktif = (activeKey) => {
+    if (!activeKey) return;
+    activeNavKey = activeKey;
+
+    navButtons.forEach((btn) => {
+      const key = btn.dataset.scrollTarget || btn.dataset.tabTarget;
+      const isAktif = key === activeKey;
+      const label = btn.querySelector("span");
+
+      btn.setAttribute("aria-selected", isAktif ? "true" : "false");
+      if (isAktif) {
+        btn.setAttribute("aria-current", "page");
+        btn.classList.add("is-active");
+        if (label) {
+          label.classList.add("font-semibold");
+          label.classList.remove("font-medium");
+        }
+      } else {
+        btn.removeAttribute("aria-current");
+        btn.classList.remove("is-active");
+        if (label) {
+          label.classList.remove("font-semibold");
+          label.classList.add("font-medium");
+        }
+      }
+    });
+  };
+
   const scrollKeSection = (targetName) => {
     if (!targetName) return;
     const targetEl =
@@ -451,80 +505,115 @@ export function initScrollBehaviour() {
       document.getElementById(targetName);
 
     if (!targetEl) return;
+
+    // Pastikan scroll tidak terblokir sisa state sampul
+    revealAktif = true;
+    document.documentElement.classList.remove("overflow-hidden");
+    document.body.classList.remove("overflow-hidden");
+
+    setNavAktif(targetName);
+    scrollLockUntil = performance.now() + 1200;
+
     const sectionTarget = targetEl.closest(
       'main > section[data-anim="zoom-in"]',
     );
-    if (sectionTarget && !sectionTarget.classList.contains("is-visible")) {
-      aktifkanSectionLaluIsi(sectionTarget, SECTION_ZOOM_DELAY_MS);
+    if (sectionTarget) {
+      aktifkanSectionLaluIsi(sectionTarget, 150);
     }
-    targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(tampilkanSemuaDalamLayar, 450);
+
+    const bottomNav = document.querySelector("nav.fixed, nav[class*='bottom']");
+    const navHeight = bottomNav ? bottomNav.getBoundingClientRect().height : 0;
+    const viewportTersedia = Math.max(320, window.innerHeight - navHeight);
+
+    const scrollMarginTop =
+      parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 0;
+    const elHeight =
+      targetEl.offsetHeight || targetEl.getBoundingClientRect().height;
+    const docTop = getDocTop(targetEl);
+
+    const targetTop =
+      elHeight >= viewportTersedia
+        ? docTop - scrollMarginTop
+        : docTop - (viewportTersedia - elHeight) / 2;
+
+    const finalTop = Math.max(0, Math.round(targetTop));
+
+    window.scrollTo({
+      top: finalTop,
+      behavior: "smooth",
+    });
+
+    if (scrollFallbackTimer) clearTimeout(scrollFallbackTimer);
+    scrollFallbackTimer = setTimeout(() => {
+      const currentY =
+        window.scrollY ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop ||
+        0;
+      if (Math.abs(currentY - finalTop) > 120) {
+        window.scrollTo({ top: finalTop, behavior: "auto" });
+      }
+      tampilkanSemuaDalamLayar();
+    }, 450);
+
+    if (scrollRevealTimer) clearTimeout(scrollRevealTimer);
+    scrollRevealTimer = setTimeout(() => {
+      tampilkanSemuaDalamLayar();
+      scrollLockUntil = Math.min(scrollLockUntil, performance.now() + 200);
+    }, 900);
   };
 
   navButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      scrollKeSection(btn.dataset.scrollTarget || btn.dataset.tabTarget);
+    if (btn.disabled) btn.disabled = false;
+    btn.addEventListener("click", (e) => {
+      if (btn.tagName === "A") e.preventDefault();
+      const key = btn.dataset.scrollTarget || btn.dataset.tabTarget;
+      scrollKeSection(key);
     });
   });
 
   scrollTriggers.forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      scrollKeSection(
-        trigger.dataset.scrollTrigger || trigger.dataset.tabTrigger,
-      );
+    if (trigger.disabled) trigger.disabled = false;
+    trigger.addEventListener("click", (e) => {
+      if (trigger.tagName === "A") e.preventDefault();
+      const key = trigger.dataset.scrollTrigger || trigger.dataset.tabTrigger;
+      scrollKeSection(key);
     });
   });
 
-  // Scroll-Spy Navigasi Aktif
-  const sectionMap = new Map();
-  navButtons.forEach((btn) => {
-    const key = btn.dataset.scrollTarget || btn.dataset.tabTarget;
-    if (!key) return;
-    const sectionEl =
-      document.querySelector(`[data-scroll-section="${key}"]`) ||
-      document.getElementById(`section-${key}`);
-    if (sectionEl) sectionMap.set(sectionEl, key);
-  });
-
   if (sectionMap.size > 0) {
-    const setNavAktif = (activeKey) => {
-      navButtons.forEach((btn) => {
-        const key = btn.dataset.scrollTarget || btn.dataset.tabTarget;
-        const isAktif = key === activeKey;
-        const label = btn.querySelector("span");
+    const updateActiveFromViewport = () => {
+      if (performance.now() < scrollLockUntil) return;
 
-        btn.setAttribute("aria-selected", isAktif ? "true" : "false");
-        if (isAktif) {
-          btn.setAttribute("aria-current", "page");
-          btn.classList.add("is-active");
-          if (label) {
-            label.classList.add("font-semibold");
-            label.classList.remove("font-medium");
-          }
-        } else {
-          btn.removeAttribute("aria-current");
-          btn.classList.remove("is-active");
-          if (label) {
-            label.classList.remove("font-semibold");
-            label.classList.add("font-medium");
-          }
+      const anchorY = window.innerHeight * 0.35;
+      let bestKey = null;
+      let bestDistance = Infinity;
+
+      sectionMap.forEach((key, sectionEl) => {
+        const rect = sectionEl.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+        const distance = Math.abs(rect.top - anchorY);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestKey = key;
         }
       });
+
+      if (bestKey && bestKey !== activeNavKey) {
+        setNavAktif(bestKey);
+      }
     };
 
     const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const key = sectionMap.get(entry.target);
-            if (key) setNavAktif(key);
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -50% 0px", threshold: 0 },
+      () => updateActiveFromViewport(),
+      { rootMargin: "-15% 0px -35% 0px", threshold: [0, 0.25, 0.5] },
     );
 
     sectionMap.forEach((_, sectionEl) => spyObserver.observe(sectionEl));
+    window.addEventListener("scroll", updateActiveFromViewport, {
+      passive: true,
+    });
   }
 
   return { scrollKeSection, mulaiScrollReveal, paksaScrollAtasInstan };
