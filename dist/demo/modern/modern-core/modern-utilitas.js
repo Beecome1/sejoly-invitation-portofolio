@@ -268,6 +268,7 @@ export function initScrollBehaviour() {
   paksaScrollAtasInstan();
 
   const sampul = document.getElementById("section-sampul");
+  const gallerySection = document.getElementById("section-gallery");
   const sectionsZoom = Array.from(
     document.querySelectorAll('main > section[data-anim="zoom-in"]'),
   );
@@ -277,17 +278,23 @@ export function initScrollBehaviour() {
   const scrollTriggers = document.querySelectorAll(
     "[data-scroll-trigger], [data-tab-trigger]",
   );
-  const animElements = document.querySelectorAll("[data-anim]");
+  const childAnimElements = Array.from(
+    document.querySelectorAll("[data-anim]"),
+  ).filter((el) => !el.matches('main > section[data-anim="zoom-in"]'));
 
-  // Disamakan dengan ritme DELAY_KONTEN_MS pada tema Modern Sage
   const SECTION_ZOOM_DELAY_MS = 1000;
+  const CHILD_REVEAL_MARGIN = "0px 0px -18% 0px";
+  const CHILD_REVEAL_THRESHOLD = 0.22;
   const sectionTimers = new WeakMap();
-  const childStaggerTimers = new WeakMap();
+  const childRevealTimers = new WeakMap();
+  const revealedChildren = new WeakSet();
   let revealAktif = !(sampul && !sampul.classList.contains("hidden"));
   let scrollLockUntil = 0;
   let activeNavKey = null;
   let scrollRevealTimer = null;
   let scrollFallbackTimer = null;
+  let childObserver = null;
+  let galleryObserver = null;
 
   const getDocTop = (el) => {
     let top = 0;
@@ -299,11 +306,27 @@ export function initScrollBehaviour() {
     return top;
   };
 
-  const clearChildTimers = (sec) => {
-    const timers = childStaggerTimers.get(sec);
-    if (timers) {
-      timers.forEach((id) => clearTimeout(id));
-      childStaggerTimers.delete(sec);
+  const clearChildTimer = (el) => {
+    const timerId = childRevealTimers.get(el);
+    if (timerId) {
+      clearTimeout(timerId);
+      childRevealTimers.delete(el);
+    }
+  };
+
+  const sinkronkanGaleriAnim = (isVisible) => {
+    if (!gallerySection) return;
+    if (!revealAktif) {
+      gallerySection.classList.remove("gallery-animate");
+      return;
+    }
+
+    if (isVisible) {
+      gallerySection.classList.remove("gallery-animate");
+      void gallerySection.offsetWidth;
+      gallerySection.classList.add("gallery-animate");
+    } else {
+      gallerySection.classList.remove("gallery-animate");
     }
   };
 
@@ -313,11 +336,14 @@ export function initScrollBehaviour() {
       clearTimeout(prevTimer);
       sectionTimers.delete(sec);
     }
-    clearChildTimers(sec);
     delete sec.dataset.sectionReady;
     sec.removeAttribute("data-section-ready");
     sec.classList.remove("is-visible");
+    if (sec.id === "section-gallery") {
+      sec.classList.remove("gallery-animate");
+    }
     sec.querySelectorAll("[data-anim]").forEach((el) => {
+      clearChildTimer(el);
       el.classList.remove("is-visible");
     });
   };
@@ -328,36 +354,76 @@ export function initScrollBehaviour() {
     sectionsZoom.forEach(resetSectionState);
   }
 
-  const revealAnakDalamSection = (sec) => {
-    const tinggiLayar =
-      window.innerHeight || document.documentElement.clientHeight;
-    const timers = childStaggerTimers.get(sec) || [];
+  const isElementInRevealZone = (el) => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const rect = el.getBoundingClientRect();
+    if (rect.height === 0 && rect.width === 0) return false;
+    const triggerBottom = vh * 0.82;
+    const triggerTop = vh * 0.06;
+    return rect.top <= triggerBottom && rect.bottom >= triggerTop;
+  };
 
-    sec.querySelectorAll("[data-anim]").forEach((child, idx) => {
-      if (child.classList.contains("is-visible")) return;
-      const rect = child.getBoundingClientRect();
-      if (rect.top <= tinggiLayar + 140 && rect.bottom >= -140) {
-        const delayAttr = Number(child.getAttribute("data-anim-delay"));
-        const staggerMs =
-          Number.isFinite(delayAttr) && delayAttr > 0
-            ? delayAttr * 60
-            : Math.min(idx, 8) * 70;
+  const tampilkanAnak = (el, overrideDelayMs = null) => {
+    if (!revealAktif || !el || revealedChildren.has(el)) return;
 
-        if (staggerMs === 0) {
-          child.classList.add("is-visible");
-        } else {
-          const id = setTimeout(() => {
-            child.classList.add("is-visible");
-          }, staggerMs);
-          timers.push(id);
-        }
-      }
-    });
+    const parentSec = el.closest('main > section[data-anim="zoom-in"]');
+    if (parentSec && parentSec.dataset.sectionReady !== "true") return;
 
-    if (timers.length > 0) {
-      childStaggerTimers.set(sec, timers);
+    if (childRevealTimers.has(el)) return;
+
+    const delayAttr = Number(el.getAttribute("data-anim-delay"));
+    const delayMs =
+      overrideDelayMs !== null
+        ? overrideDelayMs
+        : Number.isFinite(delayAttr) && delayAttr > 0
+          ? Math.min(delayAttr * 45, 360)
+          : 0;
+
+    const commit = () => {
+      childRevealTimers.delete(el);
+      if (revealedChildren.has(el)) return;
+      if (parentSec && parentSec.dataset.sectionReady !== "true") return;
+      revealedChildren.add(el);
+      el.classList.add("is-visible");
+      childObserver?.unobserve(el);
+    };
+
+    if (delayMs <= 0) {
+      commit();
+    } else {
+      const id = setTimeout(commit, delayMs);
+      childRevealTimers.set(el, id);
     }
   };
+
+  const evaluasiAnakDalamSection = (sec) => {
+    if (!sec || sec.dataset.sectionReady !== "true" || !revealAktif) return;
+    sec.querySelectorAll("[data-anim]").forEach((child) => {
+      if (revealedChildren.has(child)) return;
+      if (isElementInRevealZone(child)) {
+        tampilkanAnak(child);
+      }
+    });
+  };
+
+  if ("IntersectionObserver" in window) {
+    childObserver = new IntersectionObserver(
+      (entries) => {
+        if (!revealAktif) return;
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          tampilkanAnak(entry.target);
+        });
+      },
+      {
+        root: null,
+        rootMargin: CHILD_REVEAL_MARGIN,
+        threshold: [0, CHILD_REVEAL_THRESHOLD],
+      },
+    );
+
+    childAnimElements.forEach((el) => childObserver.observe(el));
+  }
 
   const aktifkanSectionLaluIsi = (sec, delayMs = SECTION_ZOOM_DELAY_MS) => {
     if (!sec || !revealAktif) return;
@@ -365,7 +431,7 @@ export function initScrollBehaviour() {
     sec.classList.add("is-visible");
 
     if (sec.dataset.sectionReady === "true") {
-      revealAnakDalamSection(sec);
+      evaluasiAnakDalamSection(sec);
       return;
     }
 
@@ -374,10 +440,10 @@ export function initScrollBehaviour() {
     const timer = setTimeout(() => {
       sec.dataset.sectionReady = "true";
       sec.setAttribute("data-section-ready", "true");
-      requestAnimationFrame(() => {
-        revealAnakDalamSection(sec);
-      });
       sectionTimers.delete(sec);
+      requestAnimationFrame(() => {
+        evaluasiAnakDalamSection(sec);
+      });
     }, delayMs);
 
     sectionTimers.set(sec, timer);
@@ -385,27 +451,14 @@ export function initScrollBehaviour() {
 
   const tampilkanSemuaDalamLayar = () => {
     if (!revealAktif) return;
-    const tinggiLayar =
-      window.innerHeight || document.documentElement.clientHeight;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
 
     sectionsZoom.forEach((sec) => {
       const rect = sec.getBoundingClientRect();
-      if (rect.top <= tinggiLayar * 0.88 && rect.bottom >= 40) {
+      if (rect.top <= vh * 0.85 && rect.bottom >= 60) {
         aktifkanSectionLaluIsi(sec);
       } else if (sec.dataset.sectionReady === "true") {
-        revealAnakDalamSection(sec);
-      }
-    });
-
-    animElements.forEach((el) => {
-      if (el.matches('main > section[data-anim="zoom-in"]')) return;
-      const parentSec = el.closest('main > section[data-anim="zoom-in"]');
-      if (parentSec && parentSec.dataset.sectionReady !== "true") return;
-      if (el.classList.contains("is-visible")) return;
-
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= tinggiLayar + 40 && rect.bottom >= -40) {
-        el.classList.add("is-visible");
+        evaluasiAnakDalamSection(sec);
       }
     });
   };
@@ -448,6 +501,12 @@ export function initScrollBehaviour() {
       });
     } else {
       requestAnimationFrame(tampilkanSemuaDalamLayar);
+    }
+
+    if (gallerySection) {
+      const rect = gallerySection.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      sinkronkanGaleriAnim(rect.top < vh * 0.85 && rect.bottom > 60);
     }
 
     setTimeout(tampilkanSemuaDalamLayar, SECTION_ZOOM_DELAY_MS + 350);
@@ -506,7 +565,6 @@ export function initScrollBehaviour() {
 
     if (!targetEl) return;
 
-    // Pastikan scroll tidak terblokir sisa state sampul
     revealAktif = true;
     document.documentElement.classList.remove("overflow-hidden");
     document.body.classList.remove("overflow-hidden");
@@ -614,6 +672,26 @@ export function initScrollBehaviour() {
     window.addEventListener("scroll", updateActiveFromViewport, {
       passive: true,
     });
+  }
+
+  // Observer khusus animasi pop-up galeri (replay saat masuk viewport)
+  if (gallerySection && "IntersectionObserver" in window) {
+    galleryObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target.id !== "section-gallery") return;
+          sinkronkanGaleriAnim(
+            entry.isIntersecting && entry.intersectionRatio >= 0.15,
+          );
+        });
+      },
+      {
+        root: null,
+        rootMargin: "0px 0px -8% 0px",
+        threshold: [0, 0.15, 0.35],
+      },
+    );
+    galleryObserver.observe(gallerySection);
   }
 
   return { scrollKeSection, mulaiScrollReveal, paksaScrollAtasInstan };

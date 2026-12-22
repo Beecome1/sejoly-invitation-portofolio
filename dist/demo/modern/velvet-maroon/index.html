@@ -1647,7 +1647,7 @@
 
           <span
             data-anim="blur-down"
-            data-anim-delay="11"
+            data-anim-delay="5"
             class="sampul-text-shadow inline-block rounded-full bg-maroon-900/55 border border-maroon-200/35 px-3.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-maroon-100 mb-4"
           >
             The Wedding Celebration
@@ -1656,6 +1656,7 @@
           <h2
             id="heading-home"
             data-anim="zoom-in"
+            data-anim-delay="5"
             data-bind="mempelai.panggilan"
             class="sampul-text-shadow font-script text-white text-[clamp(2.25rem,8vw,3.5rem)] mt-2 sm:mt-2.5 leading-[1.1]"
           >
@@ -1664,10 +1665,12 @@
 
           <blockquote
             data-anim="fade-up"
+            data-anim-delay="6"
             class="mt-2.5 sm:mt-3 w-full max-w-xl rounded-[1.75rem] sm:rounded-[2.25rem] bg-maroon-950/50 border border-maroon-200/30 px-4 py-3 sm:px-7 sm:py-3.5 text-center"
           >
             <p
               data-anim="zoom-in"
+              data-anim-delay="6"
               data-bind="kutipan.ayat"
               class="sampul-text-shadow font-serif italic text-[11.5px] sm:text-[13px] text-maroon-50 leading-snug sm:leading-relaxed"
             >
@@ -1678,7 +1681,7 @@
               itu benar-benar terdapat tanda-tanda bagi kaum yang
               berpikir.&rdquo;
             </p>
-            <footer data-anim="fade-up" class="mt-2">
+            <footer data-anim="fade-up" data-anim-delay="6" class="mt-2">
               <cite
                 data-bind="kutipan.sumber"
                 class="not-italic inline-block rounded-full bg-maroon-950/55 border border-maroon-200/30 px-3 py-0.5 text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.2em] uppercase text-maroon-200"
@@ -1688,20 +1691,21 @@
             </footer>
           </blockquote>
 
-          <div
-            data-anim="fade-up"
-            class="mt-3 sm:mt-4 flex flex-col items-center"
-          >
+          <div class="mt-3 sm:mt-4 flex flex-col items-center">
             <span
               aria-hidden="true"
               class="mb-1.5 block h-px w-10 bg-maroon-200/60"
             ></span>
             <p
+              data-anim="blur-right"
+              data-anim-delay="7"
               class="sampul-text-shadow text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-maroon-200"
             >
               Save The Date
             </p>
             <time
+              data-anim="blur-left"
+              data-anim-delay="7"
               datetime="2027-01-09"
               data-bind="acara.akad.tanggal"
               class="sampul-text-shadow mt-1 font-serif text-[15px] sm:text-[18px] md:text-[20px] font-semibold tracking-[0.12em] uppercase text-white"
@@ -1711,7 +1715,8 @@
           </div>
 
           <div
-            data-anim="fade-up"
+            data-anim="zoom-in"
+            data-anim-delay="12"
             class="mt-3 sm:mt-3.5 w-full max-w-md sm:max-w-lg origin-top"
           >
             <sejoly-countdown
@@ -1800,20 +1805,23 @@
         >
           <header>
             <span
-              data-anim="blur-right"
+              data-anim="blur-down"
+              data-anim-delay="4"
               class="sampul-text-shadow inline-block rounded-full bg-maroon-900/55 border border-maroon-200/35 px-3.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-maroon-100"
             >
               Bride &amp; Groom
             </span>
             <h2
               id="heading-couple"
-              data-anim="blur-left"
+              data-anim="blur-right"
+              data-anim-delay="5"
               class="sampul-text-shadow font-serif text-2xl sm:text-3xl font-semibold text-white mt-2"
             >
               Mempelai &amp; Keluarga
             </h2>
             <p
               data-anim="zoom-in"
+              data-anim-delay="6"
               class="sampul-text-shadow mt-2 max-w-lg text-[11.5px] sm:text-xs text-maroon-50/90 leading-relaxed"
             >
               Assalamu&rsquo;alaikum Warahmatullahi Wabarakatuh. Dengan memohon
@@ -1825,12 +1833,15 @@
           <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             <article
               data-anim="fade-up"
+              data-anim-delay="7"
               class="rounded-t-[4.5rem] rounded-b-3xl bg-maroon-900/50 border border-maroon-200/35 px-5 pt-6 pb-6 sm:px-6 sm:pt-7 sm:pb-7 flex flex-col items-center text-center shadow-sm"
             >
               <div
                 class="w-40 h-40 sm:w-32 sm:h-32 rounded-full overflow-hidden"
               >
                 <img
+                  data-anim="zoom-in"
+                  data-anim-delay="11"
                   data-bind-src="mempelai.wanita.foto"
                   src="./assets/img/galeri-2.webp"
                   alt="Nadya Putri Maharani"
@@ -1839,23 +1850,31 @@
                 />
               </div>
               <span
+                data-anim="blur-left"
+                data-anim-delay="5"
                 class="mt-4 inline-block rounded-full bg-maroon-950/55 border border-maroon-200/25 px-3 py-0.5 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-maroon-200"
               >
                 Mempelai Wanita
               </span>
               <h3
+                data-anim="blur-right"
+                data-anim-delay="7"
                 data-bind="mempelai.wanita.nama"
                 class="sampul-text-shadow font-script text-3xl sm:text-[2.15rem] text-white mt-2 leading-tight"
               >
                 Nadya Putri Maharani
               </h3>
               <p
+                data-anim="blur-up"
+                data-anim-delay="8"
                 data-bind="mempelai.wanita.orangtua"
                 class="sampul-text-shadow mt-2 text-[11.5px] sm:text-xs text-maroon-50 leading-relaxed"
               >
                 Putri bungsu dari Bpk. Hendra Wijaya &amp; Ibu Ratna Sari
               </p>
               <a
+                data-anim="zoom-in"
+                data-anim-delay="11"
                 data-bind-href="mempelai.wanita.instagramUrl"
                 href="https://instagram.com"
                 target="_blank"
@@ -1878,12 +1897,15 @@
 
             <article
               data-anim="fade-up"
+              data-anim-delay="7"
               class="rounded-t-[4.5rem] rounded-b-3xl bg-maroon-900/50 border border-maroon-200/35 px-5 pt-6 pb-6 sm:px-6 sm:pt-7 sm:pb-7 flex flex-col items-center text-center shadow-sm"
             >
               <div
                 class="w-40 h-40 sm:w-32 sm:h-32 rounded-full overflow-hidden"
               >
                 <img
+                  data-anim="zoom-in"
+                  data-anim-delay="11"
                   data-bind-src="mempelai.pria.foto"
                   src="./assets/img/galeri-3.webp"
                   alt="Farhan Giovanni Pratama"
@@ -1892,23 +1914,31 @@
                 />
               </div>
               <span
+                data-anim="blur-left"
+                data-anim-delay="5"
                 class="mt-4 inline-block rounded-full bg-maroon-950/55 border border-maroon-200/25 px-3 py-0.5 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-maroon-200"
               >
                 Mempelai Pria
               </span>
               <h3
+                data-anim="blur-right"
+                data-anim-delay="7"
                 data-bind="mempelai.pria.nama"
                 class="sampul-text-shadow font-script text-3xl sm:text-[2.15rem] text-white mt-2 leading-tight"
               >
                 Farhan Giovanni Pratama
               </h3>
               <p
+                data-anim="blur-up"
+                data-anim-delay="8"
                 data-bind="mempelai.pria.orangtua"
                 class="sampul-text-shadow mt-2 text-[11.5px] sm:text-xs text-maroon-50 leading-relaxed"
               >
                 Putra kedua dari Bpk. Agus Pratama &amp; Ibu Dewi Kusuma
               </p>
               <a
+                data-anim="zoom-in"
+                data-anim-delay="11"
                 data-bind-href="mempelai.pria.instagramUrl"
                 href="https://instagram.com"
                 target="_blank"
@@ -1923,13 +1953,195 @@
         </div>
       </section>
 
+      <!-- 2B. LOVE STORY -->
+      <section
+        id="section-story"
+        data-anim="zoom-in"
+        data-anim-delay="3"
+        aria-labelledby="heading-story"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-4xl sm:rounded-[2.75rem] border border-maroon-200/35 bg-maroon-950/40 backdrop-blur-[3px] text-maroon-50 px-5 py-8 sm:px-9 sm:py-10 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.4)]"
+      >
+        <!-- Background Gambar + Overlay & Ornamen Floral -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
+        >
+          <img
+            data-bind-src="media.storyBackground"
+            src="./assets/img/galeri-4.webp"
+            alt=""
+            decoding="async"
+            class="keep-full-size story-bg-img"
+          />
+          <div
+            class="absolute inset-0 bg-linear-to-b from-maroon-950/70 via-maroon-950/55 to-maroon-950/80"
+          ></div>
+
+          <svg
+            viewBox="0 0 220 200"
+            fill="none"
+            class="animate-leaf-sway absolute -top-2 -right-2 w-28 sm:w-40 h-auto opacity-60 origin-top-right"
+          >
+            <g transform="translate(220 0) scale(-1 1)">
+              <path
+                d="M-6 12C46 36 88 82 128 152"
+                stroke="#e6aeb9"
+                stroke-width="1.35"
+                stroke-linecap="round"
+              />
+              <path
+                d="M34 32C48 14 72 14 84 26C66 36 48 38 34 32Z"
+                fill="#7a2337"
+              />
+              <path
+                d="M84 96C106 84 132 88 144 104C122 114 100 110 84 96Z"
+                fill="#d17d8e"
+              />
+              <circle cx="44" cy="44" r="16" fill="#631b2c" />
+              <circle cx="44" cy="44" r="8" fill="#e6aeb9" />
+            </g>
+          </svg>
+        </div>
+
+        <div
+          class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center text-center gap-6 sm:gap-7"
+        >
+          <header>
+            <span
+              data-anim="blur-right"
+              data-anim-delay="7"
+              class="sampul-text-shadow inline-block rounded-full bg-maroon-900/55 border border-maroon-200/35 px-3.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-maroon-100"
+            >
+              Our Journey
+            </span>
+            <h2
+              id="heading-story"
+              data-anim="blur-left"
+              data-anim-delay="8"
+              class="sampul-text-shadow font-script text-4xl sm:text-5xl text-maroon-100 mt-2 leading-none"
+            >
+              Love Story
+            </h2>
+            <p
+              data-anim="zoom-in"
+              data-anim-delay="6"
+              class="sampul-text-shadow mt-2.5 max-w-md text-[11.5px] sm:text-xs text-maroon-50/90 leading-relaxed"
+            >
+              Setiap pertemuan memiliki cerita, dan setiap langkah membawa kami
+              pada satu tujuan yang sama.
+            </p>
+          </header>
+
+          <ol
+            class="relative w-full max-w-xl flex flex-col gap-5 sm:gap-6 text-left"
+          >
+            <li
+              data-anim="blur-right"
+              data-anim-delay="7"
+              class="relative rounded-3xl bg-maroon-900/55 border border-maroon-200/35 px-5 py-4 sm:px-6 sm:py-5 shadow-sm"
+            >
+              <span
+                data-anim="blur-up"
+                data-anim-delay="8"
+                data-bind="cerita.0.periode"
+                class="inline-block rounded-full bg-maroon-950/65 border border-maroon-200/30 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-maroon-200"
+              >
+                2022 &bull; Awal Bertemu
+              </span>
+              <h3
+                data-anim="blur-down"
+                data-anim-delay="8"
+                data-bind="cerita.0.judul"
+                class="sampul-text-shadow font-serif text-lg sm:text-xl font-semibold text-white mt-2"
+              >
+                Pertemuan Pertama
+              </h3>
+              <p
+                data-anim="blur-left"
+                data-anim-delay="9"
+                data-bind="cerita.0.deskripsi"
+                class="sampul-text-shadow mt-1.5 text-xs sm:text-[13px] text-maroon-50/95 leading-relaxed"
+              >
+                Berawal dari obrolan singkat di sebuah acara sahabat, percakapan
+                sederhana perlahan tumbuh menjadi rasa nyaman yang sulit
+                dijelaskan.
+              </p>
+            </li>
+
+            <li
+              data-anim="blur-left"
+              data-anim-delay="8"
+              class="relative rounded-3xl bg-maroon-900/55 border border-maroon-200/35 px-5 py-4 sm:px-6 sm:py-5 shadow-sm"
+            >
+              <span
+                data-anim="blur-down"
+                data-anim-delay="9"
+                data-bind="cerita.1.periode"
+                class="inline-block rounded-full bg-maroon-950/65 border border-maroon-200/30 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-maroon-200"
+              >
+                2024 &bull; Saling Menguatkan
+              </span>
+              <h3
+                data-anim="blur-right"
+                data-anim-delay="10"
+                data-bind="cerita.1.judul"
+                class="sampul-text-shadow font-serif text-lg sm:text-xl font-semibold text-white mt-2"
+              >
+                Menjalin Komitmen
+              </h3>
+              <p
+                data-anim="blur-up"
+                data-anim-delay="11"
+                data-bind="cerita.1.deskripsi"
+                class="sampul-text-shadow mt-1.5 text-xs sm:text-[13px] text-maroon-50/95 leading-relaxed"
+              >
+                Melewati banyak musim, rencana, dan doa bersama, kami belajar
+                bahwa rumah terbaik adalah tempat saling mendukung.
+              </p>
+            </li>
+
+            <li
+              data-anim="blur-right"
+              data-anim-delay="9"
+              class="relative rounded-3xl bg-maroon-900/55 border border-maroon-200/35 px-5 py-4 sm:px-6 sm:py-5 shadow-sm"
+            >
+              <span
+                data-anim="blur-down"
+                data-anim-delay="10"
+                data-bind="cerita.2.periode"
+                class="inline-block rounded-full bg-maroon-950/65 border border-maroon-200/30 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-maroon-200"
+              >
+                2026 &bull; Menuju Pelaminan
+              </span>
+              <h3
+                data-anim="blur-up"
+                data-anim-delay="11"
+                data-bind="cerita.2.judul"
+                class="sampul-text-shadow font-serif text-lg sm:text-xl font-semibold text-white mt-2"
+              >
+                Lamaran &amp; Restu Keluarga
+              </h3>
+              <p
+                data-anim="zoom-in"
+                data-anim-delay="12"
+                data-bind="cerita.2.deskripsi"
+                class="sampul-text-shadow mt-1.5 text-xs sm:text-[13px] text-maroon-50/95 leading-relaxed"
+              >
+                Dengan restu kedua orang tua, kami melangkah ke ikatan suci
+                untuk menyempurnakan perjalanan cinta ini.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <!-- 3. RANGKAIAN ACARA -->
       <section
         data-anim="zoom-in"
         data-anim-delay="3"
         id="section-event"
         aria-labelledby="heading-event"
-        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-4xl sm:rounded-[2.75rem] border border-maroon-200/35 bg-maroon-950/40 backdrop-blur-[3px] text-maroon-50 px-4 py-6 sm:px-8 sm:py-8 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.4)]"
+        class="relative w-full max-w-3xl min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] rounded-4xl sm:rounded-[2.75rem] border border-maroon-200/35 bg-maroon-950/40 backdrop-blur-[3px] text-maroon-50 px-5 py-8 sm:px-9 sm:py-10 flex flex-col justify-center overflow-hidden shadow-[0_22px_52px_rgba(10,1,4,0.4)]"
       >
         <div
           aria-hidden="true"
@@ -2062,26 +2274,58 @@
         </div>
 
         <div
-          class="relative z-10 w-full flex flex-col items-center text-center gap-4 sm:gap-5"
+          class="relative z-10 w-full flex flex-col items-center text-center gap-6 sm:gap-7"
         >
+          <header
+            data-anim="blur-right"
+            data-anim-delay="4"
+            class="w-full max-w-md flex flex-col items-center gap-2"
+          >
+            <p
+              class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-maroon-200/85 font-medium"
+            >
+              Waktu &amp; Tempat
+            </p>
+            <h2
+              data-anim="blur-left"
+              data-anim-delay="5"
+              id="heading-event"
+              class="sampul-text-shadow font-script text-4xl sm:text-5xl text-maroon-100 leading-none"
+            >
+              Rangkaian Acara
+            </h2>
+            <div
+              aria-hidden="true"
+              class="mt-1 flex items-center justify-center gap-2.5 w-36"
+            >
+              <span class="h-px flex-1 bg-maroon-200/40"></span>
+              <span class="w-1.5 h-1.5 rotate-45 bg-maroon-200/80"></span>
+              <span class="h-px flex-1 bg-maroon-200/40"></span>
+            </div>
+          </header>
+
           <article
             data-anim="fade-up"
-            class="w-full max-w-md sm:max-w-lg rounded-t-[3.5rem] rounded-b-[1.75rem] sm:rounded-t-[4.5rem] sm:rounded-b-4xl bg-maroon-900/50 border border-maroon-200/35 px-5 pt-7 pb-5 sm:px-8 sm:pt-8 sm:pb-6 flex flex-col items-center text-center shadow-sm"
+            data-anim-delay="6"
+            class="w-full max-w-md sm:max-w-lg rounded-t-[3.5rem] rounded-b-[1.75rem] sm:rounded-t-[4.5rem] sm:rounded-b-4xl bg-maroon-900/50 border border-maroon-200/35 px-5 pt-8 pb-6 sm:px-8 sm:pt-9 sm:pb-7 flex flex-col items-center text-center shadow-sm"
           >
-            <h2
-              id="heading-event"
+            <p
+              data-anim="blur-down"
+              data-anim-delay="8"
               data-bind="acara.tanggalUtama"
               class="sampul-text-shadow font-serif text-xl sm:text-2xl md:text-[1.7rem] font-semibold text-white tracking-wide"
             >
               Sabtu, 09 Januari 2027
-            </h2>
+            </p>
             <span
               aria-hidden="true"
-              class="my-3.5 sm:my-4 block h-px w-24 bg-linear-to-r from-transparent via-maroon-200/65 to-transparent"
+              class="my-4 sm:my-5 block h-px w-24 bg-linear-to-r from-transparent via-maroon-200/65 to-transparent"
             ></span>
             <div class="w-full flex flex-col items-center">
               <span
-                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-maroon-800/75 border border-maroon-200/40 flex items-center justify-center text-maroon-100 mb-2"
+                data-anim="zoom-in"
+                data-anim-delay="11"
+                class="block w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-maroon-800/75 border border-maroon-200/40 flex items-center justify-center text-maroon-100 mb-2.5"
               >
                 <svg
                   class="w-4 h-4 sm:w-5 sm:h-5"
@@ -2099,20 +2343,24 @@
                 </svg>
               </span>
               <h3
+                data-anim="blur-right"
+                data-anim-delay="9"
                 class="sampul-text-shadow font-serif text-lg sm:text-xl font-semibold text-white leading-tight"
               >
                 Akad Nikah
               </h3>
               <p
+                data-anim="blur-left"
+                data-anim-delay="9"
                 data-bind="acara.akad.waktu"
-                class="mt-1.5 rounded-full bg-maroon-950/55 border border-maroon-200/25 px-3.5 py-1 text-[11px] sm:text-xs font-medium text-maroon-100 leading-tight text-center"
+                class="mt-2 rounded-full bg-maroon-950/55 border border-maroon-200/25 px-4 py-1 text-[11px] sm:text-xs font-medium text-maroon-100 leading-tight text-center"
               >
                 Pukul 08.00 &ndash; 11.00 WIB
               </p>
             </div>
             <div
               aria-hidden="true"
-              class="my-3.5 sm:my-4 flex items-center justify-center gap-2.5 w-full max-w-56"
+              class="my-5 sm:my-6 flex items-center justify-center gap-2.5 w-full max-w-56"
             >
               <span class="h-px flex-1 bg-maroon-200/35"></span>
               <span class="w-1.5 h-1.5 rotate-45 bg-maroon-200/75"></span>
@@ -2120,7 +2368,9 @@
             </div>
             <div class="w-full flex flex-col items-center">
               <span
-                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-maroon-800/75 border border-maroon-200/40 flex items-center justify-center text-maroon-100 mb-2"
+                data-anim="zoom-in"
+                data-anim-delay="11"
+                class="block w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-maroon-800/75 border border-maroon-200/40 flex items-center justify-center text-maroon-100 mb-2.5"
               >
                 <svg
                   class="w-4 h-4 sm:w-5 sm:h-5"
@@ -2138,13 +2388,17 @@
                 </svg>
               </span>
               <h3
+                data-anim="blur-right"
+                data-anim-delay="9"
                 class="sampul-text-shadow font-serif text-lg sm:text-xl font-semibold text-white leading-tight"
               >
                 Resepsi Pernikahan
               </h3>
               <p
+                data-anim="blur-left"
+                data-anim-delay="9"
                 data-bind="acara.resepsi.waktu"
-                class="mt-1.5 rounded-full bg-maroon-950/55 border border-maroon-200/25 px-3.5 py-1 text-[11px] sm:text-xs font-medium text-maroon-100 leading-tight text-center"
+                class="mt-2 rounded-full bg-maroon-950/55 border border-maroon-200/25 px-4 py-1 text-[11px] sm:text-xs font-medium text-maroon-100 leading-tight text-center"
               >
                 Pukul 13.00 &ndash; 17.00 WIB
               </p>
@@ -2152,29 +2406,36 @@
           </article>
 
           <div
-            data-anim="fade-up"
-            class="w-full max-w-xl flex flex-col items-center gap-2.5 sm:gap-3"
+            class="w-full max-w-xl flex flex-col items-center gap-4 sm:gap-5"
           >
-            <address class="not-italic">
+            <address class="not-italic space-y-1.5">
               <p
+                data-anim="blur-down"
+                data-anim-delay="7"
                 data-bind="acara.lokasi.namaTempat"
                 class="sampul-text-shadow font-serif text-base sm:text-xl font-semibold text-white"
               >
                 Hotel Santika Premiere Slipi, Jakarta
               </p>
               <p
+                data-anim="blur-up"
+                data-anim-delay="8"
                 data-bind="acara.lokasi.alamat"
-                class="sampul-text-shadow mt-1 text-[11px] sm:text-xs text-maroon-50 leading-snug"
+                class="sampul-text-shadow text-[11px] sm:text-xs text-maroon-50 leading-relaxed"
               >
                 Jl. K.S. Tubun No.7, RT.1/RW.7, Slipi, Kec. Palmerah, Kota
                 Jakarta Barat, DKI Jakarta 11410
               </p>
             </address>
             <div
+              data-anim="zoom-in"
+              data-anim-delay="12"
               id="maps-container"
               class="relative w-full h-36 sm:h-44 rounded-3xl overflow-hidden border-2 border-maroon-200/40 bg-maroon-950/60"
             ></div>
             <a
+              data-anim="blur-right"
+              data-anim-delay="12"
               data-bind-href="acara.lokasi.linkArah"
               href="https://maps.google.com"
               target="_blank"
@@ -2201,20 +2462,22 @@
           <header>
             <span
               data-anim="blur-down"
+              data-anim-delay="5"
               class="inline-block rounded-full bg-white/65 border border-maroon-200/80 px-3.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-maroon-800"
             >
               Moment &amp; Live
             </span>
             <h2
               id="heading-media"
-              data-anim="zoom-in"
+              data-anim="blur-right"
+            data-anim-delay="6"
               class="font-serif text-2xl sm:text-3xl font-semibold text-maroon-950 mt-1.5"
             >
               Cerita dalam Bingkai
             </h2>
           </header>
 
-          <article data-anim="fade-up" class="w-full max-w-lg">
+          <article  class="w-full max-w-lg">
             <div
               class="shape-petal w-full aspect-video overflow-hidden border-2 border-white/75 bg-maroon-100/50 shadow-sm"
             >
@@ -2239,13 +2502,15 @@
                 allowfullscreen
               ></iframe>
             </div>
-            <h3
+            <h3 data-anim="blur-left"
+            data-anim-delay="7"
               data-bind="media.videoJudul"
               class="font-serif text-lg sm:text-xl font-semibold text-maroon-950 mt-2.5"
             >
               Prewedding Teaser
             </h3>
-            <p
+            <p data-anim="blur-right"
+            data-anim-delay="8"
               data-bind="media.videoSubjudul"
               class="text-xs sm:text-sm font-medium text-maroon-900 mt-0.5"
             >
@@ -2255,6 +2520,7 @@
 
           <article
             data-anim="zoom-in"
+            data-anim-delay="11"
             class="w-full max-w-xl rounded-3xl sm:rounded-[3.5rem] bg-maroon-900/70 border border-maroon-200/35 text-maroon-50 px-5 py-4 sm:px-8 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-sm"
           >
             <div>
@@ -2306,6 +2572,7 @@
           <header class="text-center mb-4 sm:mb-5 shrink-0">
             <span
               data-anim="blur-down"
+              data-anim-delay="1"
               class="inline-block rounded-full bg-white/65 border border-maroon-200/80 px-3.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-maroon-800"
             >
               Captured Moments
@@ -2313,6 +2580,7 @@
             <h2
               id="heading-gallery"
               data-anim="zoom-in"
+              data-anim-delay="2"
               class="font-serif text-2xl sm:text-3xl font-semibold text-maroon-950 mt-1.5"
             >
               Wedding Gallery
@@ -2321,7 +2589,6 @@
 
           <div
             id="gallery-grid"
-            data-anim="fade-up"
             class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3.5 w-full items-stretch my-auto"
           >
             <figure
@@ -2331,8 +2598,8 @@
                 data-bind-src="galeri.0"
                 src="./assets/img/galeri-1.webp"
                 alt="Galeri Pernikahan 1"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2342,8 +2609,8 @@
                 data-bind-src="galeri.1"
                 src="./assets/img/galeri-2.webp"
                 alt="Galeri Pernikahan 2"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2353,8 +2620,8 @@
                 data-bind-src="galeri.2"
                 src="./assets/img/galeri-3.webp"
                 alt="Galeri Pernikahan 3"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2364,8 +2631,8 @@
                 data-bind-src="galeri.3"
                 src="./assets/img/galeri-4.webp"
                 alt="Galeri Pernikahan 4"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2375,8 +2642,8 @@
                 data-bind-src="galeri.4"
                 src="./assets/img/galeri-5.webp"
                 alt="Galeri Pernikahan 5"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2386,8 +2653,8 @@
                 data-bind-src="galeri.5"
                 src="./assets/img/galeri-6.webp"
                 alt="Galeri Pernikahan 6"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2397,8 +2664,8 @@
                 data-bind-src="galeri.6"
                 src="./assets/img/galeri-7.webp"
                 alt="Galeri Pernikahan 7"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2408,8 +2675,8 @@
                 data-bind-src="galeri.7"
                 src="./assets/img/galeri-8.webp"
                 alt="Galeri Pernikahan 8"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2419,8 +2686,8 @@
                 data-bind-src="galeri.8"
                 src="./assets/img/galeri-9.webp"
                 alt="Galeri Pernikahan 9"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2430,8 +2697,8 @@
                 data-bind-src="galeri.9"
                 src="./assets/img/galeri-10.webp"
                 alt="Galeri Pernikahan 10"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2441,8 +2708,8 @@
                 data-bind-src="galeri.10"
                 src="./assets/img/galeri-11.webp"
                 alt="Galeri Pernikahan 11"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
             <figure
@@ -2452,8 +2719,8 @@
                 data-bind-src="galeri.11"
                 src="./assets/img/galeri-12.webp"
                 alt="Galeri Pernikahan 12"
+                decoding="async"
                 class="w-full h-full object-cover object-[50%_20%] hover:scale-105 transition-transform duration-500"
-                loading="lazy"
               />
             </figure>
           </div>
@@ -2686,7 +2953,7 @@
           type="button"
           data-scroll-target="home"
           aria-selected="true"
-          class="nav-maroon-btn is-active shrink-0 flex flex-col items-center justify-center rounded-full px-2.5 sm:px-3.5 py-1.5 text-maroon-100 transition-all cursor-pointer"
+          class="nav-maroon-btn is-active shrink-0 flex flex-col items-center justify-center rounded-full px-2 sm:px-3 py-1.5 text-maroon-100 transition-all cursor-pointer"
         >
           <svg
             class="h-3.5 w-3.5 sm:h-4 sm:w-4"
@@ -2703,7 +2970,7 @@
             />
           </svg>
           <span
-            class="mt-0.5 text-[9px] sm:text-[10px] font-semibold leading-none"
+            class="mt-0.5 text-[8.5px] sm:text-[10px] font-semibold leading-none"
             >Home</span
           >
         </button>
@@ -2712,7 +2979,7 @@
           type="button"
           data-scroll-target="couple"
           aria-selected="false"
-          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2.5 sm:px-3.5 py-1.5 text-maroon-100 transition-all cursor-pointer"
+          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2 sm:px-3 py-1.5 text-maroon-100 transition-all cursor-pointer"
         >
           <svg
             class="h-3.5 w-3.5 sm:h-4 sm:w-4"
@@ -2729,8 +2996,34 @@
             />
           </svg>
           <span
-            class="mt-0.5 text-[9px] sm:text-[10px] font-medium leading-none"
+            class="mt-0.5 text-[8.5px] sm:text-[10px] font-medium leading-none"
             >Couple</span
+          >
+        </button>
+
+        <button
+          type="button"
+          data-scroll-target="story"
+          aria-selected="false"
+          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2 sm:px-3 py-1.5 text-maroon-100 transition-all cursor-pointer"
+        >
+          <svg
+            class="h-3.5 w-3.5 sm:h-4 sm:w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"
+            />
+          </svg>
+          <span
+            class="mt-0.5 text-[8.5px] sm:text-[10px] font-medium leading-none"
+            >Story</span
           >
         </button>
 
@@ -2738,7 +3031,7 @@
           type="button"
           data-scroll-target="event"
           aria-selected="false"
-          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2.5 sm:px-3.5 py-1.5 text-maroon-100 transition-all cursor-pointer"
+          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2 sm:px-3 py-1.5 text-maroon-100 transition-all cursor-pointer"
         >
           <svg
             class="h-3.5 w-3.5 sm:h-4 sm:w-4"
@@ -2752,7 +3045,7 @@
             <path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18" />
           </svg>
           <span
-            class="mt-0.5 text-[9px] sm:text-[10px] font-medium leading-none"
+            class="mt-0.5 text-[8.5px] sm:text-[10px] font-medium leading-none"
             >Acara</span
           >
         </button>
@@ -2761,7 +3054,7 @@
           type="button"
           data-scroll-target="media"
           aria-selected="false"
-          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2.5 sm:px-3.5 py-1.5 text-maroon-100 transition-all cursor-pointer"
+          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2 sm:px-3 py-1.5 text-maroon-100 transition-all cursor-pointer"
         >
           <svg
             class="h-3.5 w-3.5 sm:h-4 sm:w-4"
@@ -2778,7 +3071,7 @@
             />
           </svg>
           <span
-            class="mt-0.5 text-[9px] sm:text-[10px] font-medium leading-none"
+            class="mt-0.5 text-[8.5px] sm:text-[10px] font-medium leading-none"
             >Live</span
           >
         </button>
@@ -2787,7 +3080,7 @@
           type="button"
           data-scroll-target="gallery"
           aria-selected="false"
-          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2.5 sm:px-3.5 py-1.5 text-maroon-100 transition-all cursor-pointer"
+          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2 sm:px-3 py-1.5 text-maroon-100 transition-all cursor-pointer"
         >
           <svg
             class="h-3.5 w-3.5 sm:h-4 sm:w-4"
@@ -2806,7 +3099,7 @@
             />
           </svg>
           <span
-            class="mt-0.5 text-[9px] sm:text-[10px] font-medium leading-none"
+            class="mt-0.5 text-[8.5px] sm:text-[10px] font-medium leading-none"
             >Galeri</span
           >
         </button>
@@ -2815,7 +3108,7 @@
           type="button"
           data-scroll-target="rsvp"
           aria-selected="false"
-          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2.5 sm:px-3.5 py-1.5 text-maroon-100 transition-all cursor-pointer"
+          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2 sm:px-3 py-1.5 text-maroon-100 transition-all cursor-pointer"
         >
           <svg
             class="h-3.5 w-3.5 sm:h-4 sm:w-4"
@@ -2837,7 +3130,7 @@
             />
           </svg>
           <span
-            class="mt-0.5 text-[9px] sm:text-[10px] font-medium leading-none"
+            class="mt-0.5 text-[8.5px] sm:text-[10px] font-medium leading-none"
             >RSVP</span
           >
         </button>
@@ -2846,7 +3139,7 @@
           type="button"
           data-scroll-target="gift"
           aria-selected="false"
-          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2.5 sm:px-3.5 py-1.5 text-maroon-100 transition-all cursor-pointer"
+          class="nav-maroon-btn shrink-0 flex flex-col items-center justify-center rounded-full px-2 sm:px-3 py-1.5 text-maroon-100 transition-all cursor-pointer"
         >
           <svg
             class="h-3.5 w-3.5 sm:h-4 sm:w-4"
@@ -2864,7 +3157,7 @@
             />
           </svg>
           <span
-            class="mt-0.5 text-[9px] sm:text-[10px] font-medium leading-none"
+            class="mt-0.5 text-[8.5px] sm:text-[10px] font-medium leading-none"
             >Gift</span
           >
         </button>

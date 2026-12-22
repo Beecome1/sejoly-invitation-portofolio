@@ -76,14 +76,22 @@ export const DATA_UNDANGAN = {
     liveUrl: "https://youtube.com",
     // Foto mempelai untuk background seluruh halaman (di belakang semua kartu section)
     backgroundMempelai: "./assets/img/foto sample.jpg",
+    // Background gambar khusus kontainer Love Story
+    storyBackground: "./assets/img/background-galeri.webp",
   },
   galeri: [
-    "./assets/img/galeri-1.webp",
-    "./assets/img/galeri-2.webp",
-    "./assets/img/galeri-3.webp",
-    "./assets/img/galeri-4.webp",
-    "./assets/img/galeri-5.webp",
-    "./assets/img/galeri-6.webp",
+    "./assets/img/gallery-foto/galeri-1.webp",
+    "./assets/img/gallery-foto/galeri-2.webp",
+    "./assets/img/gallery-foto/galeri-3.webp",
+    "./assets/img/gallery-foto/galeri-4.webp",
+    "./assets/img/gallery-foto/galeri-5.webp",
+    "./assets/img/gallery-foto/galeri-6.webp",
+    "./assets/img/gallery-foto/galeri-7.webp",
+    "./assets/img/gallery-foto/galeri-8.webp",
+    "./assets/img/gallery-foto/galeri-9.webp",
+    "./assets/img/gallery-foto/galeri-10.webp",
+    "./assets/img/gallery-foto/galeri-11.webp",
+    "./assets/img/gallery-foto/galeri-12.webp",
   ],
   hadiah: {
     pengantar:
