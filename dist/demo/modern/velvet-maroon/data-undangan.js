@@ -1,7 +1,7 @@
 export const DATA_UNDANGAN = {
   meta: {
     judulHalaman: "The Wedding of Nadya & Farhan — Velvet Maroon",
-    audioUrl: "./assets/audio/canon violin-piano.mp",
+    audioUrl: "./assets/audio/canon violin-piano.mp3",
   },
 
   mempelai: {
