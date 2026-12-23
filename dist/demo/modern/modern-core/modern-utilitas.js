@@ -289,6 +289,7 @@ export function initScrollBehaviour() {
   const childRevealTimers = new WeakMap();
   const revealedChildren = new WeakSet();
   let revealAktif = !(sampul && !sampul.classList.contains("hidden"));
+  let galleryAnimated = false;
   let scrollLockUntil = 0;
   let activeNavKey = null;
   let scrollRevealTimer = null;
@@ -318,14 +319,17 @@ export function initScrollBehaviour() {
     if (!gallerySection) return;
     if (!revealAktif) {
       gallerySection.classList.remove("gallery-animate");
+      galleryAnimated = false;
       return;
     }
 
-    if (isVisible) {
+    if (isVisible && !galleryAnimated) {
+      galleryAnimated = true;
       gallerySection.classList.remove("gallery-animate");
       void gallerySection.offsetWidth;
       gallerySection.classList.add("gallery-animate");
-    } else {
+    } else if (!isVisible) {
+      galleryAnimated = false;
       gallerySection.classList.remove("gallery-animate");
     }
   };
@@ -341,6 +345,7 @@ export function initScrollBehaviour() {
     sec.classList.remove("is-visible");
     if (sec.id === "section-gallery") {
       sec.classList.remove("gallery-animate");
+      galleryAnimated = false;
     }
     sec.querySelectorAll("[data-anim]").forEach((el) => {
       clearChildTimer(el);
@@ -674,21 +679,19 @@ export function initScrollBehaviour() {
     });
   }
 
-  // Observer khusus animasi pop-up galeri (replay saat masuk viewport)
+  // Observer khusus animasi pop-up galeri (replay saat keluar & masuk viewport)
   if (gallerySection && "IntersectionObserver" in window) {
     galleryObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.target.id !== "section-gallery") return;
-          sinkronkanGaleriAnim(
-            entry.isIntersecting && entry.intersectionRatio >= 0.15,
-          );
+          sinkronkanGaleriAnim(entry.isIntersecting);
         });
       },
       {
         root: null,
-        rootMargin: "0px 0px -8% 0px",
-        threshold: [0, 0.15, 0.35],
+        rootMargin: "0px 0px -5% 0px",
+        threshold: 0,
       },
     );
     galleryObserver.observe(gallerySection);

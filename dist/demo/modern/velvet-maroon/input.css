@@ -614,77 +614,98 @@ main
 /* =========================================================
    ANIMASI POP-UP LEMBUT & TENANG UNTUK SECTION GALLERY
    ========================================================= */
-#gallery-grid > figure,
-#section-gallery [class*="grid-cols-"] > figure {
+#section-gallery:not(.gallery-animate):not(.is-visible) #gallery-grid > figure,
+#section-gallery:not(.gallery-animate):not(.is-visible)
+  [class*="grid-cols-"]
+  > figure {
   opacity: 0;
   transform: scale(0.6);
   transform-origin: center;
 }
 
-#section-gallery.is-visible #gallery-grid > figure,
-#section-gallery[data-section-ready="true"] #gallery-grid > figure,
 #section-gallery.gallery-animate #gallery-grid > figure,
-#section-gallery.is-visible [class*="grid-cols-"] > figure,
-#section-gallery[data-section-ready="true"] [class*="grid-cols-"] > figure,
-#section-gallery.gallery-animate [class*="grid-cols-"] > figure {
-  animation: galleryPopUp 1200ms cubic-bezier(0.25, 1, 0.5, 1) both !important;
+#section-gallery.is-visible #gallery-grid > figure,
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure,
+#section-gallery.is-visible [class*="grid-cols-"] > figure {
+  animation-name: galleryPopUp !important;
+  animation-duration: 1200ms !important;
+  animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1) !important;
+  animation-fill-mode: both !important;
+  transform-origin: center;
   will-change: transform, opacity;
 }
 
-/* Gelombang kemunculan bertahap tiap 140ms (ringkas via custom property) */
-#section-gallery.is-visible #gallery-grid > figure,
-#section-gallery[data-section-ready="true"] #gallery-grid > figure,
-#section-gallery.gallery-animate #gallery-grid > figure,
-#section-gallery.is-visible [class*="grid-cols-"] > figure,
-#section-gallery[data-section-ready="true"] [class*="grid-cols-"] > figure,
-#section-gallery.gallery-animate [class*="grid-cols-"] > figure {
-  --gallery-step: 0;
-  animation-delay: calc(100ms + var(--gallery-step) * 140ms) !important;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(1),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(1),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(1),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(1) {
+  animation-delay: 100ms !important;
 }
-
-#gallery-grid > figure:nth-child(2),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(2) {
-  --gallery-step: 1;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(2),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(2),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(2),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(2) {
+  animation-delay: 240ms !important;
 }
-#gallery-grid > figure:nth-child(3),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(3) {
-  --gallery-step: 2;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(3),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(3),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(3),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(3) {
+  animation-delay: 380ms !important;
 }
-#gallery-grid > figure:nth-child(4),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(4) {
-  --gallery-step: 3;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(4),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(4),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(4),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(4) {
+  animation-delay: 520ms !important;
 }
-#gallery-grid > figure:nth-child(5),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(5) {
-  --gallery-step: 4;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(5),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(5),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(5),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(5) {
+  animation-delay: 660ms !important;
 }
-#gallery-grid > figure:nth-child(6),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(6) {
-  --gallery-step: 5;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(6),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(6),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(6),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(6) {
+  animation-delay: 800ms !important;
 }
-#gallery-grid > figure:nth-child(7),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(7) {
-  --gallery-step: 6;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(7),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(7),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(7),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(7) {
+  animation-delay: 940ms !important;
 }
-#gallery-grid > figure:nth-child(8),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(8) {
-  --gallery-step: 7;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(8),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(8),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(8),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(8) {
+  animation-delay: 1080ms !important;
 }
-#gallery-grid > figure:nth-child(9),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(9) {
-  --gallery-step: 8;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(9),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(9),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(9),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(9) {
+  animation-delay: 1220ms !important;
 }
-#gallery-grid > figure:nth-child(10),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(10) {
-  --gallery-step: 9;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(10),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(10),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(10),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(10) {
+  animation-delay: 1360ms !important;
 }
-#gallery-grid > figure:nth-child(11),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(11) {
-  --gallery-step: 10;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(11),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(11),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(11),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(11) {
+  animation-delay: 1500ms !important;
 }
-#gallery-grid > figure:nth-child(12),
-#section-gallery [class*="grid-cols-"] > figure:nth-child(12) {
-  --gallery-step: 11;
+#section-gallery.gallery-animate #gallery-grid > figure:nth-child(12),
+#section-gallery.is-visible #gallery-grid > figure:nth-child(12),
+#section-gallery.gallery-animate [class*="grid-cols-"] > figure:nth-child(12),
+#section-gallery.is-visible [class*="grid-cols-"] > figure:nth-child(12) {
+  animation-delay: 1640ms !important;
 }
 
 /* Fallback [data-anim="pop-up"] di luar galeri */
