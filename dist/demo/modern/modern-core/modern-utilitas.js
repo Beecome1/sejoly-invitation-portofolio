@@ -290,6 +290,8 @@ export function initScrollBehaviour() {
   const revealedChildren = new WeakSet();
   let revealAktif = !(sampul && !sampul.classList.contains("hidden"));
   let galleryAnimated = false;
+  let galleryDebounceTimer = null;
+  let galleryRafId = 0;
   let scrollLockUntil = 0;
   let activeNavKey = null;
   let scrollRevealTimer = null;
@@ -315,23 +317,48 @@ export function initScrollBehaviour() {
     }
   };
 
+  const clearGalleryPending = () => {
+    if (galleryDebounceTimer) {
+      clearTimeout(galleryDebounceTimer);
+      galleryDebounceTimer = null;
+    }
+    if (galleryRafId) {
+      cancelAnimationFrame(galleryRafId);
+      galleryRafId = 0;
+    }
+  };
+
   const sinkronkanGaleriAnim = (isVisible) => {
     if (!gallerySection) return;
-    if (!revealAktif) {
-      gallerySection.classList.remove("gallery-animate");
+
+    if (!revealAktif || !isVisible) {
+      clearGalleryPending();
       galleryAnimated = false;
+      gallerySection.classList.remove("gallery-animate");
+      gallerySection.removeAttribute("data-gallery-state");
       return;
     }
 
-    if (isVisible && !galleryAnimated) {
+    if (galleryAnimated || galleryDebounceTimer) return;
+
+    galleryDebounceTimer = setTimeout(() => {
+      galleryDebounceTimer = null;
+      if (!revealAktif || !gallerySection) return;
+
       galleryAnimated = true;
       gallerySection.classList.remove("gallery-animate");
-      void gallerySection.offsetWidth;
-      gallerySection.classList.add("gallery-animate");
-    } else if (!isVisible) {
-      galleryAnimated = false;
-      gallerySection.classList.remove("gallery-animate");
-    }
+      gallerySection.removeAttribute("data-gallery-state");
+
+      galleryRafId = requestAnimationFrame(() => {
+        void gallerySection.offsetWidth;
+        galleryRafId = requestAnimationFrame(() => {
+          galleryRafId = 0;
+          if (!revealAktif || !gallerySection) return;
+          gallerySection.classList.add("gallery-animate");
+          gallerySection.setAttribute("data-gallery-state", "playing");
+        });
+      });
+    }, 80);
   };
 
   const resetSectionState = (sec) => {
@@ -344,7 +371,9 @@ export function initScrollBehaviour() {
     sec.removeAttribute("data-section-ready");
     sec.classList.remove("is-visible");
     if (sec.id === "section-gallery") {
+      clearGalleryPending();
       sec.classList.remove("gallery-animate");
+      sec.removeAttribute("data-gallery-state");
       galleryAnimated = false;
     }
     sec.querySelectorAll("[data-anim]").forEach((el) => {
@@ -480,16 +509,19 @@ export function initScrollBehaviour() {
   });
 
   const mulaiScrollReveal = () => {
+    const sudahAktif = revealAktif;
     revealAktif = true;
     document.documentElement.classList.remove("overflow-hidden");
     document.body.classList.remove("overflow-hidden");
     paksaScrollAtasInstan();
 
-    sectionsZoom.forEach((sec) => {
-      if (sec.id !== "section-home") {
-        resetSectionState(sec);
-      }
-    });
+    if (!sudahAktif) {
+      sectionsZoom.forEach((sec) => {
+        if (sec.id !== "section-home") {
+          resetSectionState(sec);
+        }
+      });
+    }
 
     const firstSection =
       document.getElementById("section-home") || sectionsZoom[0];
@@ -563,43 +595,61 @@ export function initScrollBehaviour() {
 
   const scrollKeSection = (targetName) => {
     if (!targetName) return;
-    const targetEl =
+    const rawTarget =
       document.querySelector(`[data-scroll-section="${targetName}"]`) ||
       document.getElementById(`section-${targetName}`) ||
       document.getElementById(targetName);
 
-    if (!targetEl) return;
+    if (!rawTarget) return;
+
+    // Prioritaskan kontainer section utama agar kalkulasi tengah selalu konsisten
+    const targetEl =
+      rawTarget.closest('main > section[data-anim="zoom-in"]') || rawTarget;
 
     revealAktif = true;
     document.documentElement.classList.remove("overflow-hidden");
     document.body.classList.remove("overflow-hidden");
 
     setNavAktif(targetName);
-    scrollLockUntil = performance.now() + 1200;
+    scrollLockUntil = performance.now() + 1400;
 
-    const sectionTarget = targetEl.closest(
-      'main > section[data-anim="zoom-in"]',
-    );
-    if (sectionTarget) {
-      aktifkanSectionLaluIsi(sectionTarget, 150);
+    if (targetEl.matches('main > section[data-anim="zoom-in"]')) {
+      aktifkanSectionLaluIsi(targetEl, 150);
     }
 
-    const bottomNav = document.querySelector("nav.fixed, nav[class*='bottom']");
-    const navHeight = bottomNav ? bottomNav.getBoundingClientRect().height : 0;
-    const viewportTersedia = Math.max(320, window.innerHeight - navHeight);
+    const hitungFinalTop = () => {
+      const bottomNav = document.querySelector(
+        "nav.fixed, nav[class*='bottom']",
+      );
+      const navRect = bottomNav ? bottomNav.getBoundingClientRect() : null;
+      const navHeight =
+        navRect && navRect.height > 0 && navRect.top < window.innerHeight
+          ? window.innerHeight - navRect.top
+          : 0;
 
-    const scrollMarginTop =
-      parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 0;
-    const elHeight =
-      targetEl.offsetHeight || targetEl.getBoundingClientRect().height;
-    const docTop = getDocTop(targetEl);
+      const viewportTersedia = Math.max(320, window.innerHeight - navHeight);
+      const scrollMarginTop =
+        parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 0;
 
-    const targetTop =
-      elHeight >= viewportTersedia
-        ? docTop - scrollMarginTop
-        : docTop - (viewportTersedia - elHeight) / 2;
+      // Pakai offsetHeight (tidak terdistorsi transform scale) + fallback rect
+      const elHeight =
+        targetEl.offsetHeight || targetEl.getBoundingClientRect().height;
+      const docTop = getDocTop(targetEl);
 
-    const finalTop = Math.max(0, Math.round(targetTop));
+      const idealTop =
+        elHeight >= viewportTersedia
+          ? docTop - scrollMarginTop
+          : docTop - (viewportTersedia - elHeight) / 2;
+
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+
+      return Math.min(maxScroll, Math.max(0, Math.round(idealTop)));
+    };
+
+    const finalTop = hitungFinalTop();
 
     window.scrollTo({
       top: finalTop,
@@ -609,21 +659,29 @@ export function initScrollBehaviour() {
     if (scrollFallbackTimer) clearTimeout(scrollFallbackTimer);
     scrollFallbackTimer = setTimeout(() => {
       const currentY =
-        window.scrollY ||
-        document.documentElement.scrollTop ||
-        document.body.scrollTop ||
-        0;
-      if (Math.abs(currentY - finalTop) > 120) {
-        window.scrollTo({ top: finalTop, behavior: "auto" });
+        window.scrollY || document.documentElement.scrollTop || 0;
+      const correctedTop = hitungFinalTop();
+
+      if (Math.abs(currentY - correctedTop) > 36) {
+        window.scrollTo({ top: correctedTop, behavior: "auto" });
       }
       tampilkanSemuaDalamLayar();
-    }, 450);
+    }, 650);
 
     if (scrollRevealTimer) clearTimeout(scrollRevealTimer);
     scrollRevealTimer = setTimeout(() => {
+      const settleTop = hitungFinalTop();
+      const currentY =
+        window.scrollY || document.documentElement.scrollTop || 0;
+      if (
+        Math.abs(currentY - settleTop) > 24 &&
+        performance.now() < scrollLockUntil
+      ) {
+        window.scrollTo({ top: settleTop, behavior: "auto" });
+      }
       tampilkanSemuaDalamLayar();
       scrollLockUntil = Math.min(scrollLockUntil, performance.now() + 200);
-    }, 900);
+    }, 1150);
   };
 
   navButtons.forEach((btn) => {
